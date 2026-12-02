@@ -201,7 +201,7 @@ const orderedPhotos = [
   { src: "/images/third.jpg", alt: "세 번째 사진 설명" },
 ];
 
-test("photo move buttons keep captions attached and persist the new representative photo", async () => {
+test("photo move buttons keep captions attached without changing the representative photo", async () => {
   const ui = await setup(undefined, { ...record, photos: orderedPhotos });
   find(ui.render(), (node) => node.props?.["aria-label"] === "사진 2 위로 이동").props.onClick();
   const first = find(ui.render(), (node) => node.props?.["aria-label"] === "사진 1 대체 설명");
@@ -227,6 +227,7 @@ test("photo move buttons keep captions attached and persist the new representati
     orderedPhotos[0],
     orderedPhotos[2],
   ]);
+  assert.equal(JSON.parse(save.options.body).coverPhoto, orderedPhotos[0].src);
   assert.deepEqual(
     orderedPhotos.map((photo) => photo.src),
     ["/images/first.jpg", "/images/second.jpg", "/images/third.jpg"],
@@ -235,6 +236,32 @@ test("photo move buttons keep captions attached and persist the new representati
     ui.calls.some((call) => call.url.endsWith("project-images")),
     false,
   );
+});
+
+test("selecting a cover preserves order and deleting it falls back to the first remaining photo", async () => {
+  const ui = await setup(undefined, { ...record, photos: orderedPhotos });
+  const row = () => find(ui.render(), (node) => node.props?.["data-photo-index"] === 2);
+  find(row(), (node) => node.type === "button" && text(node) === "대표로 지정").props.onClick();
+  find(
+    ui.render(),
+    (node) => node.type === "button" && text(node) === "수정사항 저장",
+  ).props.onClick();
+  await flush();
+  const firstSave = ui.calls.find((call) => call.options?.method === "POST");
+  const selected = JSON.parse(firstSave.options.body);
+  assert.deepEqual(selected.photos, orderedPhotos);
+  assert.equal(parseProject(selected).coverPhoto, orderedPhotos[2].src);
+  find(row(), (node) => node.type === "button" && text(node) === "삭제").props.onClick();
+  find(
+    ui.render(),
+    (node) => node.type === "button" && text(node) === "수정사항 저장",
+  ).props.onClick();
+  await flush();
+  const saves = ui.calls.filter((call) => call.options?.method === "POST");
+  const removed = JSON.parse(saves.at(-1).options.body);
+  assert.equal(parseProject(removed).coverPhoto, orderedPhotos[0].src);
+  assert.deepEqual(removed.photos, orderedPhotos.slice(0, 2));
+  assert.throws(() => parseProject({ ...selected, coverPhoto: "/images/missing.jpg" }));
 });
 
 test("dragging a photo moves it to the requested position without losing its description", async () => {

@@ -38,11 +38,11 @@ export default function SavedProjectDetail({ project }: { project: ProjectRecord
                   project.id,
                   base?.image,
                 ),
-                caption: photo.alt,
+                caption: photo.caption ?? photo.alt,
               }))}
             />
           ) : null}
-          <ProjectVideo projectId={project.id} />
+          <ProjectVideo projectId={project.id} storedVideo={project.video} />
           <div className="mt-8 flex justify-center">
             <ProjectListButton />
           </div>

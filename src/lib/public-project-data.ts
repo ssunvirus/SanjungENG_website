@@ -19,9 +19,16 @@ export function mergePublicProjects(
     category: normalizeFabricDuctText(record.category) === "패브릭덕트" ? "패브릭덕트" : "냉동공조",
     tag: normalizeFabricDuctText(record.category),
     description: normalizeFabricDuctText(record.summary?.trim() || record.description),
-    image: record.photos[0] ? publicPhotoPath(record.photos[0].src) : "",
+    image: record.coverPhoto
+      ? publicPhotoPath(record.coverPhoto)
+      : record.photos[0]
+        ? publicPhotoPath(record.photos[0].src)
+        : "",
     homeImage: undefined,
-    thumbnailImage: record.photos[0]?.src === base?.image ? base?.thumbnailImage : undefined,
+    thumbnailImage:
+      (record.coverPhoto ?? record.photos[0]?.src) === base?.image
+        ? base?.thumbnailImage
+        : undefined,
     imageTop: "0%",
     imageLeft: "0%",
     href: base?.href || `/projects/${record.id}`,

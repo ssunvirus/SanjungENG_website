@@ -27,6 +27,7 @@ export default function ProjectPhotos({
   const [dropTarget, setDropTarget] = useState<number | null>(null);
   const [announcement, setAnnouncement] = useState("");
   const dragType = "application/x-sanjung-project-photo";
+  const coverPhoto = editor.coverPhoto ?? editor.photos[0]?.src;
 
   function movePhoto(from: number, to: number) {
     if (
@@ -41,7 +42,7 @@ export default function ProjectPhotos({
     const photos = [...editor.photos];
     const [photo] = photos.splice(from, 1);
     photos.splice(to, 0, photo);
-    update({ photos });
+    update({ photos, coverPhoto });
     setAnnouncement(`${from + 1}번 사진을 ${to + 1}번째로 옮겼습니다. 저장하면 반영됩니다.`);
   }
   return (
@@ -77,8 +78,8 @@ export default function ProjectPhotos({
       </p>
       {editor.photos.length > 1 && (
         <p className={styles.photoReorderHint}>
-          왼쪽 손잡이를 드래그하거나 위로, 아래로 이동하세요. 첫 번째 사진은 대표 사진이며, 저장 후
-          반영됩니다.
+          왼쪽 손잡이를 드래그하거나 위로, 아래로 이동하세요. 대표 사진은 순서와 관계없이 지정할 수
+          있으며, 저장 후 반영됩니다.
         </p>
       )}
       <p role="status" aria-live="polite" className={styles.srOnly}>
@@ -146,7 +147,7 @@ export default function ProjectPhotos({
             </div>
             <div>
               <span className={styles.photoLabel}>
-                {index === 0 ? "대표 사진" : `현장 사진 ${index + 1}`}
+                {photo.src === coverPhoto ? "대표 사진" : `현장 사진 ${index + 1}`}
               </span>
               <input
                 aria-label={`사진 ${index + 1} 대체 설명`}
@@ -156,7 +157,13 @@ export default function ProjectPhotos({
                 onChange={(event) =>
                   update({
                     photos: editor.photos.map((item, i) =>
-                      i === index ? { ...item, alt: event.target.value } : item,
+                      i === index
+                        ? {
+                            ...item,
+                            alt: event.target.value,
+                            ...(item.caption !== undefined ? { caption: event.target.value } : {}),
+                          }
+                        : item,
                     ),
                   })
                 }
@@ -182,15 +189,32 @@ export default function ProjectPhotos({
                   <ArrowDown size={16} aria-hidden="true" />
                   아래로
                 </button>
-                {index > 0 && (
-                  <button type="button" disabled={uploading} onClick={() => movePhoto(index, 0)}>
+                {photo.src !== coverPhoto && (
+                  <button
+                    type="button"
+                    disabled={uploading}
+                    onClick={() => {
+                      update({ coverPhoto: photo.src });
+                      setAnnouncement(
+                        `${index + 1}번 사진을 대표 사진으로 지정했습니다. 저장하면 반영됩니다.`,
+                      );
+                    }}
+                  >
                     대표로 지정
                   </button>
                 )}
                 <button
                   type="button"
                   disabled={uploading}
-                  onClick={() => update({ photos: editor.photos.filter((_, i) => i !== index) })}
+                  onClick={() => {
+                    const photos = editor.photos.filter((_, i) => i !== index);
+                    update({
+                      photos,
+                      coverPhoto: photos.some((item) => item.src === coverPhoto)
+                        ? coverPhoto
+                        : photos[0]?.src,
+                    });
+                  }}
                 >
                   삭제
                 </button>

@@ -116,11 +116,13 @@ export default function ProjectList({
                       <div className={styles.thumbnail}>
                         {entry.photos[0] ? (
                           <Image
-                            src={entry.photos[0].src}
+                            src={entry.coverPhoto ?? entry.photos[0].src}
                             alt=""
                             fill
                             sizes="64px"
-                            unoptimized={entry.photos[0].src.startsWith("/api/")}
+                            unoptimized={(entry.coverPhoto ?? entry.photos[0].src).startsWith(
+                              "/api/",
+                            )}
                           />
                         ) : (
                           <ImagePlus size={20} />

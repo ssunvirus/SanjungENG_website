@@ -2,6 +2,11 @@ import { projectImagePathPattern } from "./project-images.ts";
 import { applyProjectOrder } from "./project-order.ts";
 import { completeLegacyProject } from "./legacy-project-photos.ts";
 import { normalizeFabricDuctText } from "./fabric-duct-label.ts";
+import { parseProjectVideo, type ProjectVideoRecord } from "./project-media.ts";
+
+export type ProjectPhoto = { src: string; alt: string; caption?: string; displayWidth?: number } & (
+  { width: number; height: number } | { width?: never; height?: never }
+);
 
 export type ProjectRecord = {
   id: string;
@@ -12,10 +17,12 @@ export type ProjectRecord = {
   summary?: string;
   blogUrl?: string;
   status: "공개";
-  photos: { src: string; alt: string }[];
+  photos: ProjectPhoto[];
+  coverPhoto?: string;
   version: number;
   deleted?: true;
   photosVersion?: 1;
+  video?: ProjectVideoRecord;
 };
 
 export function parseProject(value: unknown): ProjectRecord {
@@ -28,6 +35,7 @@ export function parseProject(value: unknown): ProjectRecord {
     return normalizeFabricDuctText(v.trim());
   }
   const id = field("id", 100, true);
+  const video = parseProjectVideo(p.video);
   let blogUrl: string | undefined;
   if (p.blogUrl !== undefined) {
     if (typeof p.blogUrl !== "string" || p.blogUrl.length > 2000) throw new Error("InvalidProject");
@@ -59,7 +67,14 @@ export function parseProject(value: unknown): ProjectRecord {
   if (p.photosVersion !== undefined && p.photosVersion !== 1) throw new Error("InvalidProject");
   const photos = p.photos.map((photo: unknown) => {
     if (!photo || typeof photo !== "object") throw new Error("InvalidProject");
-    const { src, alt } = photo as Record<string, unknown>;
+    const {
+      src,
+      alt,
+      width,
+      height,
+      displayWidth,
+      caption: visibleCaption,
+    } = photo as Record<string, unknown>;
     if (
       typeof src !== "string" ||
       (!/^\/images\/[a-zA-Z0-9_./%-]+$/.test(src) && !projectImagePathPattern.test(src)) ||
@@ -80,8 +95,35 @@ export function parseProject(value: unknown): ProjectRecord {
     if (id === "yongin-building-absorption-chiller-cleaning") {
       caption = caption.replaceAll("전열관 세관 작업 완룐", "전열관 세관 작업 완료");
     }
-    return { src, alt: caption };
+    const positiveSize = (value: unknown) =>
+      Number.isSafeInteger(value) && (value as number) > 0 && (value as number) <= 50000;
+    if (
+      (width !== undefined || height !== undefined) &&
+      (!positiveSize(width) || !positiveSize(height))
+    )
+      throw new Error("InvalidProject");
+    if (displayWidth !== undefined && !positiveSize(displayWidth))
+      throw new Error("InvalidProject");
+    if (
+      visibleCaption !== undefined &&
+      (typeof visibleCaption !== "string" || visibleCaption.length > 300)
+    )
+      throw new Error("InvalidProject");
+    return {
+      src,
+      alt: caption,
+      ...(typeof visibleCaption === "string"
+        ? { caption: normalizeFabricDuctText(visibleCaption) }
+        : {}),
+      ...(typeof displayWidth === "number" ? { displayWidth } : {}),
+      ...(typeof width === "number" && typeof height === "number" ? { width, height } : {}),
+    } as ProjectPhoto;
   });
+  if (
+    p.coverPhoto !== undefined &&
+    (typeof p.coverPhoto !== "string" || !photos.some((photo) => photo.src === p.coverPhoto))
+  )
+    throw new Error("InvalidProject");
   return {
     id,
     title: field("title", 150, true),
@@ -92,6 +134,8 @@ export function parseProject(value: unknown): ProjectRecord {
     ...(blogUrl !== undefined ? { blogUrl } : {}),
     status: "공개",
     photos,
+    ...(video ? { video } : {}),
+    ...(typeof p.coverPhoto === "string" ? { coverPhoto: p.coverPhoto } : {}),
     version: p.version as number,
     ...(p.deleted === true ? { deleted: true as const } : {}),
     ...(p.photosVersion === 1 ? { photosVersion: 1 as const } : {}),

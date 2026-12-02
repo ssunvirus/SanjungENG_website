@@ -58,6 +58,17 @@ test("public photos expose only paths referenced by saved records", () => {
   assert.equal(mergePublicProjects([], [{ ...saved, photos: [] }])[0].image, "");
 });
 
+test("public cards use the selected cover independently of gallery order", () => {
+  const photos = [{ src: "/images/first.jpg", alt: "First" }, ...saved.photos];
+  const record = { ...saved, photos, coverPhoto: saved.photos[0].src };
+  assert.equal(mergePublicProjects([], [record])[0].image, `/api/project-images/${key}`);
+  assert.equal(
+    mergePublicProjects([], [{ ...record, coverPhoto: undefined }])[0].image,
+    photos[0].src,
+  );
+  assert.deepEqual(record.photos, photos);
+});
+
 test("saved featured cards use live title, summary and cover instead of the old home image", () => {
   const base = { ...existing[0], homeImage: "/images/home-old.jpg" };
   const [card] = mergePublicProjects(

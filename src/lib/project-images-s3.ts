@@ -8,9 +8,33 @@ import {
   ListObjectsV2Command,
 } from "@aws-sdk/client-s3";
 import { imageExtension, projectImageKeyPattern } from "./project-images";
+import { isProjectMediaKey } from "./project-media";
+import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
 // Keep a region-specific pool; never destroy a client another request may use.
 const clients = new Map<string, S3Client>();
+
+export async function projectMediaUrl(key: string) {
+  if (!isProjectMediaKey(key)) throw new Error("InvalidMediaKey");
+  const { Bucket, client } = storage();
+  const ResponseContentType = key.endsWith(".mp4")
+    ? "video/mp4"
+    : key.endsWith(".png")
+      ? "image/png"
+      : key.endsWith(".webp")
+        ? "image/webp"
+        : "image/jpeg";
+  return getSignedUrl(
+    client,
+    new GetObjectCommand({
+      Bucket,
+      Key: key,
+      ResponseContentType,
+      ResponseContentDisposition: "inline",
+    }),
+    { expiresIn: 60 },
+  );
+}
 
 function storage() {
   const Bucket = process.env.PROJECTS_IMAGES_BUCKET;

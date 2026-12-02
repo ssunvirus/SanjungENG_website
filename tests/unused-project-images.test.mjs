@@ -5,6 +5,7 @@ import test from "node:test";
 import ts from "typescript";
 import { loadAdminApi } from "./helpers/load-admin-api.mjs";
 import { projectImageKeyPattern, imageExtension } from "../src/lib/project-images.ts";
+import * as media from "../src/lib/project-media.ts";
 
 const key = "a83d4348-41b8-4a22-a6f0-3bec6e1fea81.png";
 const other = "b83d4348-41b8-4a22-a6f0-3bec6e1fea81.jpg";
@@ -23,6 +24,13 @@ function load(path, deps, extras = {}) {
       if (name.endsWith("admin-api")) return loadAdminApi(deps["@/src/lib/admin-auth"]);
       if (name === "server-only") return {};
       if (name in deps) return deps[name];
+      if (name === "./project-media") return media;
+      if (name === "@aws-sdk/s3-request-presigner")
+        return {
+          getSignedUrl: () => {
+            throw new Error("Unexpected media URL signing");
+          },
+        };
       throw new Error(name);
     },
   };

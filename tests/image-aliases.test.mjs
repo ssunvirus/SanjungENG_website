@@ -39,5 +39,8 @@ test("Next rewrites retain old DB image URLs without redirects", async () => {
   const rewrites = await sandbox.exports.default.rewrites();
   for (const [source, destination] of Object.entries(aliases))
     assert.ok(rewrites.some((rule) => rule.source === source && rule.destination === destination));
-  assert.equal((await sandbox.exports.default.redirects()).length, 12);
+  const redirects = await sandbox.exports.default.redirects();
+  assert.equal(redirects.length, 10);
+  for (const retired of ["/customer/notice.asp", "/member/useinfo.asp"])
+    assert.ok(!redirects.some((rule) => rule.source === retired), `${retired} must return 404`);
 });

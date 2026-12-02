@@ -30,10 +30,9 @@ const nextConfig: NextConfig = {
       { source: "/product/prodEmpRd.asp", destination: "/projects", permanent: true },
       { source: "/customer/data.asp", destination: "/fabric-duct/resources", permanent: true },
       { source: "/customer/estimate.asp", destination: "/contact", permanent: true },
-      { source: "/customer/notice.asp", destination: "/", permanent: true },
+      // Retired notice/use-info pages have no equivalent: let Next.js return 404.
       { source: "/member/person.asp", destination: "/privacy", permanent: true },
       { source: "/member/sitemap.asp", destination: "/sitemap.xml", permanent: true },
-      { source: "/member/useinfo.asp", destination: "/", permanent: true },
     ];
   },
   images: {
