@@ -58,7 +58,7 @@ export default function ColdStorageFaq() {
       id="cold-storage-faq"
       categories={categories}
       questions={questions}
-      image="/images/projects/wonsam-nonghyup/photo-3.jpg"
+      image="/api/site-images/3eec9a02-a3be-4190-8a7c-6ad6c46e9cbd.jpg"
       imageFit="cover"
       introduction="저온저장고 냉동설비 설치부터 유지관리까지"
     />

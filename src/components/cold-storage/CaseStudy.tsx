@@ -32,7 +32,7 @@ export default function CaseStudy() {
           냉동설비 신설공사
         </>
       }
-      image="/images/projects-page/cold-storage.jpg"
+      image="/api/site-images/32c01b10-d98e-413b-ba78-1ebec1a8bb84.jpg"
       imageAlt="농협 저온저장고 냉동설비 신설공사"
       href={projectListHref(1, "저온저장고")}
       details={details}

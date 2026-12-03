@@ -62,8 +62,15 @@ export default function WorkProcess() {
           mobileCarousel
           steps={steps.map((step) => ({
             ...step,
+            imageQuality: step.number === "03" ? 100 : undefined,
+            imageSizes: step.number === "03" ? "(min-width: 1024px) 365px, 90vw" : undefined,
             unoptimized: step.number === "04",
-            imageClassName: step.number === "04" ? "object-[60%_center]" : "",
+            imageClassName:
+              step.number === "03"
+                ? "object-top lg:object-center"
+                : step.number === "04"
+                  ? "object-[60%_center]"
+                  : "",
           }))}
         />
       </div>

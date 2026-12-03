@@ -23,7 +23,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
       </head>
-      <body className="flex min-h-full min-w-0 flex-col overflow-x-clip bg-[#EFF7FB]">
+      <body
+        data-public-site
+        className="flex min-h-full min-w-0 flex-col overflow-x-clip bg-[#EFF7FB]"
+      >
         <SiteFrame>{children}</SiteFrame>
         <PhoneConversionTracking />
         <Suspense fallback={null}>

@@ -7,7 +7,7 @@ import { useRef, useState } from "react";
 const photos = [
   { src: "/images/fabric-duct/advantages.png", alt: "기계실에 설치된 패브릭덕트" },
   {
-    src: "/images/projects/orion-production/cc_P5243349.jpg",
+    src: "/api/site-images/0485e7af-ab33-4018-b45a-d20fc346a606.jpg",
     alt: "생산라인 천장에 설치된 흰색 패브릭덕트",
   },
   { src: "/images/fabric-duct/advantages-factory.jpg", alt: "공장 천장을 따라 설치된 패브릭덕트" },

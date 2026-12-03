@@ -1,3 +1,4 @@
+import { readRequestBytes, RequestBodyError } from "@/src/lib/server/request-body";
 import nodemailer from "nodemailer";
 import { getSmtpPassword } from "@/src/lib/estimate-smtp";
 import { takeEstimateSlot, releaseEstimateSlot } from "@/src/lib/estimate-rate-limit";
@@ -36,21 +37,7 @@ export async function POST(request: Request) {
   let files: File[] = [];
   try {
     const limit = multipart ? estimateLimits.multipartBytes : estimateLimits.jsonBytes;
-    const reader = request.body?.getReader();
-    if (!reader) return fail("입력 내용을 확인해주세요.", 400);
-    const chunks: Uint8Array[] = [];
-    let size = 0;
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      size += value.byteLength;
-      if (size > limit) {
-        await reader.cancel();
-        return fail("문의 내용 또는 첨부파일 용량이 너무 큽니다.", 413);
-      }
-      chunks.push(value);
-    }
-    const body = Buffer.concat(chunks);
+    const body = await readRequestBytes(request, limit);
     if (multipart) {
       const fields = await new Response(body, {
         headers: { "Content-Type": contentType },
@@ -66,7 +53,9 @@ export async function POST(request: Request) {
         return fail("입력 내용을 확인해주세요.", 400);
       data = parsed as Record<string, unknown>;
     }
-  } catch {
+  } catch (error) {
+    if (error instanceof RequestBodyError && error.status === 413)
+      return fail("문의 내용 또는 첨부파일 용량이 너무 큽니다.", 413);
     return fail("입력 내용을 확인해주세요.", 400);
   }
   const fields = readEstimateFields(data);

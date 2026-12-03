@@ -1,3 +1,4 @@
+import { readRequestBytes, RequestBodyError } from "@/src/lib/server/request-body";
 import { randomUUID } from "node:crypto";
 import { getSmtpPassword } from "@/src/lib/estimate-smtp";
 import { takeEstimateSlot, releaseEstimateSlot } from "@/src/lib/estimate-rate-limit";
@@ -28,21 +29,9 @@ export async function POST(request: Request) {
   let data: Record<string, unknown>;
   let files: ReturnType<typeof validateUploadManifest>;
   try {
-    const reader = request.body?.getReader();
-    if (!reader) return fail("입력 내용을 확인해주세요.", 400);
-    const chunks: Uint8Array[] = [];
-    let size = 0;
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      size += value.byteLength;
-      if (size > estimateLimits.jsonBytes) {
-        await reader.cancel();
-        return fail("입력 내용이 너무 큽니다.", 413);
-      }
-      chunks.push(value);
-    }
-    data = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+    if (!request.body) return fail("입력 내용을 확인해주세요.", 400);
+    const body = await readRequestBytes(request, estimateLimits.jsonBytes);
+    data = JSON.parse(body.toString("utf8"));
     if (!data || typeof data !== "object" || Array.isArray(data) || !Array.isArray(data.files))
       return fail("첨부파일 정보를 확인해주세요.", 400);
     const fields = readEstimateFields(data);
@@ -57,7 +46,9 @@ export async function POST(request: Request) {
     );
     if (files.reduce((total, file) => total + file.size, 0) <= estimateLimits.directAttachmentBytes)
       return fail("작은 첨부파일은 문의 양식에서 바로 전송해주세요.", 400);
-  } catch {
+  } catch (error) {
+    if (error instanceof RequestBodyError && error.status === 413)
+      return fail("입력 내용이 너무 큽니다.", 413);
     return fail("첨부파일 형식, 개수, 용량을 확인해주세요. 최대 5개, 합계 20MB입니다.", 400);
   }
   if (

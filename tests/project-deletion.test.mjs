@@ -63,7 +63,7 @@ function setup(initial = record, others = []) {
             return stored;
           },
           finalizeProjectDeletion: async (p, legacy) => {
-            calls.push(["finalize", legacy]);
+            calls.push(["finalize"]);
             stored = legacy
               ? { ...p, title: "Deleted project", photos: [], description: "" }
               : null;
@@ -89,7 +89,7 @@ test("delete uses the authoritative DB photo list, not forged client paths", asy
     photos: [{ src: "/images/forged.jpg", alt: "" }],
   });
   assert.equal(result.cleanupPending, false);
-  assert.deepEqual(service.calls, [["stage"], ["s3", key], ["finalize", false]]);
+  assert.deepEqual(service.calls, [["stage"], ["s3", key], ["finalize"]]);
   assert.equal(service.stored(), null);
 });
 test("shared images are retained and stale active versions cannot delete anything", async () => {
@@ -117,18 +117,13 @@ test("failed S3 cleanup preserves retry information and a retry completes physic
   assert.equal(service.stored(), null);
   assert.equal((await service.permanentlyDeleteProject(record)).cleanupPending, false);
 });
-test("legacy cases keep only a deletion marker and static public files are never deleted", async () => {
+test("a missing DB case never recreates a local seed or writes a deletion marker", async () => {
   const service = setup(null);
   assert.equal(
     (await service.permanentlyDeleteProject({ ...record, id: "legacy", version: 0 }))
       .cleanupPending,
     false,
   );
-  assert.equal(service.stored().title, "Deleted project");
-  assert.equal(service.stored().photos.length, 0);
-  assert.equal(service.pendingProjectDeletion(service.stored()), false);
-  assert.equal(
-    service.calls.some((call) => call[0] === "s3"),
-    false,
-  );
+  assert.equal(service.stored(), null);
+  assert.deepEqual(service.calls, []);
 });

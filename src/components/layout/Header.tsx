@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { services } from "@/src/config/services";
 import Link from "next/link";
 import { Search, Menu, X, ChevronDown, ChevronRight, ArrowRight } from "lucide-react";
 import { useState, useSyncExternalStore } from "react";
@@ -16,51 +17,28 @@ const previewPanelClassName =
 const previewButtonClassName =
   "group/detail mt-5 inline-flex min-h-12 items-center justify-between gap-6 rounded-xl border border-brand-navy bg-brand-navy px-5 py-2.5 text-[20px] font-bold leading-7 text-white transition-colors hover:border-[#006EB8] hover:bg-[#006EB8] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue motion-reduce:transition-none";
 
-const menus = [
-  { label: "회사소개", href: "/about" },
-  {
-    label: "냉동공조",
-    href: "/solutions",
-    submenu: [
-      { label: "냉동기", href: "/solutions" },
-      { label: "저온저장고", href: "/solutions/cold-storage" },
-      { label: "냉각탑", href: "/solutions/cooling-tower" },
-      { label: "항온항습기", href: "/solutions/precision-ac" },
-    ],
-  },
-  {
-    label: "패브릭덕트",
-    href: "/fabric-duct",
-    submenu: [
-      { label: "패브릭덕트 솔루션", href: "/fabric-duct" },
-      { label: "인증서 & 카탈로그", href: "/fabric-duct/resources" },
-    ],
-  },
-  { label: "시공사례", href: "/projects" },
-];
-
 const solutionPreviews = [
   {
-    label: "냉동기",
-    href: "/solutions",
+    label: services.chiller.title,
+    href: services.chiller.href,
     image: "chiller.png",
     description: "냉동기 설치, 교체, 유지보수 및 철거",
   },
   {
-    label: "저온저장고",
-    href: "/solutions/cold-storage",
+    label: services.coldStorage.title,
+    href: services.coldStorage.href,
     image: "cold-storage.png",
     description: "보관 환경에 맞춘 CDU 및 유니트쿨러 설치 및 냉동설비 시공",
   },
   {
-    label: "냉각탑",
-    href: "/solutions/cooling-tower",
+    label: services.coolingTower.title,
+    href: services.coolingTower.href,
     image: "cooling-tower.png",
     description: "냉각탑 설치와 교체, 충진물 및 주요 부품 정비",
   },
   {
-    label: "항온항습기",
-    href: "/solutions/precision-ac",
+    label: services.precisionAc.title,
+    href: services.precisionAc.href,
     image: "precision-ac.png",
     description: "공간의 온도/습도 조건에 맞춘 설치, 수리 및 정기점검",
   },
@@ -68,17 +46,24 @@ const solutionPreviews = [
 
 const fabricPreviews = [
   {
-    label: "패브릭덕트 솔루션",
-    href: "/fabric-duct",
+    label: `${services.fabricDuct.title} 솔루션`,
+    href: services.fabricDuct.href,
     image: "fabric-duct.png",
     description: "공간과 공기 흐름에 맞춘 패브릭덕트 설계, 설치 및 유지관리",
   },
   {
-    label: "인증서 & 카탈로그",
-    href: "/fabric-duct/resources",
+    label: services.fabricResources.title,
+    href: services.fabricResources.href,
     image: "fabric-resources.png",
     description: "패브릭덕트 제품 인증서와 카탈로그를 확인해보세요.",
   },
+];
+
+const menus = [
+  { label: "회사소개", href: "/about" },
+  { label: "냉동공조", href: services.chiller.href, submenu: solutionPreviews },
+  { label: services.fabricDuct.title, href: services.fabricDuct.href, submenu: fabricPreviews },
+  { label: "시공사례", href: "/projects" },
 ];
 
 export default function Header() {
@@ -102,8 +87,8 @@ export default function Header() {
 
   const isMenuActive = (href: string) => {
     if (href === "/projects") return pathname === "/projects" || pathname.startsWith("/projects/");
-    if (href === "/solutions") return pathname.startsWith("/solutions");
-    if (href === "/fabric-duct") return pathname.startsWith("/fabric-duct");
+    if (href === services.chiller.href) return pathname.startsWith(services.chiller.href);
+    if (href === services.fabricDuct.href) return pathname.startsWith(services.fabricDuct.href);
     if (href.includes("#")) return false;
     return pathname === href;
   };
@@ -158,13 +143,15 @@ export default function Header() {
           <nav aria-label="주요 메뉴" className="h-full">
             <ul className="-mx-[clamp(10px,1.5625vw,30px)] flex h-full items-center justify-center">
               {menus.map((menu) => {
-                const isFabric = menu.href === "/fabric-duct";
+                const isFabric = menu.href === services.fabricDuct.href;
                 const previews = isFabric ? fabricPreviews : solutionPreviews;
                 const selectedIndex = isFabric ? fabricPreviewIndex : previewIndex;
                 const selectPreview = isFabric ? setFabricPreviewIndex : setPreviewIndex;
                 const preview = previews[selectedIndex];
                 const previewAction =
-                  preview.href === "/fabric-duct/resources" ? "자료 확인하기" : "서비스 알아보기";
+                  preview.href === services.fabricResources.href
+                    ? "자료 확인하기"
+                    : "서비스 알아보기";
                 return (
                   <li
                     key={menu.href}

@@ -1,11 +1,12 @@
 import PageSectionNavigation from "@/src/components/shared/PageSectionNavigation";
+import { chillerSections } from "@/src/config/services";
 
 const items = [
   ["chiller-service", "주요 서비스"],
   ["chiller-process", "냉동기 설치/교체"],
   ["chiller-removal", "냉동기 철거"],
-  ["chiller-cleaning", "냉동기 세관"],
-  ["chiller-maintenance", "유지보수"],
+  [chillerSections.cleaning.id, "냉동기 세관"],
+  [chillerSections.maintenance.id, "유지보수"],
   ["chiller-products", "주요 냉동기"],
   ["chiller-cases", "시공사례"],
   ["chiller-questions", "자주 묻는 질문"],

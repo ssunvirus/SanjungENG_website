@@ -6,8 +6,6 @@ import RemovalGallery from "./RemovalGallery";
 import ScrapRefund from "./ScrapRefund";
 import { projectListHref } from "@/src/lib/project-list-navigation";
 
-const photoRoot = "/images/projects/hwaseong-absorption-chiller-removal";
-
 // 사진과 단계 설명은 이 목록에서 수정합니다.
 const removalSteps = [
   {
@@ -34,7 +32,7 @@ const removalSteps = [
     title: "배관 분리 및 장비 해체",
     mobileTitle: "분리 및 해체",
     description: "연결 배관을 분리하고, 장비를 해체합니다.",
-    image: `${photoRoot}/photo-03.jpg`,
+    image: "/api/site-images/590c80a0-09c8-4a59-afe2-59a233c0cd16.jpg",
     imageSizes: "(min-width: 1200px) 410px, 90vw",
     alt: "흡수식 냉동기 본체를 절단해 해체하는 작업 현장",
   },
@@ -68,17 +66,26 @@ export default function Removal() {
         <RemovalGallery />
         <div>
           <h3 className="text-balance text-[28px] font-bold leading-[1.45] tracking-tight text-brand-navy lg:text-[36px]">
-            복잡한 현장도, 대형 냉동기도.
+            <span className="inline-block lg:inline">복잡한 현장도,</span>{" "}
+            <span className="inline-block lg:inline">대형 냉동기도.</span>
           </h3>
           <p className="mt-5 text-lg font-semibold leading-8 text-brand-navy/85 lg:text-xl lg:leading-9">
-            장비의 규모와 설치 환경, 반출 동선을 고려하여 현장에 최적화된 철거 작업.
+            <span className="inline-block lg:inline">장비의 규모와 설치 환경,</span>{" "}
+            <span className="inline-block lg:inline">반출 동선을 고려하여</span>{" "}
+            <span className="inline-block lg:inline">현장에 최적화된 철거 작업.</span>
           </p>
           <dl className="mt-7 space-y-3 border-t border-brand-navy/10 pt-6 text-lg font-semibold leading-8 text-brand-navy lg:text-xl">
             {[
-              ["대상 설비", "흡수식, 터보, 스크류 냉동기 등 현장 확인 후 상담"],
-              ["작업 범위", "연결 배관 분리, 장비 해체, 인양 및 반출"],
-              ["사전 확인", "설치 위치, 장비 크기, 반출 경로와 작업 공간"],
-            ].map(([label, text]) => (
+              {
+                label: "대상 설비",
+                phrases: ["흡수식, 터보,", "스크류 냉동기 등", "현장 확인 후 상담"],
+              },
+              { label: "작업 범위", phrases: ["연결 배관 분리,", "장비 해체,", "인양 및 반출"] },
+              {
+                label: "사전 확인",
+                phrases: ["설치 위치,", "장비 크기,", "반출 경로와", "작업 공간"],
+              },
+            ].map(({ label, phrases }) => (
               <div
                 key={label}
                 className="grid grid-cols-[104px_minmax(0,1fr)] items-center gap-3 lg:items-start lg:gap-4"
@@ -86,7 +93,14 @@ export default function Removal() {
                 <dt className="rounded-[5px] border border-brand-blue/25 bg-brand-blue/10 px-2 py-1 text-center font-bold">
                   {label}
                 </dt>
-                <dd className="py-1">{text}</dd>
+                <dd className="py-1">
+                  {phrases.map((phrase, index) => (
+                    <span key={phrase} className="inline-block lg:inline">
+                      {phrase}
+                      {index < phrases.length - 1 ? " " : ""}
+                    </span>
+                  ))}
+                </dd>
               </div>
             ))}
           </dl>

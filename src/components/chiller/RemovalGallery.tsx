@@ -13,7 +13,7 @@ const photos = [
     position: "object-center",
   },
   {
-    src: "/images/projects/hwaseong-absorption-chiller-removal/photo-03.jpg",
+    src: "/api/site-images/590c80a0-09c8-4a59-afe2-59a233c0cd16.jpg",
     alt: "화성시 자원순환시설의 노후 흡수식 냉동기를 해체하는 작업자",
     caption: "자원순환시설 흡수식 냉동기 철거공사",
     position: "object-[center_60%]",

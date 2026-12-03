@@ -1,15 +1,8 @@
 import Image from "next/image";
 import { Link as LinkIcon } from "lucide-react";
-import { projects } from "@/src/components/projects/data";
 
-export default function BlogBanner({
-  projectId,
-  blogUrl: savedBlogUrl,
-}: {
-  projectId?: string;
-  blogUrl?: string;
-}) {
-  const blogUrl = savedBlogUrl ?? projects.find((project) => project.id === projectId)?.blogUrl;
+export default function BlogBanner({ blogUrl: savedBlogUrl }: { blogUrl?: string }) {
+  const blogUrl = savedBlogUrl;
   return (
     <a
       href={blogUrl || "https://blog.naver.com/sanjungeng"}
@@ -23,7 +16,7 @@ export default function BlogBanner({
         className="absolute inset-x-4 top-1/2 h-[90px] -translate-y-1/2 opacity-20 lg:inset-x-auto lg:left-[40.24%] lg:top-[6.21%] lg:h-[87.4%] lg:w-[60.69%] lg:translate-y-0"
       >
         <Image
-          src="/images/projects/wonsam-nonghyup/blog-logo.png"
+          src="/images/shared/blog-logo.png"
           alt=""
           fill
           sizes="(max-width: 1023px) 100vw, 770px"
@@ -42,7 +35,7 @@ export default function BlogBanner({
               className="absolute left-[6px] top-[17px] h-[38px] w-[79px] bg-white"
             />
             <Image
-              src="/images/projects/wonsam-nonghyup/naver-blog.svg"
+              src="/images/shared/naver-blog.svg"
               width={92.8296}
               height={79.47}
               alt=""

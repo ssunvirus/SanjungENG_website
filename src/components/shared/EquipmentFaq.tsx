@@ -124,7 +124,7 @@ export default function EquipmentFaq({
             문의 전 궁금한 내용을 확인해보세요.
           </p>
           <div className="relative mt-3 h-[180px] shrink-0">
-            <div className="absolute left-[155px] top-2 z-10 rounded-2xl bg-white px-4 py-3 text-base font-bold leading-6 text-brand-navy shadow-lg sm:left-[190px]">
+            <div className="absolute left-[155px] top-2 z-10 whitespace-nowrap rounded-2xl bg-white px-4 py-3 text-base font-bold leading-6 text-brand-navy shadow-lg max-[359px]:left-[120px] sm:left-[190px]">
               어떤 내용이
               <br />
               <span className="text-brand-blue">궁금하신가요?</span>

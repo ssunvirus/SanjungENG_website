@@ -18,7 +18,7 @@ export default function CaseStudy() {
           <br /> 충진물 교체공사
         </>
       }
-      image="/images/projects/church-cooling-tower/photo-9.jpg"
+      image="/api/site-images/92d21c7a-f16f-4ed6-88c5-1cf3efd39127.jpg"
       imageAlt="교회 냉각탑 충진물 교체공사"
       href={projectListHref(1, "냉각탑")}
       details={details.map(([icon, title, description]) => ({ icon, title, description }))}

@@ -13,10 +13,8 @@ import {
   ShieldCheck,
   X,
 } from "lucide-react";
-import { projects } from "@/src/components/projects/data";
-import { mergeAdminProjects, parseProject, type ProjectRecord } from "@/src/lib/project-record";
+import { adminProjects, parseProject, type ProjectRecord } from "@/src/lib/project-record";
 import { MAX_PROJECT_IMAGE_BYTES } from "@/src/lib/project-images";
-import { initialLegacyPhotos } from "@/src/lib/legacy-project-photos";
 import { applyProjectOrder, moveProjectInList, type ProjectOrder } from "@/src/lib/project-order";
 import styles from "./admin.module.css";
 import UnusedPhotoCleanup from "./UnusedPhotoCleanup";
@@ -25,19 +23,6 @@ import ProjectEditor from "./ProjectEditor";
 import type { PhotoFeedback } from "./ProjectPhotos";
 
 type Entry = ProjectRecord;
-const initialEntries: Entry[] = projects.map((project) => ({
-  id: project.id,
-  title: project.title,
-  category: project.tag,
-  location: project.location || "",
-  description: project.workDescription || project.description,
-  summary: project.description.slice(0, 50),
-  blogUrl: project.blogUrl,
-  status: "공개",
-  version: 0,
-  photos: initialLegacyPhotos(project.id, project.image, project.title),
-  photosVersion: 1,
-}));
 const emptyEntry = (): Entry => ({
   id: "",
   title: "",
@@ -53,7 +38,7 @@ const emptyEntry = (): Entry => ({
 });
 
 export default function AdminWorkspace() {
-  const [entries, setEntries] = useState(initialEntries);
+  const [entries, setEntries] = useState<Entry[]>([]);
   const [order, setOrder] = useState<ProjectOrder>({ ids: [], version: 0 });
   const [ordering, setOrdering] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -78,7 +63,7 @@ export default function AdminWorkspace() {
           const saved: Entry[] = data.projects;
           const savedOrder: ProjectOrder = data.order || { ids: [], version: 0 };
           setOrder(savedOrder);
-          setEntries(mergeAdminProjects(initialEntries, saved, savedOrder.ids));
+          setEntries(adminProjects(saved, savedOrder.ids));
           setPendingDeletions(data.pendingDeletions || []);
         }
       })

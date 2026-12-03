@@ -1,5 +1,4 @@
 import "server-only";
-import { projects } from "@/src/components/projects/data";
 import {
   getProjectRecord,
   listProjects,
@@ -11,9 +10,7 @@ import { projectImagePathPattern } from "./project-images";
 import type { ProjectRecord } from "./project-record";
 
 export function pendingProjectDeletion(record: ProjectRecord) {
-  if (!record.deleted) return false;
-  const legacy = projects.some((item) => item.id === record.id);
-  return !legacy || record.title !== "Deleted project" || record.photos.length > 0;
+  return record.deleted === true;
 }
 
 function conflict(): never {
@@ -23,22 +20,8 @@ function conflict(): never {
 }
 
 export async function permanentlyDeleteProject(input: ProjectRecord) {
-  const legacy = projects.find((item) => item.id === input.id);
   let record = await getProjectRecord(input.id);
-  if (!record) {
-    if (input.version > 0 || !legacy) return { cleanupPending: false };
-    // Never take the list of objects to delete from a client-supplied payload.
-    record = {
-      id: legacy.id,
-      title: legacy.title,
-      category: legacy.tag,
-      location: "",
-      description: legacy.description,
-      status: "공개",
-      photos: [{ src: legacy.image, alt: legacy.title }],
-      version: 0,
-    };
-  }
+  if (!record) return { cleanupPending: false };
   if (!record.deleted) {
     if (record.version !== input.version) conflict();
     record = await saveProject({ ...record, deleted: true });
@@ -54,7 +37,7 @@ export async function permanentlyDeleteProject(input: ProjectRecord) {
       (src) => projectImagePathPattern.test(src) && !used.has(src),
     );
     for (const src of candidates) await deleteProjectImage(src.split("/").at(-1)!);
-    await finalizeProjectDeletion(record, !!legacy);
+    await finalizeProjectDeletion(record);
     return { cleanupPending: false };
   } catch {
     // Keep the deletion record and photo list for an idempotent retry.

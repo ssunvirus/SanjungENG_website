@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowRightCircle, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { desktopFeaturedProjects, type Project } from "@/src/components/projects/data";
+import type { Project } from "@/src/lib/project-card";
 import useProjectAutoplay from "./useProjectAutoplay";
 import {
   projectListHref,
@@ -13,7 +13,7 @@ import {
 
 const CARD_STEP = 536.25;
 
-export default function Projects({ projects = desktopFeaturedProjects }: { projects?: Project[] }) {
+export default function Projects({ projects = [] }: { projects?: Project[] }) {
   const LAST_SLIDE = Math.max(0, projects.length - 1);
   const trackRef = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
@@ -147,12 +147,7 @@ export default function Projects({ projects = desktopFeaturedProjects }: { proje
                 <div className="relative h-[377px] w-full shrink-0 overflow-hidden">
                   {(project.homeImage ?? project.image) ? (
                     <Image
-                      src={
-                        project.thumbnailImage ===
-                        "/images/projects/pharmaceutical-cold-storage-fabric-duct/thumbnail.jpg"
-                          ? "/images/projects/pharmaceutical-cold-storage-fabric-duct/cover-desktop.webp"
-                          : (project.thumbnailImage ?? project.homeImage ?? project.image)
-                      }
+                      src={project.thumbnailImage ?? project.homeImage ?? project.image}
                       alt={project.title}
                       fill
                       sizes="503px"

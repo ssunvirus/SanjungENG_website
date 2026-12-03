@@ -46,7 +46,7 @@ export default function FabricDuctFaq() {
       id="fabric-duct-faq"
       categories={categories}
       questions={questions}
-      image="/images/projects/pharmaceutical-cold-storage-fabric-duct/thumbnail.jpg"
+      image="/api/site-images/b00aedc2-52a3-44a4-8f25-8b9bd8021442.jpg"
       introduction="패브릭덕트 설계와 설치부터 세척 및 유지관리까지"
     />
   );

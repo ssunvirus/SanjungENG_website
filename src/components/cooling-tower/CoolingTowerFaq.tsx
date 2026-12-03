@@ -58,7 +58,7 @@ export default function CoolingTowerFaq() {
       id="cooling-tower-faq"
       categories={categories}
       questions={questions}
-      image="/images/projects/church-cooling-tower/photo-9.jpg"
+      image="/api/site-images/92d21c7a-f16f-4ed6-88c5-1cf3efd39127.jpg"
       introduction="냉각탑 설치부터 부품 교체와 유지관리까지"
     />
   );

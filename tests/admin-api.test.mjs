@@ -2,6 +2,24 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { loadAdminApi } from "./helpers/load-admin-api.mjs";
 
+test("local read-only mode allows authenticated reads and blocks all admin mutations", async () => {
+  const api = loadAdminApi(
+    {
+      adminAuthConfig: () => ({ origin: "http://localhost:3000" }),
+      getAdminSession: async () => ({}),
+    },
+    { PROJECTS_READ_ONLY: "true" },
+  );
+  assert.equal(await api.checkAdminRequest(), null);
+  const denied = await api.checkAdminRequest(
+    new Request("http://localhost:3000/api/admin/projects", {
+      method: "POST",
+      headers: { origin: "http://localhost:3000" },
+    }),
+  );
+  assert.equal(denied.status, 403);
+});
+
 function setup(authenticated = true) {
   let logins = 0;
   const api = loadAdminApi({

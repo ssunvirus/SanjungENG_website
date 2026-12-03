@@ -40,10 +40,9 @@ export default function SectionNavigation({
   }, [items]);
 
   useEffect(() => {
-    if (!compact && !window.matchMedia("(max-width: 767px)").matches) return;
     const list = listRef.current;
     const selected = list?.querySelector<HTMLElement>('[aria-current="location"]');
-    if (!list || !selected) return;
+    if (!list || !selected || list.scrollWidth <= list.clientWidth + 2) return;
     const itemRect = selected.getBoundingClientRect();
     const listRect = list.getBoundingClientRect();
     list.scrollTo({
@@ -140,7 +139,7 @@ export default function SectionNavigation({
         <button
           type="button"
           aria-label="오른쪽 이동메뉴 더 보기"
-          className={`absolute inset-y-0 right-0 flex w-10 items-center justify-end bg-gradient-to-l from-white via-white/95 to-transparent pr-2 text-brand-navy ${compact ? "min-[768px]:right-4 lg:right-10" : "min-[768px]:hidden"}`}
+          className="absolute inset-y-0 right-0 flex w-10 items-center justify-end bg-gradient-to-l from-white via-white/95 to-transparent pr-2 text-brand-navy min-[768px]:right-4 lg:right-10"
           onClick={() =>
             listRef.current?.scrollBy({
               left: Math.max(140, listRef.current.clientWidth * 0.6),

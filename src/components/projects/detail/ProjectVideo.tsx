@@ -1,4 +1,3 @@
-import { projects } from "@/src/components/projects/data";
 import type { ProjectVideoRecord } from "@/src/lib/project-media";
 
 export default function ProjectVideo({
@@ -14,7 +13,7 @@ export default function ProjectVideo({
         poster: storedVideo.posterKey ? `/api/project-videos/${projectId}?poster=1` : undefined,
         caption: storedVideo.caption,
       }
-    : projects.find((project) => project.id === projectId)?.video;
+    : undefined;
   if (!video) return null;
 
   return (

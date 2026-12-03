@@ -104,9 +104,17 @@ export async function uploadProjectImage(bytes: Uint8Array, contentType: string)
 }
 
 export async function readProjectImage(key: string) {
+  return readImage(key, "projects");
+}
+
+export async function readSiteProjectImage(key: string) {
+  return readImage(key, "projects/shared-site");
+}
+
+async function readImage(key: string, prefix: string) {
   if (!projectImageKeyPattern.test(key)) throw new Error("InvalidImageKey");
   const { Bucket, client } = storage();
-  const result = await client.send(new GetObjectCommand({ Bucket, Key: `projects/${key}` }));
+  const result = await client.send(new GetObjectCommand({ Bucket, Key: `${prefix}/${key}` }));
   if (!result.Body) throw new Error("ImageNotFound");
   // Consume the body fully so its connection returns to the shared pool.
   // Uploads are capped at 5MiB.

@@ -1,3 +1,4 @@
+import { loadServerModule } from "./helpers/load-server-module.mjs";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
@@ -21,6 +22,7 @@ function setup(env, result, fail = false) {
     process: { env },
     console: { error() {} },
     require(name) {
+      if (name === "./server/dynamodb") return dynamodb;
       if (name === "./project-record") return { parseProject };
       if (name === "./project-order") return { parseProjectOrder };
       if (name === "server-only") return {};
@@ -64,6 +66,9 @@ function setup(env, result, fail = false) {
       throw new Error(name);
     },
   };
+  const dynamodb = loadServerModule("dynamodb", {
+    "@aws-sdk/client-dynamodb": sandbox.require("@aws-sdk/client-dynamodb"),
+  });
   runInNewContext(source, sandbox);
   return {
     ...sandbox.exports,
@@ -139,18 +144,14 @@ test("deletion uses PutItem with concurrency and anti-resurrection conditions", 
   assert.ok(db.calls[0].ConditionExpression.includes("attribute_not_exists(deleted)"));
 });
 
-test("final cleanup physically deletes new DB records and retains only a minimal legacy marker", async () => {
+test("final cleanup physically deletes any DB case with version and deletion conditions", async () => {
   const db = setup(config, {});
   const removed = { ...project, deleted: true, version: 4 };
-  await db.finalizeProjectDeletion(removed, false);
+  await db.finalizeProjectDeletion(removed);
   assert.equal(db.calls[0].Key.id.S, project.id);
   assert.equal(db.calls[0].ExpressionAttributeValues[":version"].N, "4");
-  await db.finalizeProjectDeletion(removed, true);
-  const marker = JSON.parse(db.calls[1].Item.document.S);
-  assert.equal(marker.title, "Deleted project");
-  assert.equal(marker.description, "");
-  assert.deepEqual(marker.photos, []);
-  assert.equal(marker.deleted, true);
+  assert.equal(db.calls[0].ExpressionAttributeValues[":deleted"].BOOL, true);
+  assert.equal(db.calls[0].Item, undefined);
 });
 
 test("list filters diagnostic records and reads all pages", async () => {

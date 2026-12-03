@@ -9,12 +9,13 @@ import {
   applyProjectOrder,
   moveProjectInList,
 } from "../src/lib/project-order.ts";
-import { mergeAdminProjects } from "../src/lib/project-record.ts";
-import { mergePublicProjects } from "../src/lib/public-project-data.ts";
+import { adminProjects } from "../src/lib/project-record.ts";
+import { publicCards } from "../src/lib/public-project-data.ts";
 
 const existing = ["a", "b", "c"].map((id) => ({
   id,
   title: id,
+  photos: [],
   category: "냉動공조",
   tag: "냉동기",
   description: "",
@@ -36,8 +37,8 @@ const saved = [
 
 test("admin and public lists share the same persisted order including existing and new cases", () => {
   const ids = ["c", "new-case", "a", "b"];
-  const admin = mergeAdminProjects(existing, saved, ids).map((item) => item.id);
-  const publicIds = mergePublicProjects(existing, saved, ids).map((item) => item.id);
+  const admin = adminProjects([...existing, ...saved], ids).map((item) => item.id);
+  const publicIds = publicCards([...existing, ...saved], ids).map((item) => item.id);
   assert.deepEqual(admin, ids);
   assert.deepEqual(publicIds, ids);
   assert.deepEqual(
@@ -98,7 +99,7 @@ function setup(auth = true, conflict = false) {
         return {
           listProjects: async () => {
             calls.push(["read"]);
-            return saved;
+            return [...existing, ...saved];
           },
           saveProjectOrder: async (order) => {
             calls.push(["write", order]);

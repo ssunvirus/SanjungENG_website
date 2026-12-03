@@ -70,7 +70,7 @@ export default function PrecisionAcFaq() {
       id="precision-ac-faq"
       categories={categories}
       questions={questions}
-      image="/images/projects-page/precision-ac.jpg"
+      image="/api/site-images/f3cbd180-0e9d-4fef-9594-dcf0dc1dbe0d.jpg"
       introduction="항온항습기 설치부터 수리와 유지관리까지"
     />
   );

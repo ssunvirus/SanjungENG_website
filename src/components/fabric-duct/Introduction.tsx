@@ -44,9 +44,9 @@ export default function Introduction() {
           </h3>
           <table className="mt-[24px] lg:mt-[33px] h-auto lg:h-[337px] w-full max-w-[681px] table-fixed border-separate border-spacing-0 text-center text-[14px] lg:text-[20px] tracking-[1px] [&_th:not(:last-child)]:border-r-[5px] [&_td:not(:last-child)]:border-r-[5px] [&_th]:border-transparent [&_td]:border-transparent [&_th]:bg-clip-padding [&_td]:bg-clip-padding [&_tbody_th]:border-t-[10px] [&_tbody_td]:border-t-[10px]">
             <colgroup>
-              <col className="w-1/5" />
-              <col className="w-2/5" />
-              <col className="w-2/5" />
+              <col className="w-1/5 max-[359px]:w-[24%]" />
+              <col className="w-2/5 max-[359px]:w-[38%]" />
+              <col className="w-2/5 max-[359px]:w-[38%]" />
             </colgroup>
             <thead>
               <tr>

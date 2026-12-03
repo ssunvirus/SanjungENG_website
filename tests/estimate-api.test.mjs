@@ -1,3 +1,4 @@
+import { loadServerModule } from "./helpers/load-server-module.mjs";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
@@ -38,6 +39,7 @@ function setup({ mode = "success", configured = true, secretFailure = false } = 
         : {},
     },
     require(name) {
+      if (name.endsWith("server/request-body")) return body;
       if (name.endsWith("estimate-email-body")) return { buildEstimateEmail };
       if (name.endsWith("estimate-origin")) return { isEstimateOriginAllowed };
       if (name === "nodemailer")
@@ -107,6 +109,7 @@ function setup({ mode = "success", configured = true, secretFailure = false } = 
       throw new Error(name);
     },
   };
+  const body = loadServerModule("request-body");
   runInNewContext(source, sandbox);
   return { POST: sandbox.exports.POST, calls, mail };
 }
@@ -117,6 +120,32 @@ function request(data = fields) {
     body: JSON.stringify(data),
   });
 }
+
+test("estimate rejects oversized streams even if cancellation fails and releases the lock", async () => {
+  const api = setup();
+  let cancelled = false;
+  const body = new ReadableStream({
+    start(controller) {
+      controller.enqueue(new Uint8Array(rules.estimateLimits.jsonBytes + 1));
+    },
+    cancel() {
+      cancelled = true;
+      throw new Error("Cancellation failed");
+    },
+  });
+  const input = new Request("https://example.com/api/estimate", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body,
+    duplex: "half",
+  });
+  const result = await api.POST(input);
+  assert.equal(result.status, 413);
+  assert.equal((await result.json()).message, "문의 내용 또는 첨부파일 용량이 너무 큽니다.");
+  assert.equal(cancelled, true);
+  assert.equal(input.body.locked, false);
+  assert.deepEqual(api.calls, []);
+});
 
 test("accepted mail keeps the reserved quota and marks the response received", async () => {
   const api = setup();

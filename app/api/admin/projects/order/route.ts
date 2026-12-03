@@ -1,7 +1,6 @@
 import { adminReply as reply, checkAdminRequest, readAdminJson } from "@/src/lib/admin-api";
 import { listProjects, saveProjectOrder } from "@/src/lib/projects-db";
 import { parseProjectOrder } from "@/src/lib/project-order";
-import { projects as existing } from "@/src/components/projects/data";
 import { revalidateTag } from "next/cache";
 
 export async function POST(request: Request) {
@@ -14,12 +13,7 @@ export async function POST(request: Request) {
   const order = input.value;
   try {
     const records = await listProjects();
-    const deleted = new Set(records.filter((item) => item.deleted).map((item) => item.id));
-    const ids = new Set(
-      [...existing.map((item) => item.id), ...records.map((item) => item.id)].filter(
-        (id) => !deleted.has(id),
-      ),
-    );
+    const ids = new Set(records.filter((item) => !item.deleted).map((item) => item.id));
     if (ids.size !== order.ids.length || order.ids.some((id) => !ids.has(id)))
       return reply({ error: "목록이 변경됐습니다. 새로고침한 뒤 다시 이동해주세요." }, 409);
     const saved = await saveProjectOrder(order);

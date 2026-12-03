@@ -1,3 +1,4 @@
+import { loadServerModule } from "./helpers/load-server-module.mjs";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -26,6 +27,7 @@ function worker(db, env = { PROJECTS_TABLE_NAME: "test", PROJECTS_AWS_REGION: "a
     process: { env },
     Error,
     require(name) {
+      if (name === "./server/dynamodb") return dynamodb;
       if (name === "server-only") return {};
       if (name.startsWith("node:")) return require(name);
       if (name === "@aws-sdk/client-dynamodb")
@@ -73,6 +75,9 @@ function worker(db, env = { PROJECTS_TABLE_NAME: "test", PROJECTS_AWS_REGION: "a
       throw new Error(name);
     },
   };
+  const dynamodb = loadServerModule("dynamodb", {
+    "@aws-sdk/client-dynamodb": sandbox.require("@aws-sdk/client-dynamodb"),
+  });
   runInNewContext(source, sandbox);
   return sandbox.exports;
 }

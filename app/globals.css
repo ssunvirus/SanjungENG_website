@@ -30,6 +30,12 @@ body {
 
 /* Keep section titles concise in the compact layout, including tablets. */
 @media (width < 64rem) {
+  /* Keep Korean words intact; exceptionally long URLs can still wrap. */
+  [data-public-site] main {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
   [data-section-eyebrow] {
     display: none;
   }

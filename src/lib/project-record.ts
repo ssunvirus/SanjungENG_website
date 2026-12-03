@@ -1,6 +1,5 @@
 import { projectImagePathPattern } from "./project-images.ts";
 import { applyProjectOrder } from "./project-order.ts";
-import { completeLegacyProject } from "./legacy-project-photos.ts";
 import { normalizeFabricDuctText } from "./fabric-duct-label.ts";
 import { parseProjectVideo, type ProjectVideoRecord } from "./project-media.ts";
 
@@ -19,6 +18,7 @@ export type ProjectRecord = {
   status: "공개";
   photos: ProjectPhoto[];
   coverPhoto?: string;
+  cardImageFit?: "cover" | "contain";
   version: number;
   deleted?: true;
   photosVersion?: 1;
@@ -36,6 +36,8 @@ export function parseProject(value: unknown): ProjectRecord {
   }
   const id = field("id", 100, true);
   const video = parseProjectVideo(p.video);
+  if (p.cardImageFit !== undefined && p.cardImageFit !== "cover" && p.cardImageFit !== "contain")
+    throw new Error("InvalidProject");
   let blogUrl: string | undefined;
   if (p.blogUrl !== undefined) {
     if (typeof p.blogUrl !== "string" || p.blogUrl.length > 2000) throw new Error("InvalidProject");
@@ -77,7 +79,7 @@ export function parseProject(value: unknown): ProjectRecord {
     } = photo as Record<string, unknown>;
     if (
       typeof src !== "string" ||
-      (!/^\/images\/[a-zA-Z0-9_./%-]+$/.test(src) && !projectImagePathPattern.test(src)) ||
+      !projectImagePathPattern.test(src) ||
       src.includes("..") ||
       /%2e|%2f|%5c/i.test(src) ||
       src.length > 500 ||
@@ -134,6 +136,7 @@ export function parseProject(value: unknown): ProjectRecord {
     ...(blogUrl !== undefined ? { blogUrl } : {}),
     status: "공개",
     photos,
+    ...(p.cardImageFit ? { cardImageFit: p.cardImageFit as "cover" | "contain" } : {}),
     ...(video ? { video } : {}),
     ...(typeof p.coverPhoto === "string" ? { coverPhoto: p.coverPhoto } : {}),
     version: p.version as number,
@@ -142,26 +145,9 @@ export function parseProject(value: unknown): ProjectRecord {
   };
 }
 
-export function mergeAdminProjects(
-  existing: ProjectRecord[],
-  saved: ProjectRecord[],
-  order: string[] = [],
-) {
-  const merged = [
-    ...saved
-      .filter((item) => !item.deleted && !existing.some((base) => base.id === item.id))
-      .sort((a, b) => a.id.localeCompare(b.id)),
-    ...existing
-      .filter((base) => !saved.some((item) => item.id === base.id && item.deleted))
-      .map((base) =>
-        completeLegacyProject(
-          (() => {
-            const record = saved.find((item) => item.id === base.id);
-            return record ? { ...record, blogUrl: record.blogUrl ?? base.blogUrl } : base;
-          })(),
-          base.photos?.[0]?.src,
-        ),
-      ),
-  ];
-  return applyProjectOrder(merged, order);
+export function adminProjects(saved: ProjectRecord[], order: string[] = []) {
+  return applyProjectOrder(
+    saved.filter((item) => !item.deleted).sort((a, b) => a.id.localeCompare(b.id)),
+    order,
+  );
 }

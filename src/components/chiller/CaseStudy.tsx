@@ -18,7 +18,7 @@ export default function CaseStudy() {
           칠러 시스템 구축
         </>
       }
-      image="/images/projects/semiconductor-chiller/source-7.jpg"
+      image="/api/site-images/7fadff7b-92c6-48b0-b13c-825d4bdb97e8.jpg"
       imageAlt="반도체 공장 칠러 시스템 구축 사례"
       href={projectListHref(1, "냉동기")}
       details={details}

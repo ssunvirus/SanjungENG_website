@@ -37,9 +37,12 @@ export default function Customers() {
       <h2 className="mt-4 text-[28px] font-extrabold leading-tight lg:text-[48px]">
         산정이 함께한 <span className="text-brand-blue">주요 현장</span>
       </h2>
-      <p className="mx-auto mt-4 max-w-[900px] text-sm leading-7 text-brand-navy/80 lg:text-lg">
-        산정엔지니어링은 다양한 산업의 주요 기업과 기관 현장에 최적의 냉동공조 솔루션을
-        제공해왔습니다.
+      <p className="mx-auto mt-4 max-w-[900px] break-keep text-sm leading-7 text-brand-navy/80 lg:text-lg lg:break-normal">
+        <span className="inline-block lg:inline">산정엔지니어링은</span>{" "}
+        <span className="inline-block lg:inline">다양한 산업의 주요 기업과</span>{" "}
+        <span className="inline-block lg:inline">기관 현장에</span>{" "}
+        <span className="inline-block lg:inline">최적의 냉동공조 솔루션을</span>{" "}
+        <span className="inline-block lg:inline">제공해왔습니다.</span>
       </p>
       <div className="mt-8 space-y-3 overflow-hidden py-2 lg:mt-10 lg:space-y-4">
         {[customerLogos.slice(0, 8), customerLogos.slice(8)].map((logos, row) => (

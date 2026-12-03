@@ -1,4 +1,5 @@
 import { Droplets, Hammer, Settings, Wrench } from "lucide-react";
+import { chillerSections } from "@/src/config/services";
 
 const chillerServices = [
   {
@@ -14,12 +15,12 @@ const chillerServices = [
   {
     title: "세관 및 정비",
     icon: Droplets,
-    href: "#chiller-cleaning",
+    href: `#${chillerSections.cleaning.id}`,
   },
   {
-    title: "수리 및 유지보수",
+    title: "수리 및 정기점검",
     icon: Settings,
-    href: "#chiller-maintenance",
+    href: `#${chillerSections.maintenance.id}`,
   },
 ];
 
@@ -27,7 +28,7 @@ export default function Services() {
   return (
     <>
       <section
-        aria-labelledby="chiller-services-heading"
+        aria-labelledby={chillerSections.services.id}
         className="mx-auto w-full max-w-[1440px] bg-[#F1FAFD] px-5 py-12 lg:px-[120px] lg:py-16"
       >
         <header className="mb-7 lg:mb-10">
@@ -39,7 +40,7 @@ export default function Services() {
             <span aria-hidden="true" className="h-[2px] w-[46px] bg-brand-blue/60" />
           </p>
           <h2
-            id="chiller-services-heading"
+            id={chillerSections.services.id}
             className="mt-3 text-[28px] font-bold tracking-[1px] text-brand-navy lg:mt-[10px] lg:text-[50px] lg:tracking-[2.5px]"
           >
             냉동기 주요 서비스

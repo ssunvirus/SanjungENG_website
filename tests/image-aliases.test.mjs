@@ -8,17 +8,13 @@ const aliases = JSON.parse(
   readFileSync(new URL("../config/image-aliases.json", import.meta.url), "utf8"),
 );
 
-test("legacy image URLs have physical files matching the canonical image for Amplify compatibility", () => {
-  assert.equal(Object.keys(aliases).length, 23);
+test("legacy image URLs resolve to AWS or retained shared design assets without rewrite chains", () => {
   for (const [source, destination] of Object.entries(aliases)) {
-    assert.ok(existsSync(new URL(`../public${source}`, import.meta.url)), source);
-    assert.ok(existsSync(new URL(`../public${destination}`, import.meta.url)), destination);
-    assert.ok(!aliases[destination], `No rewrite chains: ${source}`);
     assert.ok(!source.includes("..") && !destination.includes(".."));
-    assert.deepEqual(
-      readFileSync(new URL(`../public${source}`, import.meta.url)),
-      readFileSync(new URL(`../public${destination}`, import.meta.url)),
-    );
+    assert.ok(!aliases[destination], `No rewrite chains: ${source}`);
+    if (destination.startsWith("/api/"))
+      assert.match(destination, /^\/api\/(?:project|site)-images\/[0-9a-f-]{36}\.(jpg|png|webp)$/);
+    else assert.ok(existsSync(new URL(`../public${destination}`, import.meta.url)), destination);
   }
 });
 

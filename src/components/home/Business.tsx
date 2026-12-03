@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { services, chillerSections } from "@/src/config/services";
 import Link from "next/link";
 import { ArrowRightCircle, ChevronRight } from "lucide-react";
 import BusinessWorkflow from "./BusinessWorkflow";
@@ -12,25 +13,25 @@ const businessCards = [
     services: "냉동기 / 항온항습기 / 냉각탑",
     image: "/images/home-refresh/business-hvac-card.png",
     imageAlt: "산업용 냉동공조 설비",
-    href: "/solutions",
+    href: services.chiller.href,
   },
   {
     number: "02",
-    title: "패브릭덕트",
+    title: services.fabricDuct.title,
     description: "공간에 맞춘 패브릭덕트 설계, 시공",
     services: "맞춤 설계 / 제작 / 시공",
     image: "/images/business/fabric-duct-card.jpg",
     imageAlt: "실내 천장에 설치된 패브릭덕트",
-    href: "/fabric-duct",
+    href: services.fabricDuct.href,
   },
   {
     number: "03",
-    title: "저온저장고",
+    title: services.coldStorage.title,
     description: "보관 조건에 맞춘 저온저장고 구축",
     services: "저장고 설계 / CDU 및 유니트쿨러 설치",
     image: "/images/cold-storage/process-unit-installation.jpg",
     imageAlt: "저온저장고 설비현장",
-    href: "/solutions/cold-storage",
+    href: services.coldStorage.href,
   },
   {
     number: "04",
@@ -39,7 +40,7 @@ const businessCards = [
     services: "정기점검 / 예방정비 / 수리 / 오버홀",
     image: "/images/business/maintenance-card.jpg",
     imageAlt: "냉동공조 설비 유지보수 현장",
-    href: "/solutions#chiller-cleaning",
+    href: chillerSections.cleaning.href,
   },
 ];
 
@@ -94,7 +95,7 @@ export function BusinessOverview() {
               end: 728,
             },
             {
-              title: "패브릭덕트",
+              title: services.fabricDuct.title,
               description: "CFD 설계 & 시공",
               x: 1526,
               y: 213,
@@ -130,7 +131,7 @@ export function BusinessOverview() {
                   <h3 className="whitespace-nowrap text-[30px] font-bold leading-9 text-[#006EB8]">
                     {index === 2 ? (
                       <Link
-                        href="/solutions#chiller-cleaning"
+                        href={chillerSections.cleaning.href}
                         className="focus-visible:outline-2 focus-visible:outline-brand-blue"
                       >
                         {service.title}
@@ -243,7 +244,7 @@ export function BusinessOverview() {
                                 ? "/images/business/refrigeration-unit-installation.jpg"
                                 : index === 2
                                   ? "/images/business/maintenance-thermal-inspection.jpg"
-                                  : "/images/projects/orion-production/cc_P5243334.jpg"
+                                  : "/api/site-images/759345e2-2289-4c7b-b97a-10cbe58b6dc6.jpg"
                             }
                             alt={
                               index === 0
@@ -355,7 +356,7 @@ export function BusinessAreas() {
           <span className="text-[20px] font-medium tracking-[6px]">OUR BUSINESS</span>
           <span aria-hidden="true" className="h-[2px] w-[46px] bg-current" />
         </div>
-        <h2 className="mt-[10px] text-[60px] font-bold leading-[72px] tracking-[3px] text-brand-navy">
+        <h2 className="relative isolate mt-[10px] text-[60px] font-bold leading-[72px] tracking-[3px] text-brand-navy before:pointer-events-none before:absolute before:-left-[0.35em] before:top-[0.05em] before:-z-10 before:size-[1.1em] before:rounded-full before:bg-brand-blue/30 before:content-['']">
           사업영역
         </h2>
         <div className="mt-[57px] flex w-[1200px] justify-center gap-[35px]">
@@ -365,14 +366,5 @@ export function BusinessAreas() {
         </div>
       </div>
     </section>
-  );
-}
-
-export default function Business() {
-  return (
-    <>
-      <BusinessOverview />
-      <BusinessAreas />
-    </>
   );
 }

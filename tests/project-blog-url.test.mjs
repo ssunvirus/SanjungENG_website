@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { parseProject, mergeAdminProjects } from "../src/lib/project-record.ts";
+import { parseProject, adminProjects } from "../src/lib/project-record.ts";
 
 const project = {
   id: "blog-test",
@@ -23,14 +23,9 @@ test("blog links survive storage and preserve exact Naver post URLs", () => {
   }
 });
 
-test("missing legacy links inherit the code value while explicit clearing stays empty", () => {
-  const base = { ...project, blogUrl: "https://blog.naver.com/sanjungeng/123" };
-  assert.equal(parseProject(project).blogUrl, undefined);
-  assert.equal(mergeAdminProjects([base], [parseProject(project)])[0].blogUrl, base.blogUrl);
-  assert.equal(
-    mergeAdminProjects([base], [parseProject({ ...project, blogUrl: " " })])[0].blogUrl,
-    "",
-  );
+test("only AWS links are used and explicit clearing stays empty", () => {
+  assert.equal(adminProjects([parseProject(project)])[0].blogUrl, undefined);
+  assert.equal(adminProjects([parseProject({ ...project, blogUrl: " " })])[0].blogUrl, "");
 });
 
 test("invalid or unsafe blog destinations are rejected", () => {

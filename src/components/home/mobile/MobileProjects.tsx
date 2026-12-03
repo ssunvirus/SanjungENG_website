@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight, Pause, Play } from "lucide-react";
 import { useRef, useState } from "react";
 import Eyebrow from "@/src/components/shared/SectionEyebrow";
-import { mobileFeaturedProjects, type Project } from "@/src/components/projects/data";
+import type { Project } from "@/src/lib/project-card";
 import useCardAutoplay from "@/src/components/home/useCardAutoplay";
 import {
   projectListHref,
@@ -12,7 +12,7 @@ import {
   projectCategoryForTag,
 } from "@/src/lib/project-list-navigation";
 
-export default function MobileProjects({ cases = mobileFeaturedProjects }: { cases?: Project[] }) {
+export default function MobileProjects({ cases = [] }: { cases?: Project[] }) {
   const [caseIndex, setCaseIndex] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
   const [autoplay, setAutoplay] = useState(true);
@@ -88,12 +88,7 @@ export default function MobileProjects({ cases = mobileFeaturedProjects }: { cas
             <div className="relative aspect-[1.7]">
               {(project.homeImage ?? project.image) ? (
                 <Image
-                  src={
-                    project.thumbnailImage ===
-                    "/images/projects/pharmaceutical-cold-storage-fabric-duct/thumbnail.jpg"
-                      ? "/images/projects/pharmaceutical-cold-storage-fabric-duct/cover-mobile.webp"
-                      : (project.thumbnailImage ?? project.homeImage ?? project.image)
-                  }
+                  src={project.thumbnailImage ?? project.homeImage ?? project.image}
                   alt={project.title}
                   fill
                   sizes="(max-width: 600px) 100vw, 600px"

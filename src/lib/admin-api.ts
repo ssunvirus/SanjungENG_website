@@ -1,4 +1,6 @@
 import "server-only";
+import { readRequestBytes, RequestBodyError } from "./server/request-body";
+export { readRequestBytes, RequestBodyError } from "./server/request-body";
 import { adminAuthConfig, getAdminSession } from "./admin-auth";
 
 export function adminReply(body: unknown, status = 200) {
@@ -10,41 +12,9 @@ export async function checkAdminRequest(request?: Request, message = "다시 로
   if (request && request.headers.get("origin") !== adminAuthConfig().origin)
     return adminReply({ error: "허용되지 않은 요청입니다." }, 403);
   if (!(await getAdminSession())) return adminReply({ error: message }, 401);
+  if (request && process.env.PROJECTS_READ_ONLY === "true")
+    return adminReply({ error: "로컬 조회 전용 모드입니다. 운영 데이터 변경은 차단됩니다." }, 403);
   return null;
-}
-
-export class RequestBodyError extends Error {
-  constructor(public readonly status: 400 | 413) {
-    super("InvalidRequestBody");
-    this.name = "RequestBodyError";
-  }
-}
-
-export async function readRequestBytes(request: Request, maxBytes: number): Promise<Buffer> {
-  const reader = request.body?.getReader();
-  if (!reader) throw new RequestBodyError(400);
-  const chunks: Uint8Array[] = [];
-  let length = 0;
-  try {
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      length += value.byteLength;
-      if (length > maxBytes) {
-        // Even if cancelling the stream fails, preserve the size-limit response.
-        try {
-          await reader.cancel();
-        } catch {
-          /* The request is already rejected. */
-        }
-        throw new RequestBodyError(413);
-      }
-      chunks.push(value);
-    }
-    return Buffer.concat(chunks);
-  } finally {
-    reader.releaseLock();
-  }
 }
 
 type JsonResult<T> = { value: T; response?: never } | { response: Response; value?: never };

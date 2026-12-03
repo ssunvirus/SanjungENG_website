@@ -1,6 +1,6 @@
 import "server-only";
+import { getDynamoDBClient } from "./server/dynamodb";
 import {
-  DynamoDBClient,
   GetItemCommand,
   ScanCommand,
   PutItemCommand,
@@ -10,23 +10,11 @@ import {
 import { parseProject, type ProjectRecord } from "./project-record";
 import { parseProjectOrder, type ProjectOrder } from "./project-order";
 
-// Reuse SDK connection pools within this server process. Credentials remain
-// managed by the SDK's default provider and are not captured in application code.
-const clients = new Map<string, DynamoDBClient>();
-
 function database() {
   const TableName = process.env.PROJECTS_TABLE_NAME;
   const region = process.env.PROJECTS_AWS_REGION;
   if (!TableName || !region) throw new Error("DatabaseUnconfigured");
-  let client = clients.get(region);
-  if (!client) {
-    client = new DynamoDBClient({
-      region,
-      maxAttempts: 2,
-      requestHandler: { connectionTimeout: 3000, requestTimeout: 5000 },
-    });
-    clients.set(region, client);
-  }
+  const client = getDynamoDBClient(region);
   return { TableName, client };
 }
 
@@ -88,7 +76,7 @@ export async function getProjectRecord(id: string): Promise<ProjectRecord | null
   return record;
 }
 
-export async function finalizeProjectDeletion(project: ProjectRecord, keepMarker: boolean) {
+export async function finalizeProjectDeletion(project: ProjectRecord) {
   const { TableName, client } = database();
   const condition = {
     ConditionExpression: "#version = :version AND deleted = :deleted AND entityType = :type",
@@ -99,36 +87,9 @@ export async function finalizeProjectDeletion(project: ProjectRecord, keepMarker
       ":type": { S: "project" },
     },
   };
-  if (keepMarker) {
-    const marker: ProjectRecord = {
-      id: project.id,
-      version: project.version + 1,
-      deleted: true,
-      title: "Deleted project",
-      category: "기타",
-      location: "",
-      description: "",
-      status: "공개",
-      photos: [],
-    };
-    await client.send(
-      new PutItemCommand({
-        TableName,
-        ...condition,
-        Item: {
-          id: { S: marker.id },
-          version: { N: String(marker.version) },
-          deleted: { BOOL: true },
-          entityType: { S: "project" },
-          document: { S: JSON.stringify(marker) },
-        },
-      }),
-    );
-  } else {
-    await client.send(
-      new DeleteItemCommand({ TableName, Key: { id: { S: project.id } }, ...condition }),
-    );
-  }
+  await client.send(
+    new DeleteItemCommand({ TableName, Key: { id: { S: project.id } }, ...condition }),
+  );
 }
 
 export async function listProjects(): Promise<ProjectRecord[]> {

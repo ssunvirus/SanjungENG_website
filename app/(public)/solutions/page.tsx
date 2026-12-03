@@ -1,6 +1,7 @@
 import layoutStyles from "@/src/components/shared/ServiceSectionLayout.module.css";
 import WaveSurface from "@/src/components/shared/WaveSurface";
 import type { Metadata } from "next";
+import { chillerSections } from "@/src/config/services";
 import CaseStudy from "@/src/components/chiller/CaseStudy";
 import ChillerTypes from "@/src/components/chiller/ChillerTypes";
 import EquipmentFaq from "@/src/components/shared/EquipmentFaq";
@@ -51,14 +52,14 @@ export default function SolutionsPage() {
           <Removal />
         </div>
         <div
-          id="chiller-cleaning"
+          id={chillerSections.cleaning.id}
           tabIndex={-1}
           className="scroll-mt-[144px] outline-none lg:scroll-mt-[170px] bg-white/50"
         >
           <TubeCleaning />
         </div>
         <div
-          id="chiller-maintenance"
+          id={chillerSections.maintenance.id}
           tabIndex={-1}
           className="scroll-mt-[144px] outline-none lg:scroll-mt-[170px]"
         >

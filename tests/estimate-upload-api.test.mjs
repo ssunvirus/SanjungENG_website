@@ -1,3 +1,4 @@
+import { loadServerModule } from "./helpers/load-server-module.mjs";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { randomUUID } from "node:crypto";
@@ -52,6 +53,7 @@ function setup(mode) {
             },
     },
     require(name) {
+      if (name.endsWith("server/request-body")) return body;
       if (name.endsWith("estimate-origin")) return { isEstimateOriginAllowed };
       if (name === "node:crypto") return { randomUUID };
       if (name.endsWith("estimate-rules")) return rules;
@@ -78,9 +80,33 @@ function setup(mode) {
       throw new Error(name);
     },
   };
+  const body = loadServerModule("request-body");
   runInNewContext(source, sandbox);
   return { POST: sandbox.exports.POST, calls };
 }
+
+test("upload rejects oversized streams even if cancellation fails and releases the lock", async () => {
+  const api = setup();
+  const body = new ReadableStream({
+    start(controller) {
+      controller.enqueue(new Uint8Array(rules.estimateLimits.jsonBytes + 1));
+    },
+    cancel() {
+      throw new Error("Cancellation failed");
+    },
+  });
+  const input = new Request("https://example.com/api/estimate/attachments/upload", {
+    method: "POST",
+    headers: { origin: "https://example.com", "content-type": "application/json" },
+    body,
+    duplex: "half",
+  });
+  const result = await api.POST(input);
+  assert.equal(result.status, 413);
+  assert.equal((await result.json()).message, "입력 내용이 너무 큽니다.");
+  assert.equal(input.body.locked, false);
+  assert.deepEqual(api.calls, []);
+});
 
 test("upload grants require valid same-origin consent and bounded file metadata", async () => {
   for (const [req, status] of [

@@ -1,49 +1,17 @@
 "use client";
 
-import { ChevronDown, Mail, PhoneCall } from "lucide-react";
+import EstimateField, { estimateFieldClasses } from "@/src/components/estimate/EstimateField";
+import EstimateCategorySelect from "@/src/components/estimate/EstimateCategorySelect";
+import EstimateHoneypot from "@/src/components/estimate/EstimateHoneypot";
+import EstimatePrivacyConsent from "@/src/components/estimate/EstimatePrivacyConsent";
+import EstimateSubmitStatus from "@/src/components/estimate/EstimateSubmitStatus";
+
+import { Mail, PhoneCall } from "lucide-react";
 import { type FormEvent, type ReactNode, useState } from "react";
-import Link from "next/link";
 import { useEstimateForm } from "@/src/hooks/use-estimate-form";
-import { estimateCategories, estimateLimits } from "@/src/lib/estimate-rules";
+import { estimateLimits } from "@/src/lib/estimate-rules";
 
-const fieldClass =
-  "h-[50px] rounded-[8px] border border-[#D1DFE8] bg-[#F7FBFD] px-[14px] text-[14px] text-brand-navy outline-none transition-colors placeholder:text-[#6E7D8C] focus:border-brand-blue";
-
-function RequiredInput({
-  name,
-  label,
-  hint,
-  type = "text",
-  required = true,
-}: {
-  name: string;
-  label: string;
-  hint: string;
-  type?: string;
-  required?: boolean;
-}) {
-  return (
-    <label className="relative min-w-0">
-      <input
-        required={required}
-        name={name}
-        type={type}
-        aria-label={label}
-        placeholder=" "
-        className={`${fieldClass} peer w-full`}
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 hidden items-center gap-1 px-[14px] text-[14px] text-[#6E7D8C] peer-placeholder-shown:flex"
-      >
-        <span>
-          {label} {required && <span className="text-red-600">*</span>}
-        </span>
-        <span>{hint}</span>
-      </span>
-    </label>
-  );
-}
+const fieldClass = estimateFieldClasses.compact;
 
 export type EstimateIntroProps = {
   title?: ReactNode;
@@ -128,14 +96,7 @@ export default function EstimateCta({ title, description, note }: EstimateIntroP
           onSubmit={handleSubmit}
           className="flex min-h-[570px] w-[570px] shrink-0 flex-col gap-[15px] rounded-[15px] bg-white px-[39px] py-[34px] shadow-[0_14px_34px_rgba(16,45,74,0.12)]"
         >
-          <input
-            name="website"
-            type="text"
-            tabIndex={-1}
-            autoComplete="off"
-            aria-hidden="true"
-            className="absolute -left-[9999px]"
-          />
+          <EstimateHoneypot />
           <div>
             <h3 className="text-[26px] font-bold leading-[34px] text-brand-navy">간편 견적 문의</h3>
             <p className="mt-1 text-[14px] leading-[20px] text-[#637382]">
@@ -143,87 +104,51 @@ export default function EstimateCta({ title, description, note }: EstimateIntroP
             </p>
           </div>
           <div className="grid grid-cols-2 gap-3">
-            <RequiredInput
+            <EstimateField
+              variant="compact"
               name="company"
               label="업체명"
               hint="회사명을 입력해주세요"
               required={false}
             />
-            <RequiredInput name="manager" label="담당자명" hint="성함을 입력해주세요" />
-          </div>
-          <div className="relative w-full">
-            <select
+            <EstimateField
+              variant="compact"
+              name="manager"
+              label="담당자명"
+              hint="성함을 입력해주세요"
               required
-              name="category"
-              aria-label="문의 분야"
-              value={category}
-              onChange={(event) => setCategory(event.target.value)}
-              className={`${fieldClass} w-full appearance-none pr-[38px]`}
-            >
-              <option value="" disabled>
-                문의 분야를 선택해주세요
-              </option>
-              {estimateCategories.map((value) => (
-                <option key={value}>{value}</option>
-              ))}
-            </select>
-            {!category && (
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-y-px left-px right-[35px] flex min-w-0 items-center overflow-hidden rounded-l-[7px] bg-[#F7FBFD] pl-[13px] text-[14px] text-brand-navy"
-              >
-                <span className="shrink-0">
-                  문의 분야 <span className="ml-1 text-red-600">*</span>
-                </span>
-                <span className="ml-3 min-w-0 truncate">냉동공조 / 패브릭덕트</span>
-              </span>
-            )}
-            <ChevronDown
-              aria-hidden="true"
-              size={16}
-              strokeWidth={2.5}
-              className="pointer-events-none absolute top-1/2 right-[14px] -translate-y-1/2 text-brand-navy"
             />
           </div>
+          <EstimateCategorySelect variant="compact" value={category} onChange={setCategory} />
           <div className="grid grid-cols-2 gap-3">
-            <RequiredInput name="phone" type="tel" label="연락처" hint="010-0000-0000" />
-            <input
+            <EstimateField
+              variant="compact"
+              name="phone"
+              type="tel"
+              label="연락처"
+              hint="010-0000-0000"
+              required
+            />
+            <EstimateField
+              variant="compact"
               name="email"
               type="email"
-              aria-label="이메일"
+              label="이메일"
               placeholder="이메일  example@company.com"
               className={fieldClass}
             />
           </div>
-          <textarea
+          <EstimateField
+            variant="compact"
+            as="textarea"
             required
             maxLength={estimateLimits.message}
             name="message"
-            aria-label="현장 및 문의 내용"
+            label="현장 및 문의 내용"
             placeholder="현장 및 문의 내용&#10;현장 위치, 설비 종류, 요청 작업을 간단히 입력해주세요."
             className={`${fieldClass} h-[87px] resize-none py-[8px]`}
           />
-          <div className="text-[12px] leading-[18px] text-[#637382]">
-            <div className="mt-1 flex items-center gap-2">
-              <label className="flex cursor-pointer items-center gap-2">
-                <input
-                  required
-                  name="privacy"
-                  type="checkbox"
-                  className="size-[15px] accent-brand-blue"
-                />
-                개인정보 수집 및 이용에 동의합니다.
-              </label>
-              <Link
-                href="/privacy"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="shrink-0 text-[#007FA5] underline"
-              >
-                처리방침 보기
-              </Link>
-            </div>
-          </div>
+          <EstimatePrivacyConsent variant="compact" />
           <button
             type="submit"
             disabled={status === "sending"}
@@ -231,12 +156,7 @@ export default function EstimateCta({ title, description, note }: EstimateIntroP
           >
             {status === "sending" ? "전송 중…" : "무료 견적 요청하기　→"}
           </button>
-          <p
-            aria-live="polite"
-            className={`min-h-[32px] text-center text-[12px] leading-[16px] ${status === "error" ? "text-red-600" : "text-[#007FA5]"}`}
-          >
-            {notice}
-          </p>
+          <EstimateSubmitStatus variant="compact" status={status} notice={notice} />
         </form>
       </div>
     </section>

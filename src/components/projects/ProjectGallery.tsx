@@ -14,7 +14,7 @@ import {
   projectListStorageKey,
   resolveProjectListLocation,
 } from "@/src/lib/project-list-navigation";
-import { projects as existingProjects, type Project } from "./data";
+import type { Project } from "@/src/lib/project-card";
 import ProjectCard from "./ProjectCard";
 import ProjectCategoryIcon from "./ProjectCategoryIcon";
 
@@ -46,7 +46,7 @@ function rememberListing(href: string) {
 }
 
 export default function ProjectGallery({
-  projects = existingProjects,
+  projects = [],
   initialSearch = "",
 }: {
   projects?: Project[];

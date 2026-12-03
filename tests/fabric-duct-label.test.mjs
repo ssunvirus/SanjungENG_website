@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { parseProject } from "../src/lib/project-record.ts";
-import { mergePublicProjects } from "../src/lib/public-project-data.ts";
+import { publicCards } from "../src/lib/public-project-data.ts";
 import { readEstimateFields } from "../src/lib/estimate-rules.ts";
 
 const oldLabel = "\uC12C\uC720\uB355\uD2B8";
@@ -12,7 +12,12 @@ const legacy = {
   location: "",
   description: `${oldLabel} 설치 현장`,
   summary: `${oldLabel} 시공`,
-  photos: [{ src: "/images/legacy.jpg", alt: `${oldLabel} 전경` }],
+  photos: [
+    {
+      src: "/api/admin/project-images/6ebb0b39-3a64-47d7-84bb-c2f18ba33515.jpg",
+      alt: `${oldLabel} 전경`,
+    },
+  ],
   version: 0,
 };
 
@@ -26,7 +31,7 @@ test("saved legacy project labels remain readable with the new category and capt
 });
 
 test("legacy cached cards stay in the fabric category instead of refrigeration", () => {
-  const card = mergePublicProjects([], [legacy])[0];
+  const card = publicCards([legacy])[0];
   assert.equal(card.category, "패브릭덕트");
   assert.equal(card.tag, "패브릭덕트");
   assert.equal(card.title, "패브릭덕트 설치");

@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { parseProject } from "../src/lib/project-record.ts";
-import { legacyPhotoDimensions } from "../src/lib/legacy-project-photos.ts";
 import { parseProjectVideo } from "../src/lib/project-media.ts";
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
@@ -30,7 +29,12 @@ const record = {
 test("S3 photo captions, portrait dimensions and display width survive a DB save and reload", () => {
   const saved = parseProject(JSON.parse(JSON.stringify(record)));
   assert.deepEqual(saved.photos, record.photos);
-  assert.deepEqual(legacyPhotoDimensions(saved.photos[0], saved.id), saved.photos[0]);
+});
+
+test("AWS card fit survives save and reload without a local card definition", () => {
+  const saved = parseProject({ ...record, cardImageFit: "cover" });
+  assert.equal(parseProject(JSON.parse(JSON.stringify(saved))).cardImageFit, "cover");
+  assert.throws(() => parseProject({ ...record, cardImageFit: "invalid" }), /InvalidProject/);
 });
 
 test("stored gallery dimensions must be a bounded positive pair", () => {

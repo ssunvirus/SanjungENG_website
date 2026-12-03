@@ -60,6 +60,26 @@ function setup({ accepted = true } = {}) {
         };
       if (name === "react/jsx-runtime") return require(name);
       if (name === "next/image") return { default: () => null };
+      if (name === "next/link") return { default: "a" };
+      if (name.startsWith("@/src/components/estimate/") || name === "./EstimateField") {
+        const component = name.split("/").at(-1);
+        const code = ts.transpileModule(
+          readFileSync(
+            new URL(`../src/components/estimate/${component}.tsx`, import.meta.url),
+            "utf8",
+          ),
+          {
+            compilerOptions: {
+              module: ts.ModuleKind.CommonJS,
+              target: ts.ScriptTarget.ES2022,
+              jsx: ts.JsxEmit.ReactJSX,
+            },
+          },
+        ).outputText;
+        const child = { ...sandbox, exports: {} };
+        runInNewContext(code, child);
+        return child.exports;
+      }
       if (name === "lucide-react") return { ArrowRight: () => null, Paperclip: () => null };
       if (name.endsWith("estimate-rules")) return rules;
       if (name.endsWith("use-estimate-form"))
@@ -86,6 +106,7 @@ function setup({ accepted = true } = {}) {
   function all(node) {
     if (Array.isArray(node)) return node.flatMap(all);
     if (!node || typeof node !== "object" || !node.props) return [];
+    if (typeof node.type === "function") return all(node.type(node.props));
     return [node, ...all(node.props.children)];
   }
   function find(predicate) {

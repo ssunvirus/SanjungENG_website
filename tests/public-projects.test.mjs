@@ -3,104 +3,53 @@ import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import test from "node:test";
 import ts from "typescript";
-import { mergeAdminProjects } from "../src/lib/project-record.ts";
-import { completeLegacyProject } from "../src/lib/legacy-project-photos.ts";
-import { normalizeFabricDuctText } from "../src/lib/fabric-duct-label.ts";
-import {
-  mergePublicProjects,
-  publicPhotoPath,
-  hasPublishedPhoto,
-} from "../src/lib/public-project-data.ts";
-
+import { adminProjects } from "../src/lib/project-record.ts";
+import { publicCards, hasPublishedPhoto } from "../src/lib/public-project-data.ts";
 const key = "a83d4348-41b8-4a22-a6f0-3bec6e1fea81.png";
-const existing = [
-  {
-    id: "existing",
-    href: "/projects/legacy-address",
-    title: "Original",
-    category: "냉동공조",
-    tag: "냉동기",
-    description: "Original description",
-    image: "/images/original.jpg",
-    imageTop: "-10%",
-  },
-];
 const saved = {
   id: "new-case",
   title: "New case",
-  category: "패브릭덕트",
+  category: "chiller",
   location: "Seoul",
-  description: "New description",
+  description: "Work",
   photos: [{ src: `/api/admin/project-images/${key}`, alt: "Photo" }],
   version: 1,
-  status: "공개",
+  status: "public",
 };
 
-test("public list merges saved records without duplicating or changing legacy addresses", () => {
-  const result = mergePublicProjects(existing, [
-    saved,
-    { ...saved, id: "existing", title: "Updated" },
-  ]);
-  assert.equal(result.length, 2);
-  assert.equal(result[0].href, "/projects/new-case");
-  assert.equal(result[0].category, "패브릭덕트");
-  assert.equal(result[0].image, `/api/project-images/${key}`);
-  assert.equal(result[1].title, "Updated");
-  assert.equal(result[1].href, "/projects/legacy-address");
-  assert.equal(existing[0].title, "Original");
-  assert.deepEqual(mergePublicProjects(existing, []), existing);
-});
-test("public photos expose only paths referenced by saved records", () => {
-  assert.equal(hasPublishedPhoto([saved], key), true);
-  assert.equal(hasPublishedPhoto([], key), false);
-  assert.equal(hasPublishedPhoto([saved], "other.png"), false);
-  assert.equal(publicPhotoPath("/images/original.jpg"), "/images/original.jpg");
-  assert.equal(mergePublicProjects([], [{ ...saved, photos: [] }])[0].image, "");
-});
-
-test("public cards use the selected cover independently of gallery order", () => {
-  const photos = [{ src: "/images/first.jpg", alt: "First" }, ...saved.photos];
-  const record = { ...saved, photos, coverPhoto: saved.photos[0].src };
-  assert.equal(mergePublicProjects([], [record])[0].image, `/api/project-images/${key}`);
+test("public and admin lists use only AWS records and preserve historical URLs", () => {
+  assert.deepEqual(publicCards([]), []);
+  assert.deepEqual(adminProjects([]), []);
+  assert.equal(publicCards([saved])[0].image, `/api/project-images/${key}`);
   assert.equal(
-    mergePublicProjects([], [{ ...record, coverPhoto: undefined }])[0].image,
-    photos[0].src,
+    publicCards([{ ...saved, id: "nonghyup-cold-storage" }])[0].href,
+    "/projects/wonsam-nonghyup",
   );
-  assert.deepEqual(record.photos, photos);
+  const deleted = { ...saved, deleted: true };
+  assert.deepEqual(publicCards([deleted]), []);
+  assert.deepEqual(adminProjects([deleted]), []);
 });
 
-test("saved featured cards use live title, summary and cover instead of the old home image", () => {
-  const base = { ...existing[0], homeImage: "/images/home-old.jpg" };
-  const [card] = mergePublicProjects(
-    [base],
-    [{ ...saved, id: base.id, title: "Edited title", summary: "Short introduction" }],
+test("AWS cover is independent from gallery order and public access ends when unlinked", () => {
+  const photos = [
+    { src: "/api/admin/project-images/b83d4348-41b8-4a22-a6f0-3bec6e1fea81.jpg", alt: "First" },
+    ...saved.photos,
+  ];
+  assert.equal(
+    publicCards([{ ...saved, photos, coverPhoto: saved.photos[0].src }])[0].image,
+    `/api/project-images/${key}`,
   );
-  assert.equal(card.title, "Edited title");
-  assert.equal(card.description, "Short introduction");
-  assert.equal(card.homeImage ?? card.image, `/api/project-images/${key}`);
-  assert.equal(card.href, base.href);
-  assert.equal(mergePublicProjects([base], [])[0].homeImage, base.homeImage);
-  const [empty] = mergePublicProjects([base], [{ ...saved, id: base.id, photos: [] }]);
-  assert.equal(empty.homeImage ?? empty.image, "");
+  assert.equal(hasPublishedPhoto([saved], key), true);
+  assert.equal(hasPublishedPhoto([{ ...saved, deleted: true }], key), false);
+  assert.equal(hasPublishedPhoto([], key), false);
 });
 
-test("deleted cases stay excluded from both lists and public photo access after reload", () => {
-  const removed = { ...saved, deleted: true };
-  const legacyRemoved = { ...removed, id: "existing" };
-  assert.deepEqual(mergePublicProjects(existing, [removed, legacyRemoved]), []);
-  assert.deepEqual(mergeAdminProjects(existing, [removed, legacyRemoved]), []);
-  assert.equal(hasPublishedPhoto([removed], key), false);
-  assert.equal(hasPublishedPhoto([removed, { ...saved, id: "other" }], key), true);
-});
-
-test("DB failures never resurrect legacy cases, and deleted detail routes return not-found", async () => {
-  let fail = true;
-  let removed = true;
+test("DB failure returns no fallback cards and a deleted detail returns not found", async () => {
+  let fail = true,
+    deleted = true;
   const source = ts.transpileModule(
     readFileSync(new URL("../src/lib/public-projects.ts", import.meta.url), "utf8"),
-    {
-      compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
-    },
+    { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } },
   ).outputText;
   const sandbox = {
     exports: {},
@@ -114,40 +63,29 @@ test("DB failures never resurrect legacy cases, and deleted detail routes return
       if (name === "next/navigation")
         return {
           notFound() {
-            throw new Error("NEXT_NOT_FOUND");
+            throw new Error("NOT_FOUND");
           },
         };
-      if (name.endsWith("projects/data")) return { projects: existing };
-      if (name === "./public-project-data") return { mergePublicProjects };
-      if (name === "./legacy-project-photos") return { completeLegacyProject };
-      if (name === "./fabric-duct-label") return { normalizeFabricDuctText };
+      if (name === "./public-project-data") return { publicCards };
+      if (name === "./fabric-duct-label") return { normalizeFabricDuctText: (x) => x };
       if (name === "./projects-db")
         return {
           listProjects: async () => {
             if (fail) throw new Error("Unavailable");
-            return [
-              {
-                ...saved,
-                deleted: removed,
-                title: "\uC12C\uC720\uB355\uD2B8 설치",
-                description: "\uC12C\uC720\uB355\uD2B8 시공",
-              },
-            ];
+            return [{ ...saved, deleted }];
           },
+          getProjectOrder: async () => ({ ids: [] }),
         };
       throw new Error(name);
     },
   };
   runInNewContext(source, sandbox);
   assert.deepEqual(Array.from(await sandbox.exports.publicProjectCards()), []);
-  await assert.rejects(sandbox.exports.publicProject("new-case"));
   await assert.rejects(sandbox.exports.publicProjectRecords());
   fail = false;
-  await assert.rejects(sandbox.exports.publicProject("new-case"), /NEXT_NOT_FOUND/);
-  removed = false;
-  const metadata = await sandbox.exports.publicProjectMetadata("new-case", {});
-  assert.equal(metadata.title, "패브릭덕트 설치 | 산정엔지니어링");
-  assert.equal(metadata.description, "패브릭덕트 시공");
+  await assert.rejects(sandbox.exports.publicProject(saved.id), /NOT_FOUND/);
+  deleted = false;
+  assert.equal((await sandbox.exports.publicProject(saved.id)).title, saved.title);
 });
 
 function imageRoute(records, fail = false) {

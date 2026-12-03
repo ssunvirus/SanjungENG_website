@@ -4,10 +4,9 @@ import { runInNewContext } from "node:vm";
 import { createRequire } from "node:module";
 import test from "node:test";
 import ts from "typescript";
-import { mergeAdminProjects, parseProject } from "../src/lib/project-record.ts";
+import { adminProjects, parseProject } from "../src/lib/project-record.ts";
 import { MAX_PROJECT_IMAGE_BYTES } from "../src/lib/project-images.ts";
 import { applyProjectOrder, moveProjectInList } from "../src/lib/project-order.ts";
-import { initialLegacyPhotos } from "../src/lib/legacy-project-photos.ts";
 
 const require = createRequire(import.meta.url);
 const source = ts.transpileModule(
@@ -101,8 +100,7 @@ async function setup(
       if (name === "next/link") return { default: "a" };
       if (name === "lucide-react") return new Proxy({}, { get: (_, key) => String(key) });
       if (name.endsWith("projects/data")) return { projects: [] };
-      if (name.endsWith("project-record")) return { mergeAdminProjects, parseProject };
-      if (name.endsWith("legacy-project-photos")) return { initialLegacyPhotos };
+      if (name.endsWith("project-record")) return { adminProjects, parseProject };
       if (name.endsWith("project-order")) return { applyProjectOrder, moveProjectInList };
       if (name.endsWith("project-images")) return { MAX_PROJECT_IMAGE_BYTES };
       if (name.endsWith(".css"))
@@ -196,9 +194,18 @@ test("upload failures appear next to the picker and a later selection is allowed
 });
 
 const orderedPhotos = [
-  { src: "/images/first.jpg", alt: "첫 번째 사진 설명" },
-  { src: "/images/second.jpg", alt: "두 번째 사진 설명" },
-  { src: "/images/third.jpg", alt: "세 번째 사진 설명" },
+  {
+    src: "/api/admin/project-images/96bc6fb2-5ef7-41de-a2fd-c3bc97c3f846.jpg",
+    alt: "첫 번째 사진 설명",
+  },
+  {
+    src: "/api/admin/project-images/0039fdb7-f511-4ba4-ad12-bb715006d628.jpg",
+    alt: "두 번째 사진 설명",
+  },
+  {
+    src: "/api/admin/project-images/dc2240bb-9a51-48a2-9b99-bc27bf175ec9.jpg",
+    alt: "세 번째 사진 설명",
+  },
 ];
 
 test("photo move buttons keep captions attached without changing the representative photo", async () => {
@@ -230,7 +237,11 @@ test("photo move buttons keep captions attached without changing the representat
   assert.equal(JSON.parse(save.options.body).coverPhoto, orderedPhotos[0].src);
   assert.deepEqual(
     orderedPhotos.map((photo) => photo.src),
-    ["/images/first.jpg", "/images/second.jpg", "/images/third.jpg"],
+    [
+      "/api/admin/project-images/96bc6fb2-5ef7-41de-a2fd-c3bc97c3f846.jpg",
+      "/api/admin/project-images/0039fdb7-f511-4ba4-ad12-bb715006d628.jpg",
+      "/api/admin/project-images/dc2240bb-9a51-48a2-9b99-bc27bf175ec9.jpg",
+    ],
   );
   assert.equal(
     ui.calls.some((call) => call.url.endsWith("project-images")),
@@ -261,7 +272,12 @@ test("selecting a cover preserves order and deleting it falls back to the first 
   const removed = JSON.parse(saves.at(-1).options.body);
   assert.equal(parseProject(removed).coverPhoto, orderedPhotos[0].src);
   assert.deepEqual(removed.photos, orderedPhotos.slice(0, 2));
-  assert.throws(() => parseProject({ ...selected, coverPhoto: "/images/missing.jpg" }));
+  assert.throws(() =>
+    parseProject({
+      ...selected,
+      coverPhoto: "/api/admin/project-images/e5abaad7-cf80-46ac-b8ca-84751ab5e006.jpg",
+    }),
+  );
 });
 
 test("dragging a photo moves it to the requested position without losing its description", async () => {

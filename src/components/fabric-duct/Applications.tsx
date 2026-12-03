@@ -13,7 +13,7 @@ const applications = ["물류센터", "생산시설", "상업시설", "체육 / 
 const slides: { title: string; image: string; description: string; href?: string }[] = [
   {
     title: "의약품 물류창고",
-    image: "/images/projects/pharmaceutical-cold-storage-fabric-duct/thumbnail.jpg",
+    image: "/api/site-images/b00aedc2-52a3-44a4-8f25-8b9bd8021442.jpg",
     description:
       "적재 배치와 보관 구역을 고려해 공기를 고르게 분배하여, 공간별 온도 편차를 줄이고 안정적인 보관환경과 쾌적한 작업환경을 조성합니다.",
     href: "/projects/pharmaceutical-cold-storage-fabric-duct",
@@ -21,7 +21,7 @@ const slides: { title: string; image: string; description: string; href?: string
   {
     title: "오리온 생산설비",
     href: "/projects/orion-production",
-    image: "/images/projects/orion-production/cc_P5243334.jpg",
+    image: "/api/site-images/759345e2-2289-4c7b-b97a-10cbe58b6dc6.jpg",
     description: "생산 설비와 작업 구역에 맞춰\n공기를 고르게 공급해 쾌적한 작업환경을 조성합니다.",
   },
   {

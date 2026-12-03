@@ -1,8 +1,8 @@
 import "server-only";
+import { getDynamoDBClient } from "./server/dynamodb";
 import { createHash, randomUUID } from "node:crypto";
 import { isIP } from "node:net";
 import {
-  DynamoDBClient,
   GetItemCommand,
   TransactWriteItemsCommand,
   type AttributeValue,
@@ -11,7 +11,6 @@ import {
 type Counter = { id: string; count: number; resetAt: number; version: number };
 type Rule = { id: string; limit: number; windowMs: number };
 export type EstimateSlot = { id: string; rules: { id: string; resetAt: number }[] };
-const clients = new Map<string, DynamoDBClient>();
 const COUNTER_TYPE = "estimate-rate-limit";
 const SLOT_TYPE = "estimate-rate-slot";
 
@@ -19,15 +18,7 @@ function database() {
   const TableName = process.env.PROJECTS_TABLE_NAME;
   const region = process.env.PROJECTS_AWS_REGION;
   if (!TableName || !region) throw new Error("RateLimitUnconfigured");
-  let client = clients.get(region);
-  if (!client) {
-    client = new DynamoDBClient({
-      region,
-      maxAttempts: 2,
-      requestHandler: { connectionTimeout: 3000, requestTimeout: 5000 },
-    });
-    clients.set(region, client);
-  }
+  const client = getDynamoDBClient(region);
   return { TableName, client };
 }
 

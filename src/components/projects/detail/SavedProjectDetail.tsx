@@ -8,11 +8,8 @@ import ProjectVideo from "./ProjectVideo";
 import ProjectInquiryBanner from "./ProjectInquiryBanner";
 import type { ProjectRecord } from "@/src/lib/project-record";
 import { publicPhotoPath } from "@/src/lib/public-project-data";
-import { projects } from "@/src/components/projects/data";
-import { legacyPhotoDimensions } from "@/src/lib/legacy-project-photos";
 
 export default function SavedProjectDetail({ project }: { project: ProjectRecord }) {
-  const base = projects.find((item) => item.id === project.id);
   return (
     <main className="min-w-0 flex-1 bg-[#EFF7FB] text-brand-navy">
       <Hero />
@@ -26,18 +23,15 @@ export default function SavedProjectDetail({ project }: { project: ProjectRecord
             title={project.title}
             description={project.description}
             category={project.category}
-            work={project.summary?.trim() || base?.description || "?"}
+            work={project.summary?.trim() || "—"}
             location={project.location || "—"}
           />
           {project.photos.length > 0 ? (
             <ProjectPhotoGallery
               showAltCaption
               photos={project.photos.map((photo) => ({
-                ...legacyPhotoDimensions(
-                  { ...photo, src: publicPhotoPath(photo.src) },
-                  project.id,
-                  base?.image,
-                ),
+                ...photo,
+                src: publicPhotoPath(photo.src),
                 caption: photo.caption ?? photo.alt,
               }))}
             />
@@ -47,7 +41,7 @@ export default function SavedProjectDetail({ project }: { project: ProjectRecord
             <ProjectListButton />
           </div>
           <ProjectInquiryBanner />
-          <BlogBanner projectId={project.id} blogUrl={project.blogUrl} />
+          <BlogBanner blogUrl={project.blogUrl} />
         </article>
       </WaveSurface>
     </main>

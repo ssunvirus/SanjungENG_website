@@ -7,8 +7,6 @@ import test from "node:test";
 import ts from "typescript";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { projects } from "../src/components/projects/data.ts";
-import * as legacy from "../src/lib/legacy-project-photos.ts";
 import { publicPhotoPath } from "../src/lib/public-project-data.ts";
 import { normalizeFabricDuctText } from "../src/lib/fabric-duct-label.ts";
 
@@ -34,15 +32,9 @@ function component(relative) {
         return { default: ({ children, ...props }) => React.createElement("a", props, children) };
       if (name.endsWith("/shared/WaveSurface"))
         return { default: ({ children }) => React.createElement(React.Fragment, null, children) };
-      if (name.endsWith("/projects/data")) return { projects };
-      if (name.endsWith("/legacy-project-photos")) return legacy;
       if (name.endsWith("/public-project-data")) return { publicPhotoPath };
       if (name.endsWith("/fabric-duct-label")) return { normalizeFabricDuctText };
-      if (
-        ["./ProjectPhotoGallery", "./ProjectOverview", "./AjuGallery", "./ProjectVideo"].includes(
-          name,
-        )
-      )
+      if (["./ProjectPhotoGallery", "./ProjectOverview", "./ProjectVideo"].includes(name))
         return component(path.relative(root, path.resolve(path.dirname(file), `${name}.tsx`)));
       if (name.startsWith("./") || name.startsWith("@/")) return { default: () => null };
       return require(name);
@@ -55,7 +47,6 @@ function component(relative) {
 const SavedProjectDetail = component(
   "src/components/projects/detail/SavedProjectDetail.tsx",
 ).default;
-const AjuGallery = component("src/components/projects/detail/AjuGallery.tsx").default;
 const Gallery = component("src/components/projects/detail/ProjectPhotoGallery.tsx").default;
 
 test("admin-saved work description appears once between the title and information cards", () => {
@@ -113,51 +104,31 @@ test("old saved photo captions and alternative text use the current public label
   assert.ok(html.includes("패브릭덕트 전경"));
   assert.ok(html.includes("패브릭덕트 세척"));
 });
-const base = projects.find((item) => item.id === "aju-pharmaceutical");
 const record = {
-  id: base.id,
-  title: base.title,
-  category: base.tag,
+  id: "aws-case",
+  title: "AWS case",
+  category: "chiller",
   location: "",
   description: "",
-  status: "공개",
+  status: "public",
   version: 1,
-  photosVersion: 1,
-  photos: legacy.initialLegacyPhotos(base.id, base.image, base.title),
+  photos: [
+    {
+      src: "/api/admin/project-images/a83d4348-41b8-4a22-a6f0-3bec6e1fea81.png",
+      alt: "Photo one",
+      width: 800,
+      height: 1200,
+      displayWidth: 760,
+    },
+    { src: "/api/admin/project-images/b83d4348-41b8-4a22-a6f0-3bec6e1fea81.jpg", alt: "Photo two" },
+  ],
 };
 
-test("pharmaceutical case keeps its cover, ordered admin captions and video after an admin save", () => {
-  const base = projects.find((item) => item.id === "pharmaceutical-cold-storage-fabric-duct");
-  const photos = legacy.initialLegacyPhotos(base.id, base.image, base.title);
-  assert.equal(photos.length, 8);
-  assert.equal(photos[0].src, base.image);
-  photos.forEach((photo, index) => {
-    assert.ok(photo.src.endsWith(`photo-${String(index + 1).padStart(2, "0")}.jpg`));
-    assert.equal(photo.alt, legacy.legacyProjectPhotos[base.id][index].caption);
-    readFileSync(path.join(root, "public", photo.src));
-  });
-  readFileSync(path.join(root, "public", base.video.src));
-  assert.equal(base.blogUrl, "https://blog.naver.com/sanjungeng/224463574892");
-  const html = renderToStaticMarkup(
-    React.createElement(SavedProjectDetail, {
-      project: { ...record, id: base.id, title: base.title, photos },
-    }),
-  );
-  assert.equal((html.match(/<figcaption/g) || []).length, 9);
-  assert.ok(html.includes(base.video.src));
-  assert.match(html, /preload="metadata"/);
-  assert.equal(html.includes("autoPlay"), false);
-});
-
-test("saved default Aju gallery displays a caption for every photo", () => {
-  const html = renderToStaticMarkup(
-    React.createElement(SavedProjectDetail, {
-      project: record,
-      legacyGallery: React.createElement(AjuGallery),
-    }),
-  );
+test("saved gallery renders AWS dimensions and captions without a local gallery", () => {
+  const html = renderToStaticMarkup(React.createElement(SavedProjectDetail, { project: record }));
   assert.equal((html.match(/<figcaption/g) || []).length, record.photos.length);
-  for (const photo of record.photos) assert.ok(html.includes(photo.alt), photo.alt);
+  assert.ok(html.includes("Photo one"));
+  assert.ok(html.includes("max-width:760px"));
 });
 
 test("edited admin descriptions appear below the photos instead of only in alt text", () => {
@@ -170,7 +141,6 @@ test("edited admin descriptions appear below the photos instead of only in alt t
   const html = renderToStaticMarkup(
     React.createElement(SavedProjectDetail, {
       project: updated,
-      legacyGallery: React.createElement(AjuGallery),
     }),
   );
   assert.match(html, /<figcaption[^>]*>관리자에서 수정한 사진 설명<\/figcaption>/);
@@ -189,22 +159,16 @@ test("explicit empty captions stay hidden and custom captions take precedence", 
   assert.match(html, /<figcaption[^>]*>직접 지정한 설명<\/figcaption>/);
 });
 
-test("saved description is authoritative even when it matches old alt and differs from a code caption", () => {
-  const base = projects.find((item) => item.id === "pyeongtaek-food-factory-duct-cleaning");
-  const original = legacy.legacyProjectPhotos[base.id][0];
-  assert.notEqual(original.alt, original.caption);
+test("AWS caption is authoritative and explicitly empty captions remain hidden", () => {
   const project = {
     ...record,
-    id: base.id,
-    title: base.title,
-    photos: [{ src: original.src, alt: original.alt }],
+    photos: [{ ...record.photos[0], alt: "Accessible text", caption: "AWS caption" }],
   };
   const html = renderToStaticMarkup(React.createElement(SavedProjectDetail, { project }));
-  const caption = html.match(/<figcaption[^>]*>(.*?)<\/figcaption>/s)?.[1];
-  assert.equal(caption, original.alt);
+  assert.match(html, /<figcaption[^>]*>AWS caption<\/figcaption>/);
   const cleared = renderToStaticMarkup(
     React.createElement(SavedProjectDetail, {
-      project: { ...project, photos: [{ src: original.src, alt: "" }] },
+      project: { ...project, photos: [{ ...project.photos[0], caption: "" }] },
     }),
   );
   assert.equal(cleared.includes("<figcaption"), false);

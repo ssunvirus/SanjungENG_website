@@ -1,4 +1,5 @@
 ﻿import Image from "next/image";
+import { services, chillerSections } from "@/src/config/services";
 import Link from "next/link";
 import { ArrowRightCircle, ClipboardCheck, Snowflake, Wrench, Wind } from "lucide-react";
 import Eyebrow from "@/src/components/shared/SectionEyebrow";
@@ -6,34 +7,34 @@ import BusinessWorkflow from "@/src/components/home/BusinessWorkflow";
 
 const business = [
   {
-    title: "냉동기",
+    title: services.chiller.title,
     description: "설치/철거/수리/유지보수",
-    image: "/images/projects/semiconductor-chiller/source-7.jpg",
-    href: "/solutions",
+    image: "/api/site-images/7fadff7b-92c6-48b0-b13c-825d4bdb97e8.jpg",
+    href: services.chiller.href,
   },
   {
-    title: "저온저장고",
+    title: services.coldStorage.title,
     description: "설계/시공",
     image: "/images/cold-storage/process-unit-installation.jpg",
-    href: "/solutions/cold-storage",
+    href: services.coldStorage.href,
   },
   {
-    title: "냉각탑",
+    title: services.coolingTower.title,
     description: "설치/교체/부품 정비",
     image: "/images/business/cooling-tower-card.jpg",
-    href: "/solutions/cooling-tower",
+    href: services.coolingTower.href,
   },
   {
-    title: "항온항습기",
+    title: services.precisionAc.title,
     description: "설치/교체/수리/유지보수",
     image: "/images/business/precision-ac-card.jpg",
-    href: "/solutions/precision-ac",
+    href: services.precisionAc.href,
   },
   {
-    title: "패브릭덕트",
+    title: services.fabricDuct.title,
     description: "패브릭덕트 설계/시공",
     image: "/images/business/fabric-duct-card.jpg",
-    href: "/fabric-duct",
+    href: services.fabricDuct.href,
   },
 ];
 
@@ -50,20 +51,30 @@ export function MobileBusinessOverview() {
         </p>
         <div className="mt-6 grid grid-cols-2 gap-3 px-5">
           {[
-            { icon: Snowflake, title: "냉동설비", text: "설치 & 교체", href: "/solutions" },
+            {
+              icon: Snowflake,
+              title: "냉동설비",
+              text: "설치 & 교체",
+              href: services.chiller.href,
+            },
             {
               icon: Wrench,
               title: "수리 & 오버홀",
               text: "성능 복구",
-              href: "/solutions#maintenance",
+              href: chillerSections.maintenance.href,
             },
             {
               icon: ClipboardCheck,
               title: "유지보수 & 정기점검",
               text: "정기점검",
-              href: "/solutions#maintenance",
+              href: chillerSections.maintenance.href,
             },
-            { icon: Wind, title: "패브릭덕트", text: "CFD 설계 & 시공", href: "/fabric-duct" },
+            {
+              icon: Wind,
+              title: services.fabricDuct.title,
+              text: "CFD 설계 & 시공",
+              href: services.fabricDuct.href,
+            },
           ].map((service) => (
             <Link
               key={service.title}
@@ -93,14 +104,16 @@ export function MobileBusinessAreas() {
     <section className="mx-auto w-full max-w-[600px] px-5 py-8 md:max-w-[960px] md:px-8">
       <Eyebrow variant="compact">OUR BUSINESS</Eyebrow>
       <div className="mt-3 flex items-center justify-between">
-        <h2 className="text-[28px] font-extrabold">사업영역</h2>
+        <h2 className="relative isolate text-[28px] font-extrabold before:pointer-events-none before:absolute before:-left-[0.35em] before:top-[0.05em] before:-z-10 before:size-[1.1em] before:rounded-full before:bg-brand-blue/30 before:content-['']">
+          사업영역
+        </h2>
       </div>
       <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
         {business.map((item) => (
           <Link
             key={item.title}
             href={item.href}
-            className={`group flex min-w-0 flex-col overflow-hidden rounded-[20px] border border-brand-navy/10 bg-white shadow-[0_4px_16px_rgba(16,46,73,0.06)] transition-[border-color,box-shadow] hover:border-brand-blue/50 hover:shadow-[0_8px_24px_rgba(16,46,73,0.1)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue motion-reduce:transition-none ${item.href === "/fabric-duct" ? "col-span-2 md:col-span-1" : ""}`}
+            className={`group flex min-w-0 flex-col overflow-hidden rounded-[20px] border border-brand-navy/10 bg-white shadow-[0_4px_16px_rgba(16,46,73,0.06)] transition-[border-color,box-shadow] hover:border-brand-blue/50 hover:shadow-[0_8px_24px_rgba(16,46,73,0.1)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue motion-reduce:transition-none ${item.href === services.fabricDuct.href ? "col-span-2 md:col-span-1" : ""}`}
           >
             <div className="relative h-[140px] w-full shrink-0 overflow-hidden bg-[#EAF3F8] md:h-[170px]">
               {item.image && (
@@ -109,12 +122,12 @@ export function MobileBusinessAreas() {
                   alt={item.title}
                   fill
                   sizes={
-                    item.href === "/fabric-duct"
-                      ? "(min-width: 768px) 300px, (min-width: 600px) 560px, calc(100vw - 40px)"
-                      : "(min-width: 768px) 300px, (min-width: 600px) 274px, calc((100vw - 52px) / 2)"
+                    item.href === services.fabricDuct.href
+                      ? "(min-width: 960px) 286px, (min-width: 768px) calc(33.333333vw - 34px), (min-width: 600px) 558px, calc(100vw - 42px)"
+                      : "(min-width: 960px) 286px, (min-width: 768px) calc(33.333333vw - 34px), (min-width: 600px) 272px, calc(50vw - 28px)"
                   }
                   className={
-                    item.href === "/fabric-duct"
+                    item.href === services.fabricDuct.href
                       ? "object-cover object-[center_35%]"
                       : "object-cover"
                   }
@@ -122,7 +135,7 @@ export function MobileBusinessAreas() {
               )}
             </div>
             <div className="min-w-0 flex-1 p-3.5 md:p-4">
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center justify-between gap-2 max-[359px]:flex-col max-[359px]:items-start">
                 <h3 className="min-w-0 break-keep text-[18px] font-bold text-brand-navy md:text-[20px]">
                   {item.title}
                 </h3>
@@ -140,14 +153,5 @@ export function MobileBusinessAreas() {
         ))}
       </div>
     </section>
-  );
-}
-
-export default function MobileBusiness() {
-  return (
-    <>
-      <MobileBusinessOverview />
-      <MobileBusinessAreas />
-    </>
   );
 }

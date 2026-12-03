@@ -1,10 +1,11 @@
 import Image from "next/image";
+import { services, chillerSections } from "@/src/config/services";
 import Link from "next/link";
 
 const areas = [
   {
     title: "냉동설비",
-    href: "/solutions",
+    href: services.chiller.href,
     image: "/images/about/business-refrigeration.jpg",
     quality: 75,
     top: "-35.91%",
@@ -18,8 +19,8 @@ const areas = [
     ],
   },
   {
-    title: "패브릭덕트",
-    href: "/fabric-duct",
+    title: services.fabricDuct.title,
+    href: services.fabricDuct.href,
     image: "/images/about/business-fabric-duct.jpg",
     quality: 85,
     top: "-24.56%",
@@ -32,9 +33,9 @@ const areas = [
     ],
   },
   {
-    title: "저온저장고",
-    href: "/solutions/cold-storage",
-    image: "/images/projects/wonsam-nonghyup/photo-4.jpg",
+    title: services.coldStorage.title,
+    href: services.coldStorage.href,
+    image: "/api/site-images/62529ed3-2bcd-40ea-b387-e689779d7737.jpg",
     quality: 85,
     top: "-17.96%",
     lines: [
@@ -48,8 +49,8 @@ const areas = [
   },
   {
     title: "수리 & 정기점검",
-    href: "/solutions#chiller-services-heading",
-    image: "/images/projects/church-cooling-tower/photo-1.jpg",
+    href: chillerSections.services.href,
+    image: "/api/site-images/95dbb67d-547e-411c-b501-c94f3742e70b.jpg",
     quality: 75,
     top: "-20.52%",
     lines: [
