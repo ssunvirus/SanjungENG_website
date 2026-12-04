@@ -53,7 +53,7 @@ export default async function Home() {
           <BusinessOverview />
         </div>
         <div className="relative mt-6 lg:-mt-[2px]">
-          <WaveSurface blendTop="mobile">
+          <WaveSurface blendTop>
             <div className="lg:hidden">
               <MobileBusinessAreas />
               <MobileProjects cases={mobileCases} />

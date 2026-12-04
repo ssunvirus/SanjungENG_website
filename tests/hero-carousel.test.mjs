@@ -4,6 +4,7 @@ import { runInNewContext } from "node:vm";
 import test from "node:test";
 import ts from "typescript";
 import { desktopMediaQuery } from "../src/lib/responsive-breakpoints.ts";
+import { loadAutoplayActivity } from "./helpers/autoplay-environment.mjs";
 
 function setup() {
   const state = [],
@@ -42,21 +43,24 @@ function setup() {
         pending = undefined;
       },
     },
-    require: () => ({
-      useState: (initial) => {
-        const index = cursor++;
-        if (!(index in state)) state[index] = initial;
-        return [
-          state[index],
-          (next) => {
-            state[index] = typeof next === "function" ? next(state[index]) : next;
+    require: (id) =>
+      id !== "react"
+        ? loadAutoplayActivity(sandbox)
+        : {
+            useState: (initial) => {
+              const index = cursor++;
+              if (!(index in state)) state[index] = initial;
+              return [
+                state[index],
+                (next) => {
+                  state[index] = typeof next === "function" ? next(state[index]) : next;
+                },
+              ];
+            },
+            useEffect: (fn) => {
+              effect = fn;
+            },
           },
-        ];
-      },
-      useEffect: (fn) => {
-        effect = fn;
-      },
-    }),
   };
   const code = ts.transpileModule(
     readFileSync(new URL("../src/hooks/use-hero-carousel.ts", import.meta.url), "utf8"),

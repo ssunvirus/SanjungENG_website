@@ -1,3 +1,4 @@
+import { glassInquiryButton, glassProjectsButton } from "@/src/lib/button-styles";
 import Image from "@/src/components/shared/ProjectImage";
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
@@ -140,7 +141,10 @@ export default function ServiceHero({
           <div
             className={`flex flex-col gap-3 lg:flex-row lg:gap-[26px]${spaced ? " mt-5 lg:mt-[34px]" : ""}`}
           >
-            <Link href={projectsHref} className={`${action} ${radius} bg-brand-button`}>
+            <Link
+              href={projectsHref}
+              className={`${action} ${radius} ${glassProjectsButton} transition-colors`}
+            >
               {chiller ? (
                 <>
                   <span className="lg:hidden">시공사례</span>
@@ -153,7 +157,7 @@ export default function ServiceHero({
             </Link>
             <Link
               href={contactHref}
-              className={`${action} ${radius} border border-white lg:border-0 lg:bg-white/30`}
+              className={`${action} ${radius} ${glassInquiryButton} transition-colors`}
             >
               견적문의 {arrow}
             </Link>

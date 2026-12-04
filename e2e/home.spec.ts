@@ -23,19 +23,22 @@ test("single Hero/customers, indicators, resize and manual controls", async ({
     "aria-current",
     "true",
   );
-  await hero.getByRole("button", { name: "다음 슬라이드" }).click();
+  await hero.getByRole("button", { name: "1번 슬라이드 보기" }).click();
   await expect(hero.getByRole("button", { name: "1번 슬라이드 보기" })).toHaveAttribute(
     "aria-current",
     "true",
   );
-  await hero.getByRole("button", { name: "이전 슬라이드" }).click();
+  await hero.getByRole("button", { name: "2번 슬라이드 보기" }).click();
   await expect(hero.getByRole("button", { name: "2번 슬라이드 보기" })).toHaveAttribute(
     "aria-current",
     "true",
   );
 });
 
-test("Hero autoplay pause/resume and reduced motion", async ({ page, browserName }) => {
+test("Hero autoplay, indicator selection stops autoplay, and reduced motion", async ({
+  page,
+  browserName,
+}) => {
   const realTimers = browserName === "webkit";
   const advance = async (ms: number) => {
     // WebKit clock emulation missed a real running timer; measure actual elapsed intervals instead.
@@ -59,15 +62,12 @@ test("Hero autoplay pause/resume and reduced motion", async ({ page, browserName
     "aria-current",
     "true",
   );
-  await page.getByRole("button", { name: "슬라이드 일시 정지" }).click();
+  await page.getByRole("button", { name: "2번 슬라이드 보기" }).click();
   await advance(7000);
   await expect(page.getByRole("button", { name: "2번 슬라이드 보기" })).toHaveAttribute(
     "aria-current",
     "true",
   );
-  await page.getByRole("button", { name: "슬라이드 자동 재생" }).click();
-  await advance(6500);
-  await expect(first).toHaveAttribute("aria-current", "true");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.reload();
   await expect(first).toHaveAttribute("aria-current", "true");

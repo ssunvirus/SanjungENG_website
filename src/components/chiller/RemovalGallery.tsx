@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "@/src/components/shared/ProjectImage";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { startVisibleInterval } from "@/src/lib/autoplay-activity";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 // 사진과 사진 안의 설명은 이 목록에서 수정합니다.
@@ -27,21 +28,25 @@ const photos = [
 ];
 
 export default function RemovalGallery() {
+  const galleryRef = useRef<HTMLElement>(null);
   const [index, setIndex] = useState(0);
   const move = (direction: number) =>
     setIndex((current) => (current + direction + photos.length) % photos.length);
 
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setIndex((current) => (current + 1) % photos.length);
-    }, 5000);
-
-    return () => window.clearInterval(timer);
-  }, [index]);
+  useEffect(
+    () =>
+      startVisibleInterval(
+        galleryRef.current,
+        () => setIndex((current) => (current + 1) % photos.length),
+        5000,
+      ),
+    [index],
+  );
 
   return (
     <div className="min-w-0">
       <figure
+        ref={galleryRef}
         aria-label="냉동기 철거 현장 사진"
         aria-roledescription="캐러셀"
         tabIndex={0}

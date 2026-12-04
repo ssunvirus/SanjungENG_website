@@ -1,4 +1,5 @@
 "use client";
+import DesktopPicture from "@/src/components/shared/DesktopPicture";
 import Image from "@/src/components/shared/ProjectImage";
 import Link from "next/link";
 import { ArrowRight, ArrowRightCircle, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
@@ -146,19 +147,21 @@ export default function Projects({ projects = [] }: { projects?: Project[] }) {
               <>
                 <div className="relative h-[377px] w-full shrink-0 overflow-hidden">
                   {(project.homeImage ?? project.image) ? (
-                    <Image
-                      src={project.thumbnailImage ?? project.homeImage ?? project.image}
-                      alt={project.title}
-                      fill
-                      sizes="503px"
-                      quality={project.id === "pharmaceutical-cold-storage-fabric-duct" ? 90 : 75}
-                      unoptimized={project.image.startsWith("/api/project-images/")}
-                      className={
-                        project.imageFit === "contain"
-                          ? "bg-[#E3EDF3] object-contain"
-                          : "object-cover transition-transform duration-300 motion-safe:group-hover:scale-[1.025]"
-                      }
-                    />
+                    <DesktopPicture>
+                      <Image
+                        src={project.thumbnailImage ?? project.homeImage ?? project.image}
+                        alt={project.title}
+                        fill
+                        sizes="503px"
+                        quality={project.id === "pharmaceutical-cold-storage-fabric-duct" ? 90 : 75}
+                        unoptimized={project.image.startsWith("/api/project-images/")}
+                        className={
+                          project.imageFit === "contain"
+                            ? "bg-[#E3EDF3] object-contain"
+                            : "object-cover transition-transform duration-300 motion-safe:group-hover:scale-[1.025]"
+                        }
+                      />
+                    </DesktopPicture>
                   ) : (
                     <div className="flex h-full items-center justify-center bg-[#E3EDF3] text-brand-navy/50">
                       사진 준비 중

@@ -4,8 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image, { type ImageProps } from "next/image";
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, X, ZoomIn } from "lucide-react";
+import DesktopPicture from "@/src/components/shared/DesktopPicture";
 import WorkProcessCards from "@/src/components/shared/WorkProcessCards";
 import { projectListHref } from "@/src/lib/project-list-navigation";
+import { startVisibleInterval } from "@/src/lib/autoplay-activity";
 
 const steps = [
   {
@@ -38,7 +40,7 @@ function previewPhoto(src: string) {
 
 function CleaningImage({ src, alt, ...props }: Omit<ImageProps, "src"> & { src: string }) {
   return (
-    <picture>
+    <picture className={props.fill ? "absolute inset-0 block" : undefined}>
       <source media="(max-width: 1023px)" srcSet={mobilePhoto(src)} type="image/webp" />
       <Image {...props} src={src} alt={alt} />
     </picture>
@@ -46,13 +48,17 @@ function CleaningImage({ src, alt, ...props }: Omit<ImageProps, "src"> & { src: 
 }
 
 export default function TubeCleaning() {
+  const stepPhoto = useRef<HTMLDivElement>(null);
   const [activeStep, setActiveStep] = useState(0);
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      setActiveStep((current) => (current + 1) % steps.length);
-    }, 5000);
-    return () => window.clearTimeout(timer);
-  }, [activeStep]);
+  useEffect(
+    () =>
+      startVisibleInterval(
+        stepPhoto.current,
+        () => setActiveStep((current) => (current + 1) % steps.length),
+        5000,
+      ),
+    [activeStep],
+  );
 
   const [comparisonIndex, setComparisonIndex] = useState(0);
   const comparisonTrack = useRef<HTMLDivElement>(null);
@@ -207,19 +213,22 @@ export default function TubeCleaning() {
         </div>
         <div
           id="cleaning-step-photo"
+          ref={stepPhoto}
           role="region"
           aria-label={`${selectedStep.title} 사진`}
           className="relative hidden overflow-hidden rounded-[10px] bg-[#E8EFF3] lg:block lg:min-h-0 lg:self-stretch"
         >
           {selectedStep.photo ? (
-            <CleaningImage
-              src={selectedStep.photo}
-              alt={selectedStep.alt || selectedStep.title}
-              fill
-              sizes="(min-width: 1440px) 420px, (min-width: 1024px) 33vw, 100vw"
-              unoptimized
-              className="object-cover object-center"
-            />
+            <DesktopPicture>
+              <Image
+                src={selectedStep.photo}
+                alt={selectedStep.alt || selectedStep.title}
+                fill
+                sizes="(min-width: 1440px) 420px, (min-width: 1024px) 33vw, 100vw"
+                unoptimized
+                className="object-cover object-center"
+              />
+            </DesktopPicture>
           ) : (
             <div
               className="absolute inset-0 flex items-center justify-center px-5 text-center text-lg font-semibold text-brand-navy/75"
@@ -409,14 +418,16 @@ export default function TubeCleaning() {
             ].map(({ label, src, alt }) => (
               <figure key={label} className="relative min-w-0">
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[10px] bg-[#E8EFF3]">
-                  <CleaningImage
-                    src={src}
-                    alt={alt}
-                    fill
-                    unoptimized
-                    sizes="(min-width: 1440px) 647px, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover object-center"
-                  />
+                  <DesktopPicture>
+                    <Image
+                      src={src}
+                      alt={alt}
+                      fill
+                      unoptimized
+                      sizes="(min-width: 1440px) 647px, (min-width: 640px) 50vw, 100vw"
+                      className="object-cover object-center"
+                    />
+                  </DesktopPicture>
                 </div>
                 <figcaption
                   className={`absolute left-4 top-4 rounded-full px-4 py-2 text-base font-bold shadow-sm ${src === comparison.after ? "bg-brand-blue text-white" : "bg-white/95 text-brand-navy"}`}

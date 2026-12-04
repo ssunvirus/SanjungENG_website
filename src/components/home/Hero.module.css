@@ -1,0 +1,40 @@
+@media (min-width: 64rem) {
+  .hero {
+    height: min(900px, calc(100dvh - 90px));
+  }
+
+  .hero .content {
+    top: clamp(24px, calc(48dvh - 256px), 178px);
+    --hero-gap: clamp(12px, calc(7.33dvh - 32px), 34px);
+  }
+
+  .hero .content h2[class] {
+    margin-top: var(--hero-gap);
+    font-size: clamp(30px, 5dvh, 45px);
+    line-height: 1.245;
+  }
+
+  .hero .content > p:not(:first-child),
+  .hero .content > div {
+    margin-top: var(--hero-gap);
+  }
+
+  .hero .content > p:nth-of-type(2) {
+    font-size: clamp(22px, 3.78dvh, 34px);
+    line-height: 1.24;
+  }
+
+  .hero .content > p:nth-of-type(3) {
+    font-size: clamp(18px, 2.56dvh, 23px);
+    line-height: 1.27;
+  }
+
+  .hero .content a {
+    height: clamp(48px, 7.23dvh, 65px);
+    font-size: clamp(22px, 3.34dvh, 30px);
+  }
+
+  .hero .controls {
+    bottom: clamp(24px, 3.5dvh, 32px);
+  }
+}

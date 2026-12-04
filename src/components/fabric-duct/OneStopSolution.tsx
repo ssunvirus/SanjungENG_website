@@ -1,6 +1,8 @@
 "use client";
+import DesktopPicture from "@/src/components/shared/DesktopPicture";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { startVisibleInterval } from "@/src/lib/autoplay-activity";
 import styles from "./LaptopLayout.module.css";
 import Image from "next/image";
 import { ChevronDown } from "lucide-react";
@@ -31,14 +33,17 @@ const steps = [
 ];
 
 export default function OneStopSolution() {
+  const stepsRef = useRef<HTMLOListElement>(null);
   const [activeStep, setActiveStep] = useState(0);
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setInterval(() => {
-      setActiveStep((current) => (current + 1) % steps.length);
-    }, 1800);
-    return () => window.clearInterval(timer);
-  }, []);
+  useEffect(
+    () =>
+      startVisibleInterval(
+        stepsRef.current,
+        () => setActiveStep((current) => (current + 1) % steps.length),
+        1800,
+      ),
+    [],
+  );
   return (
     <section
       aria-labelledby="one-stop-heading"
@@ -90,7 +95,10 @@ export default function OneStopSolution() {
         />
       </div>
       <MobileServiceSteps steps={steps} />
-      <ol className="mt-[24px] lg:mt-[51px] hidden lg:flex flex-col gap-[28px] lg:gap-[39px]">
+      <ol
+        ref={stepsRef}
+        className="mt-[24px] lg:mt-[51px] hidden lg:flex flex-col gap-[28px] lg:gap-[39px]"
+      >
         {steps.map((step, index) => (
           <li
             key={step.number}
@@ -124,14 +132,16 @@ export default function OneStopSolution() {
                   index === 0 ? "absolute top-[-48.36%] h-[257.04%] w-full" : "absolute inset-0"
                 }
               >
-                <Image
-                  src={step.image}
-                  alt={step.title}
-                  fill
-                  sizes="374px"
-                  quality={85}
-                  className={index === 0 ? "object-fill" : "object-cover"}
-                />
+                <DesktopPicture>
+                  <Image
+                    src={step.image}
+                    alt={step.title}
+                    fill
+                    sizes="374px"
+                    quality={85}
+                    className={index === 0 ? "object-fill" : "object-cover"}
+                  />
+                </DesktopPicture>
               </div>
             </div>
             <div className="flex flex-col gap-[16px] lg:gap-[10px] font-semibold">

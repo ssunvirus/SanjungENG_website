@@ -26,11 +26,13 @@ export default function Footer() {
             aria-hidden="true"
             className="mt-2 hidden h-[132px] w-px shrink-0 bg-white/15 xl:block"
           />
-          <address className="w-full not-italic md:w-[250px] xl:w-[194px] xl:shrink-0">
-            <p className="text-[11px] font-light text-white/75">상담 및 문의</p>
+          <address className="w-full not-italic md:w-[250px] lg:w-[260px] xl:shrink-0">
+            <p className="text-[11px] font-light text-white/75 lg:text-[18px] lg:font-semibold">
+              상담 및 문의
+            </p>
             <dl className="mx-auto mt-[9px] grid w-fit grid-cols-[48px_1fr] gap-y-[9px] text-left text-[14px] md:mx-0 xl:text-[11px]">
-              <dt className="font-light text-white/75">Tel</dt>
-              <dd className="flex flex-col items-start gap-1 font-medium">
+              <dt className="font-light text-white/75 lg:text-[14px]">Tel</dt>
+              <dd className="flex flex-col items-start gap-1 font-medium lg:text-[20px]">
                 <a href="tel:01053401728" className="whitespace-nowrap">
                   010-5340-1728
                 </a>
@@ -38,8 +40,8 @@ export default function Footer() {
                   02-891-1728
                 </a>
               </dd>
-              <dt className="font-light text-white/75">E-mail</dt>
-              <dd className="font-medium">
+              <dt className="font-light text-white/75 lg:text-[14px]">E-mail</dt>
+              <dd className="font-medium lg:text-[16px]">
                 <a href="mailto:sanjungeng@naver.com">sanjungeng@naver.com</a>
               </dd>
             </dl>
