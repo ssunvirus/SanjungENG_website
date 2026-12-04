@@ -1,5 +1,5 @@
 "use client";
-import Image from "next/image";
+import Image from "@/src/components/shared/ProjectImage";
 import { ArrowDown, ArrowUp, GripVertical, ImagePlus } from "lucide-react";
 import { useRef, useState, type RefObject } from "react";
 import type { ProjectRecord as Entry } from "@/src/lib/project-record";

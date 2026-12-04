@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/src/components/shared/ProjectImage";
 import { services, chillerSections } from "@/src/config/services";
 import Link from "next/link";
 

@@ -5,6 +5,7 @@ import test from "node:test";
 import ts from "typescript";
 import { adminProjects } from "../src/lib/project-record.ts";
 import { publicCards, hasPublishedPhoto } from "../src/lib/public-project-data.ts";
+import { IMAGE_VARIANT_WIDTHS } from "../src/lib/image-variant-policy.ts";
 const key = "a83d4348-41b8-4a22-a6f0-3bec6e1fea81.png";
 const saved = {
   id: "new-case",
@@ -88,7 +89,7 @@ test("DB failure returns no fallback cards and a deleted detail returns not foun
   assert.equal((await sandbox.exports.publicProject(saved.id)).title, saved.title);
 });
 
-function imageRoute(records, fail = false, imageBytes = new Uint8Array([1])) {
+function imageRoute(records, fail = false, imageBytes = new Uint8Array([1]), variant = null) {
   const calls = [];
   const source = ts.transpileModule(
     readFileSync(new URL("../app/api/project-images/[key]/route.ts", import.meta.url), "utf8"),
@@ -100,7 +101,16 @@ function imageRoute(records, fail = false, imageBytes = new Uint8Array([1])) {
     exports: {},
     Response,
     Buffer,
+    URL,
     require(name) {
+      if (name.endsWith("image-variant-policy")) return { IMAGE_VARIANT_WIDTHS };
+      if (name.endsWith("image-variants-s3"))
+        return {
+          projectImageVariantUrl: async () => {
+            calls.push("variant");
+            return variant;
+          },
+        };
       if (name.endsWith("public-project-data")) return { hasPublishedPhoto };
       if (name.endsWith("project-images"))
         return { projectImageKeyPattern: /^[0-9a-f-]{36}\.png$/ };
@@ -166,6 +176,25 @@ test("a removed public photo is rejected on the next server request instead of s
   assert.equal(removed.status, 404);
   assert.equal(removed.headers.get("cache-control"), "no-store");
   assert.deepEqual(route.calls, ["s3"]);
+});
+
+test("responsive photos authorize before variant lookup and reject arbitrary transform sizes", async () => {
+  const signed = "https://images.example.com/variant.webp?expires=60";
+  const route = imageRoute([saved], false, new Uint8Array([1]), signed);
+  const request = (width) => new Request(`http://localhost/api/project-images/${key}?w=${width}`);
+  const result = await route.GET(request(960), { params: Promise.resolve({ key }) });
+  assert.equal(result.status, 302);
+  assert.equal(result.headers.get("location"), signed);
+  assert.equal(result.headers.get("cache-control"), "no-store");
+  assert.deepEqual(route.calls, ["variant"]);
+  assert.equal((await route.GET(request(12345), { params: Promise.resolve({ key }) })).status, 400);
+  assert.deepEqual(route.calls, ["variant"]);
+  const removed = imageRoute([]);
+  assert.equal((await removed.GET(request(960), { params: Promise.resolve({ key }) })).status, 404);
+  assert.deepEqual(removed.calls, []);
+  const old = imageRoute([saved]);
+  assert.equal((await old.GET(request(960), { params: Promise.resolve({ key }) })).status, 200);
+  assert.deepEqual(old.calls, ["variant", "s3"]);
 });
 
 test("large published photos redirect without a binary payload; removed photos cannot get a signed URL", async () => {

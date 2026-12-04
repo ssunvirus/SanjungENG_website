@@ -6,6 +6,7 @@ import ts from "typescript";
 import { loadAdminApi } from "./helpers/load-admin-api.mjs";
 import * as images from "../src/lib/project-images.ts";
 import { parseProject } from "../src/lib/project-record.ts";
+import { IMAGE_VARIANT_WIDTHS } from "../src/lib/image-variant-policy.ts";
 
 const key = "a83d4348-41b8-4a22-a6f0-3bec6e1fea81.png";
 const png = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]);
@@ -18,6 +19,7 @@ function load(path, modules) {
     Response,
     Buffer,
     Error,
+    URL,
     require(name) {
       if (name.endsWith("admin-api")) return loadAdminApi(modules["@/src/lib/admin-auth"]);
       if (name in modules) return modules[name];
@@ -27,9 +29,16 @@ function load(path, modules) {
   runInNewContext(source, sandbox);
   return sandbox.exports;
 }
-function api(auth = true, fail = false) {
+function api(auth = true, fail = false, variant = null) {
   const calls = [];
   const modules = {
+    "@/src/lib/image-variant-policy": { IMAGE_VARIANT_WIDTHS },
+    "@/src/lib/image-variants-s3": {
+      projectImageVariantUrl: async () => {
+        calls.push("variant");
+        return variant;
+      },
+    },
     "@/src/lib/admin-auth": {
       adminAuthConfig: () => ({ origin: "https://example.com" }),
       getAdminSession: async () => (auth ? {} : null),
@@ -143,4 +152,18 @@ test("authenticated reads validate keys and return private image response", asyn
   assert.equal(response.headers.get("content-type"), "image/png");
   assert.equal(response.headers.get("cache-control"), "private, no-store");
   assert.equal(response.headers.get("x-content-type-options"), "nosniff");
+});
+
+test("private responsive thumbnails require authentication before signing", async () => {
+  const url = new Request(`https://example.com/api/admin/project-images/${key}?w=640`);
+  const signed = "https://images.example.com/private.webp";
+  const anonymous = api(false, false, signed);
+  assert.equal((await anonymous.GET(url, { params: Promise.resolve({ key }) })).status, 401);
+  assert.deepEqual(anonymous.calls, []);
+  const authorized = api(true, false, signed);
+  const response = await authorized.GET(url, { params: Promise.resolve({ key }) });
+  assert.equal(response.status, 302);
+  assert.equal(response.headers.get("location"), signed);
+  assert.equal(response.headers.get("cache-control"), "private, no-store");
+  assert.deepEqual(authorized.calls, ["variant"]);
 });

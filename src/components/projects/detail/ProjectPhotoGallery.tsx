@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import Image from "next/image";
+import Image from "@/src/components/shared/ProjectImage";
 import { Images } from "lucide-react";
 import { normalizeFabricDuctText } from "@/src/lib/fabric-duct-label";
 

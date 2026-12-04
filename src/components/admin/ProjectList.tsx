@@ -1,5 +1,5 @@
 "use client";
-import Image from "next/image";
+import Image from "@/src/components/shared/ProjectImage";
 import {
   ArrowUp,
   ArrowDown,

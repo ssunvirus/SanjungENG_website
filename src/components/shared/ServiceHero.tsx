@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/src/components/shared/ProjectImage";
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 import { ArrowRight, ArrowRightCircle, ChevronRight } from "lucide-react";

@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/src/components/shared/ProjectImage";
 import { useId, useRef, useState, type ReactNode } from "react";
 
 export type WorkProcessStep = {

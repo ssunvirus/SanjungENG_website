@@ -10,11 +10,15 @@ import {
 import { imageExtension, projectImageKeyPattern } from "./project-images";
 import { isProjectMediaKey } from "./project-media";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+import { prepareProjectImageVariants, deleteProjectImageVariants } from "./image-variants-s3";
 
 // Keep a region-specific pool; never destroy a client another request may use.
 const clients = new Map<string, S3Client>();
 
-export async function projectImageUrl(key: string) {
+export async function projectImageUrl(
+  key: string,
+  cacheControl = "private, max-age=60, must-revalidate",
+) {
   if (!projectImageKeyPattern.test(key)) throw new Error("InvalidImageKey");
   const { Bucket, client } = storage();
   return getSignedUrl(
@@ -28,7 +32,7 @@ export async function projectImageUrl(key: string) {
           ? "image/webp"
           : "image/jpeg",
       ResponseContentDisposition: "inline",
-      ResponseCacheControl: "private, max-age=60, must-revalidate",
+      ResponseCacheControl: cacheControl,
     }),
     { expiresIn: 60 },
   );
@@ -102,6 +106,7 @@ export async function listProjectImages() {
 export async function deleteProjectImage(key: string) {
   if (!projectImageKeyPattern.test(key)) throw new Error("InvalidImageKey");
   const { Bucket, client } = storage();
+  await deleteProjectImageVariants(key);
   await client.send(new DeleteObjectCommand({ Bucket, Key: `projects/${key}` }));
 }
 
@@ -120,6 +125,15 @@ export async function uploadProjectImage(bytes: Uint8Array, contentType: string)
       IfNoneMatch: "*",
     }),
   );
+  try {
+    await prepareProjectImageVariants(bytes, key);
+  } catch (error) {
+    // Never discard an accepted original because preparation is temporarily unavailable.
+    console.error(
+      "Image variant preparation pending",
+      error instanceof Error ? error.name : "UnknownError",
+    );
+  }
   return `/api/admin/project-images/${key}`;
 }
 

@@ -11,6 +11,7 @@
     "test": "node --test tests/*.test.mjs",
     "assets:audit": "node scripts/audit-public-assets.mjs",
     "images:audit:live": "node scripts/audit-live-images.mjs",
+    "images:prepare": "node scripts/prepare-image-variants.mjs",
     "format": "prettier --write app src scripts tests e2e playwright.config.ts eslint.config.mjs next.config.ts postcss.config.mjs tsconfig.json package.json",
     "format:check": "prettier --check app src scripts tests e2e playwright.config.ts eslint.config.mjs next.config.ts postcss.config.mjs tsconfig.json package.json",
     "test:e2e": "playwright test",
@@ -36,7 +37,8 @@
     "openid-client": "^6.8.8",
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "server-only": "^0.0.1"
+    "server-only": "^0.0.1",
+    "sharp": "0.35.6"
   },
   "overrides": {
     "@typescript-eslint/typescript-estree@8.72.1": {

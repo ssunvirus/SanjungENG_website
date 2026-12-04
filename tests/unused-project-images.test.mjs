@@ -56,6 +56,11 @@ function load(path, deps, extras = {}) {
       if (name.endsWith("admin-api")) return loadAdminApi(deps["@/src/lib/admin-auth"]);
       if (name === "server-only") return {};
       if (name in deps) return deps[name];
+      if (name === "./image-variants-s3")
+        return {
+          prepareProjectImageVariants: async () => {},
+          deleteProjectImageVariants: async () => {},
+        };
       if (name === "./project-media") return media;
       if (name === "@aws-sdk/s3-request-presigner")
         return {

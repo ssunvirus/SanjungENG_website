@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/src/components/shared/ProjectImage";
 import Link from "next/link";
 import type { Project } from "@/src/lib/project-card";
 

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import Image from "next/image";
+import Image from "@/src/components/shared/ProjectImage";
 import Link from "next/link";
 import { ArrowRight, type LucideIcon } from "lucide-react";
 

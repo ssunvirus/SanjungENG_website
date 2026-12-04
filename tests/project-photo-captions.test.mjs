@@ -26,7 +26,7 @@ function component(relative) {
   const sandbox = {
     exports: {},
     require(name) {
-      if (name === "next/image")
+      if (name === "next/image" || name.endsWith("/shared/ProjectImage"))
         return { default: ({ src, alt }) => React.createElement("img", { src, alt }) };
       if (name === "next/link")
         return { default: ({ children, ...props }) => React.createElement("a", props, children) };

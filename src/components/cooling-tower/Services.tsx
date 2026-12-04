@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/src/components/shared/ProjectImage";
 
 const services = [
   {

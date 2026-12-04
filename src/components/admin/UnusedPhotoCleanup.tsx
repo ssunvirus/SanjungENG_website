@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/src/components/shared/ProjectImage";
 import { useRef, useState } from "react";
 
 type Preview = { count: number; images: { key: string; bytes: number; modifiedAt: number }[] };

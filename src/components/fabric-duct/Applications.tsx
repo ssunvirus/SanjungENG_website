@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/src/components/shared/ProjectImage";
 import Link from "next/link";
 import { projectListHref } from "@/src/lib/project-list-navigation";
 import { useState } from "react";

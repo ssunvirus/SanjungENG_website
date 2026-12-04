@@ -96,7 +96,7 @@ async function setup(
       }
       if (name === "react") return hooks;
       if (name === "react/jsx-runtime") return require(name);
-      if (name === "next/image") return { default: "img" };
+      if (name === "next/image" || name.endsWith("/shared/ProjectImage")) return { default: "img" };
       if (name === "next/link") return { default: "a" };
       if (name === "lucide-react") return new Proxy({}, { get: (_, key) => String(key) });
       if (name.endsWith("projects/data")) return { projects: [] };
