@@ -7,7 +7,7 @@ export const estimateFieldClasses = {
   mobile:
     "mt-2 min-h-12 w-full rounded-lg border border-[#D1DFE8] bg-[#F7FBFD] px-3 text-base font-normal outline-none focus:border-brand-blue",
   detailed:
-    "text-base lg:text-[20px] mt-[10px] block h-[50px] w-full border-2 border-brand-navy/10 bg-white px-3 lg:px-[19px] font-semibold placeholder:text-brand-navy/20 focus:border-brand-blue focus:outline-none",
+    "text-base lg:text-[20px] mt-[10px] block h-[50px] w-full border-2 border-brand-navy/20 bg-white px-3 lg:px-[19px] font-semibold placeholder:text-brand-navy/20 focus:border-brand-blue focus:outline-none",
 };
 
 type Common = { variant: keyof typeof estimateFieldClasses; label: string; hint?: string };
