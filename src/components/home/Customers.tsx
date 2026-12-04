@@ -20,7 +20,17 @@ const customerLogos = [
   ["kanavi-mobility", "카나비모빌리티"],
   ["kogas", "한국가스공사"],
   ["lotte-mart", "롯데마트"],
+  ["dongailbo", "동아일보"],
+  ["lotteworld", "롯데월드"],
+  ["simmtech", "심텍"],
+  ["ilmin", "일민미술관"],
+  ["ikea", "이케아 코리아"],
 ];
+
+const logosPerRow = Math.ceil(customerLogos.length / 3);
+const customerLogoRows = Array.from({ length: 3 }, (_, row) =>
+  customerLogos.slice(row * logosPerRow, (row + 1) * logosPerRow),
+);
 
 export default function Customers() {
   return (
@@ -51,7 +61,7 @@ export default function Customers() {
         <span className="inline-block lg:inline">제공해왔습니다.</span>
       </p>
       <div className="mt-8 space-y-3 overflow-hidden py-2 lg:mt-10 lg:space-y-4">
-        {[customerLogos.slice(0, 8), customerLogos.slice(8)].map((logos, row) => (
+        {customerLogoRows.map((logos, row) => (
           <div key={row} className={styles.viewport}>
             <div className={`${styles.track} ${row % 2 === 0 ? styles.right : styles.left}`}>
               {[0, 1].map((copy) => (
@@ -66,7 +76,15 @@ export default function Customers() {
                       >
                         <Image
                           src={
-                            ["saffco", "lotte-mart"].includes(file)
+                            [
+                              "saffco",
+                              "lotte-mart",
+                              "dongailbo",
+                              "lotteworld",
+                              "simmtech",
+                              "ilmin",
+                              "ikea",
+                            ].includes(file)
                               ? `/images/home-refresh/customer-${file}.svg`
                               : file === "avenue-france"
                                 ? "/images/home-refresh/customer-avenue-france.svg"

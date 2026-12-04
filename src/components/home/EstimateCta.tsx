@@ -50,13 +50,15 @@ export default function EstimateCta({ title, description, note }: EstimateIntroP
             <span aria-hidden="true" className="h-[2px] w-[46px] bg-current" />
           </div>
           <h2 id="estimate-heading" className="break-keep text-[44px] font-bold leading-[57px]">
-            {title ?? (
-              <>
-                현장에 필요한 답을,
-                <br />
-                <span className="text-brand-blue">빠르고 정확하게</span> 제안합니다.
-              </>
-            )}
+            <span data-section-title-text>
+              {title ?? (
+                <>
+                  현장에 필요한 답을,
+                  <br />
+                  <span className="text-brand-blue">빠르고 정확하게</span> 제안합니다.
+                </>
+              )}
+            </span>
           </h2>
           <p className="break-keep text-[16px] leading-[26px] text-[#4F6173]">
             {description ?? (

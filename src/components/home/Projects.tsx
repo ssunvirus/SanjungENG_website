@@ -77,7 +77,7 @@ export default function Projects({ projects = [] }: { projects?: Project[] }) {
           id="projects-heading"
           className="mt-[10px] text-[60px] font-bold leading-[72px] tracking-[3px] text-brand-navy"
         >
-          시공사례
+          <span data-section-title-text>시공사례</span>
         </h2>
         <p className="mt-[25px] text-[19px] font-semibold leading-[29px] text-brand-text">
           냉동공조부터 패브릭덕트까지, 산정엔지니어링의 시공사례를 소개합니다.

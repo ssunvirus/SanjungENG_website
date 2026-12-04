@@ -58,7 +58,7 @@ export function BusinessOverview() {
 
         <div className="absolute top-[51px] left-[240px]">
           <h2 className="mt-[78px] text-[60px] font-extrabold leading-[72px] text-brand-navy">
-            냉동기부터 패브릭덕트까지
+            <span data-section-title-text>냉동기부터 패브릭덕트까지</span>
           </h2>
           <p className="mt-[12px] text-[60px] font-extrabold leading-[72px] text-brand-blue">
             냉동공조 설계 &amp; 시공.
@@ -361,7 +361,7 @@ export function BusinessAreas() {
           <span aria-hidden="true" className="h-[2px] w-[46px] bg-current" />
         </div>
         <h2 className="mt-[10px] text-[60px] font-bold leading-[72px] tracking-[3px] text-brand-navy">
-          사업영역
+          <span data-section-title-text>사업영역</span>
         </h2>
         <div className="mt-[57px] flex w-[1200px] justify-center gap-[35px]">
           {businessCards.map((card) => (
