@@ -104,6 +104,7 @@ export default function BusinessAreas() {
                 {/* 4:3 사진이 높이 400px에 맞춰 약 534px 폭으로 확대된 뒤 잘립니다. */}
                 <Image
                   src={area.image}
+                  unoptimized={area.image.startsWith("/api/site-images/")}
                   alt={`${area.title} 설비 현장`}
                   fill
                   sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 534px"

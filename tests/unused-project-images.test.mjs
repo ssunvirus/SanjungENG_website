@@ -12,6 +12,38 @@ const other = "b83d4348-41b8-4a22-a6f0-3bec6e1fea81.jpg";
 const old = Date.now() - 48 * 60 * 60 * 1000;
 const image = { key, modifiedAt: old, bytes: 1234 };
 const record = { photos: [{ src: `/api/admin/project-images/${key}` }] };
+
+test("large-image URLs sign only validated project keys for sixty seconds", async () => {
+  const calls = [];
+  class Command {
+    constructor(input) {
+      this.input = input;
+    }
+  }
+  const api = load(
+    "../src/lib/project-images-s3.ts",
+    {
+      "node:crypto": {},
+      "@aws-sdk/client-s3": { S3Client: class {}, GetObjectCommand: Command },
+      "./project-images": { projectImageKeyPattern },
+      "@aws-sdk/s3-request-presigner": {
+        getSignedUrl: async (_client, command, options) => {
+          calls.push({ input: command.input, options });
+          return "https://images.example.com/signed";
+        },
+      },
+    },
+    { process: { env: { PROJECTS_IMAGES_BUCKET: "test", PROJECTS_AWS_REGION: "test" } } },
+  );
+  await assert.rejects(api.projectImageUrl("../invalid"));
+  assert.equal(calls.length, 0);
+  assert.equal(await api.projectImageUrl(key), "https://images.example.com/signed");
+  assert.equal(calls[0].input.Key, `projects/${key}`);
+  assert.equal(calls[0].input.Bucket, "test");
+  assert.equal(calls[0].input.ResponseContentType, "image/png");
+  assert.equal(calls[0].input.ResponseCacheControl, "private, max-age=60, must-revalidate");
+  assert.equal(calls[0].options.expiresIn, 60);
+});
 function load(path, deps, extras = {}) {
   const sandbox = {
     exports: {},

@@ -50,6 +50,7 @@ export default function EquipmentCaseStudy({
         <div className="relative h-[280px] w-full overflow-hidden rounded-2xl shadow-[0_8px_24px_rgba(16,46,73,0.12)] sm:h-[420px] lg:col-span-12 lg:col-start-1 lg:row-start-1 lg:h-[550px] lg:rounded-3xl">
           <Image
             src={image}
+            unoptimized={image.startsWith("/api/site-images/")}
             alt={imageAlt}
             fill
             sizes="(min-width: 1600px) 840px, (min-width: 1024px) 60vw, (max-width: 639px) calc(100vw - 40px), 100vw"

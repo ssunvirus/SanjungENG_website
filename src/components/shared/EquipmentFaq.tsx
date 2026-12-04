@@ -96,6 +96,7 @@ export default function EquipmentFaq({
         <div className="relative isolate flex min-h-[430px] flex-col p-7 text-white lg:h-[540px] lg:min-h-0 lg:p-6">
           <Image
             src={image}
+            unoptimized={image.startsWith("/api/site-images/")}
             alt=""
             fill
             sizes="(min-width: 1440px) 740px, 100vw"

@@ -1,5 +1,5 @@
 import { projectImageKeyPattern } from "@/src/lib/project-images";
-import { readProjectImage } from "@/src/lib/project-images-s3";
+import { projectImageUrl, readProjectImage } from "@/src/lib/project-images-s3";
 import { publicProjectRecords } from "@/src/lib/public-projects";
 import { hasPublishedPhoto } from "@/src/lib/public-project-data";
 
@@ -11,6 +11,14 @@ export async function GET(_request: Request, { params }: { params: Promise<{ key
     if (!hasPublishedPhoto(await publicProjectRecords(), key))
       return new Response(null, { status: 404, headers });
     const { bytes, type } = await readProjectImage(key);
+    // Leave room for base64 expansion within the hosting response payload limit.
+    // The original remains private; only a published photo gets a short-lived URL.
+    if (bytes.byteLength > 4 * 1024 * 1024) {
+      return new Response(null, {
+        status: 302,
+        headers: { ...headers, Location: await projectImageUrl(key) },
+      });
+    }
     return new Response(Buffer.from(bytes), {
       headers: {
         ...headers,

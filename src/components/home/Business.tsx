@@ -246,6 +246,7 @@ export function BusinessOverview() {
                                   ? "/images/business/maintenance-thermal-inspection.jpg"
                                   : "/api/site-images/759345e2-2289-4c7b-b97a-10cbe58b6dc6.jpg"
                             }
+                            unoptimized={index !== 0 && index !== 2}
                             alt={
                               index === 0
                                 ? "고소작업대와 지게차를 이용한 저온저장고 유니트 쿨러 설치"
@@ -309,7 +310,10 @@ function BusinessCard({ card }: { card: (typeof businessCards)[number] }) {
             fill
             sizes="266px"
             quality={card.image.includes("business-cold-storage") ? 75 : 85}
-            unoptimized={card.image === "/images/home-refresh/business-hvac-card.png"}
+            unoptimized={
+              card.image.startsWith("/api/site-images/") ||
+              card.image === "/images/home-refresh/business-hvac-card.png"
+            }
             className="object-cover"
           />
         </div>

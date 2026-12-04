@@ -14,6 +14,26 @@ import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 // Keep a region-specific pool; never destroy a client another request may use.
 const clients = new Map<string, S3Client>();
 
+export async function projectImageUrl(key: string) {
+  if (!projectImageKeyPattern.test(key)) throw new Error("InvalidImageKey");
+  const { Bucket, client } = storage();
+  return getSignedUrl(
+    client,
+    new GetObjectCommand({
+      Bucket,
+      Key: `projects/${key}`,
+      ResponseContentType: key.endsWith(".png")
+        ? "image/png"
+        : key.endsWith(".webp")
+          ? "image/webp"
+          : "image/jpeg",
+      ResponseContentDisposition: "inline",
+      ResponseCacheControl: "private, max-age=60, must-revalidate",
+    }),
+    { expiresIn: 60 },
+  );
+}
+
 export async function projectMediaUrl(key: string) {
   if (!isProjectMediaKey(key)) throw new Error("InvalidMediaKey");
   const { Bucket, client } = storage();

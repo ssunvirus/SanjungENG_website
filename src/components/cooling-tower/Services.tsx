@@ -60,6 +60,7 @@ export default function Services() {
         <div className="relative h-[260px] lg:min-h-[520px] w-full min-w-0 shrink-0 overflow-hidden rounded-[24px] border border-brand-navy/10 shadow-[0_12px_32px_rgba(16,46,73,0.1)] lg:h-auto">
           <Image
             src="/api/site-images/95dbb67d-547e-411c-b501-c94f3742e70b.jpg"
+            unoptimized
             alt="냉각탑 충진물을 교체하는 작업 현장"
             fill
             sizes="(min-width: 1440px) 422px, (min-width: 1024px) 34vw, calc(100vw - 40px)"

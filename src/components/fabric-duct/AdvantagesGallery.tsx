@@ -67,6 +67,7 @@ export default function AdvantagesGallery() {
     >
       <Image
         src={photos[index].src}
+        unoptimized={photos[index].src.startsWith("/api/site-images/")}
         alt={photos[index].alt}
         fill
         sizes="(min-width: 1024px) 717px, calc(100vw - 40px)"

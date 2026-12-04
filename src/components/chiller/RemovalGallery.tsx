@@ -60,6 +60,7 @@ export default function RemovalGallery() {
         >
           <Image
             src={photo.src}
+            unoptimized={photo.src.startsWith("/api/site-images/")}
             alt={photo.alt}
             fill
             sizes="(min-width: 1440px) 658px, (min-width: 1200px) 50vw, calc(100vw - 40px)"

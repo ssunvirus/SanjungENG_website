@@ -127,7 +127,7 @@ export default function WorkProcessCards({
                   step.imageSizes || "(min-width: 1440px) 365px, (min-width: 640px) 45vw, 90vw"
                 }
                 quality={step.imageQuality ?? 85}
-                unoptimized={step.unoptimized}
+                unoptimized={step.unoptimized || step.image.startsWith("/api/site-images/")}
                 className={`object-cover ${step.imageClassName || ""}`}
               />
             </div>

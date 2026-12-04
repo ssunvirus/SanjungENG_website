@@ -57,6 +57,7 @@ export default function ServiceHero({
   const background = (
     <Image
       src={image}
+      unoptimized={image.startsWith("/api/site-images/")}
       alt={imageAlt}
       fill
       priority

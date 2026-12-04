@@ -112,6 +112,7 @@ export default function Applications() {
             <Image
               key={slide.image}
               src={slide.image}
+              unoptimized={slide.image.startsWith("/api/site-images/")}
               alt={`${slide.title} 패브릭덕트 설치 현장`}
               fill
               sizes="(max-width: 1023px) 100vw, 904px"

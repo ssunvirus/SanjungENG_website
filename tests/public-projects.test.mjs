@@ -88,7 +88,7 @@ test("DB failure returns no fallback cards and a deleted detail returns not foun
   assert.equal((await sandbox.exports.publicProject(saved.id)).title, saved.title);
 });
 
-function imageRoute(records, fail = false) {
+function imageRoute(records, fail = false, imageBytes = new Uint8Array([1])) {
   const calls = [];
   const source = ts.transpileModule(
     readFileSync(new URL("../app/api/project-images/[key]/route.ts", import.meta.url), "utf8"),
@@ -115,7 +115,11 @@ function imageRoute(records, fail = false) {
         return {
           readProjectImage: async () => {
             calls.push("s3");
-            return { bytes: new Uint8Array([1]), type: "image/png" };
+            return { bytes: imageBytes, type: "image/png" };
+          },
+          projectImageUrl: async (key) => {
+            calls.push("signed-url");
+            return `https://images.example.com/projects/${key}?expires=60`;
           },
         };
       throw new Error(name);
@@ -162,4 +166,22 @@ test("a removed public photo is rejected on the next server request instead of s
   assert.equal(removed.status, 404);
   assert.equal(removed.headers.get("cache-control"), "no-store");
   assert.deepEqual(route.calls, ["s3"]);
+});
+
+test("large published photos redirect without a binary payload; removed photos cannot get a signed URL", async () => {
+  const records = [saved];
+  const route = imageRoute(records, false, new Uint8Array(4 * 1024 * 1024 + 1));
+  const response = await route.GET(null, { params: Promise.resolve({ key }) });
+  assert.equal(response.status, 302);
+  assert.equal(response.headers.get("cache-control"), "no-store");
+  assert.equal(
+    response.headers.get("location"),
+    `https://images.example.com/projects/${key}?expires=60`,
+  );
+  assert.equal((await response.arrayBuffer()).byteLength, 0);
+  assert.deepEqual(route.calls, ["s3", "signed-url"]);
+  records.splice(0);
+  const removed = await route.GET(null, { params: Promise.resolve({ key }) });
+  assert.equal(removed.status, 404);
+  assert.deepEqual(route.calls, ["s3", "signed-url"]);
 });

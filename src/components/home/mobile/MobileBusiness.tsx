@@ -119,6 +119,7 @@ export function MobileBusinessAreas() {
               {item.image && (
                 <Image
                   src={item.image}
+                  unoptimized={item.image.startsWith("/api/site-images/")}
                   alt={item.title}
                   fill
                   sizes={
