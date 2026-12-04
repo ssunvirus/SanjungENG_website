@@ -177,7 +177,7 @@ export default function TubeCleaning() {
           </dl>
           <Link
             href="/contact"
-            className="mt-7 inline-flex min-h-14 items-center justify-center gap-3 rounded-[8px] bg-brand-navy px-6 py-3 text-lg font-bold lg:text-xl text-white transition-colors hover:bg-brand-blue focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue motion-reduce:transition-none"
+            className="mt-7 inline-flex min-h-14 items-center justify-center gap-3 rounded-[8px] bg-brand-navy px-6 py-3 text-lg font-bold lg:text-xl text-white transition-colors hover:bg-brand-button focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue motion-reduce:transition-none"
           >
             세관 작업 문의 <ArrowUpRight aria-hidden="true" size={20} />
           </Link>

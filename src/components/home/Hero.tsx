@@ -108,7 +108,7 @@ export default function Hero() {
         <div className="mt-6 flex max-w-[210px] flex-col gap-3">
           <Link
             href={slide.projectsHref}
-            className="flex min-h-12 items-center justify-center gap-3 rounded-full bg-brand-blue font-bold text-brand-navy"
+            className="flex min-h-12 items-center justify-center gap-3 rounded-full bg-brand-button font-bold text-white"
           >
             시공사례 보기
             <ArrowRight size={18} aria-hidden="true" />
@@ -167,7 +167,7 @@ export default function Hero() {
           <div className="mt-[34px] flex gap-[26px]">
             <Link
               href={slide.projectsHref}
-              className="flex h-[65px] w-[210px] items-center justify-center rounded-[23px] bg-brand-blue text-[30px] font-semibold"
+              className="flex h-[65px] w-[210px] items-center justify-center rounded-[23px] bg-brand-button text-[30px] font-semibold"
             >
               시공사례&nbsp; →
             </Link>
@@ -207,7 +207,7 @@ export default function Hero() {
           <button
             type="button"
             onClick={() => setIsPlaying((playing) => !playing)}
-            className="flex size-11 cursor-pointer items-center justify-center rounded-full bg-brand-navy text-white transition-colors hover:bg-brand-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="flex size-11 cursor-pointer items-center justify-center rounded-full bg-brand-navy text-white transition-colors hover:bg-brand-button focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             aria-label={isPlaying ? "슬라이드 일시 정지" : "슬라이드 자동 재생"}
           >
             {isPlaying ? (
@@ -221,7 +221,7 @@ export default function Hero() {
             type="button"
             onClick={showPreviousSlide}
             aria-label="이전 슬라이드"
-            className="flex size-11 cursor-pointer items-center justify-center rounded-full bg-brand-navy text-white transition-colors hover:bg-brand-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="flex size-11 cursor-pointer items-center justify-center rounded-full bg-brand-navy text-white transition-colors hover:bg-brand-button focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <ChevronLeft size={24} aria-hidden="true" />
           </button>
@@ -229,7 +229,7 @@ export default function Hero() {
             type="button"
             onClick={showNextSlide}
             aria-label="다음 슬라이드"
-            className="flex size-11 cursor-pointer items-center justify-center rounded-full bg-brand-navy text-white transition-colors hover:bg-brand-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="flex size-11 cursor-pointer items-center justify-center rounded-full bg-brand-navy text-white transition-colors hover:bg-brand-button focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <ChevronRight size={24} aria-hidden="true" />
           </button>

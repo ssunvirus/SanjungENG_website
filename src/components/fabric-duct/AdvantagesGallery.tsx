@@ -77,7 +77,7 @@ export default function AdvantagesGallery() {
         type="button"
         aria-label="이전 사진"
         onClick={() => move(-1)}
-        className="absolute left-3 top-1/2 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-brand-navy shadow-md transition-colors hover:bg-brand-blue hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue lg:flex"
+        className="absolute left-3 top-1/2 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-brand-navy shadow-md transition-colors hover:bg-brand-button hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue lg:flex"
       >
         <ChevronLeft aria-hidden="true" size={28} />
       </button>
@@ -85,7 +85,7 @@ export default function AdvantagesGallery() {
         type="button"
         aria-label="다음 사진"
         onClick={() => move(1)}
-        className="absolute right-3 top-1/2 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-brand-navy shadow-md transition-colors hover:bg-brand-blue hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue lg:flex"
+        className="absolute right-3 top-1/2 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-brand-navy shadow-md transition-colors hover:bg-brand-button hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue lg:flex"
       >
         <ChevronRight aria-hidden="true" size={28} />
       </button>

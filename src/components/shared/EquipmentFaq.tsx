@@ -153,7 +153,7 @@ export default function EquipmentFaq({
                 type="button"
                 aria-pressed={category === item}
                 onClick={() => setCategory(item)}
-                className={`rounded-full border px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${category === item ? "border-brand-blue bg-brand-blue text-white" : "border-white/25 bg-white/10 text-white hover:bg-white/20"}`}
+                className={`rounded-full border px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${category === item ? "border-brand-button bg-brand-button text-white" : "border-white/25 bg-white/10 text-white hover:bg-white/20"}`}
               >
                 {item} ({faqQuestions.filter((q) => item === "전체" || q.category === item).length})
               </button>

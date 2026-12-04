@@ -86,7 +86,6 @@ export default function Maintenance() {
           >
             <Link
               href={projectListHref(1, "냉동기")}
-              aria-label={`${service.title} 시공사례 보기`}
               className="group block h-full rounded-[28px] border border-white/90 bg-white/85 p-5 shadow-[0_10px_30px_rgba(16,45,74,0.07)] transition-[background-color,border-color,box-shadow] hover:border-brand-blue/25 hover:bg-[#EAF8FD] hover:shadow-[0_12px_32px_rgba(0,173,219,0.12)] focus-visible:border-brand-blue/25 focus-visible:bg-[#EAF8FD] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue motion-reduce:transition-none lg:p-6"
             >
               <div className="relative aspect-[3/2] overflow-hidden rounded-[20px]">

@@ -16,6 +16,8 @@
 @theme inline {
   --color-brand-navy: #102d4a;
   --color-brand-blue: #00addb;
+  --color-brand-button: #007ea3;
+  --color-brand-button-hover: #006b8a;
   --color-brand-text: #243447;
   --color-background: var(--background);
   --color-foreground: var(--foreground);

@@ -134,7 +134,7 @@ export default function Footer() {
         </div>
         <a
           href="#"
-          aria-label="페이지 맨 위로 이동"
+          aria-label="TOP - 페이지 맨 위로 이동"
           className="mx-auto mt-5 flex size-12 items-center justify-center rounded-full bg-white text-xs font-bold text-brand-navy md:hidden"
         >
           ↑ TOP

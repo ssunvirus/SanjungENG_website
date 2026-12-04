@@ -7,7 +7,11 @@ import {
   getBrowserPage,
   getServerPage,
 } from "@/src/lib/browser-location-store";
-import { naverAccountId, type NaverWindow } from "@/src/lib/naver-analytics";
+import {
+  naverAccountId,
+  sendNaverAnalyticsPageView,
+  type NaverWindow,
+} from "@/src/lib/naver-analytics";
 
 export default function NaverAnalytics() {
   const page = useSyncExternalStore(subscribeBrowserLocation, getBrowserPage, getServerPage);
@@ -22,12 +26,15 @@ export default function NaverAnalytics() {
     if (!naver.wcs || !naver.wcs_do) return;
 
     try {
+      // Existing Naver Ads page-view and inflow tracking.
       naver.wcs_add = naver.wcs_add || {};
       naver.wcs_add.wa = naverAccountId;
       naver._nasa = naver._nasa || {};
       naver.wcs.inflow();
       naver.wcs_do();
       lastPage.current = page;
+      // New Naver Analytics page-view tracking (separate site ID).
+      sendNaverAnalyticsPageView();
     } catch {
       // Ad tracking must not interrupt navigation or inquiry forms.
     }

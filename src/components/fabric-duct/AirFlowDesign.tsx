@@ -60,22 +60,20 @@ export default function AirFlowDesign() {
           {reviewItems.map((item, index) => (
             <div
               key={item.title}
-              className="flex gap-5 py-6 first:pt-0 last:pb-0 min-[768px]:gap-6 min-[768px]:py-8"
+              className="grid grid-cols-[auto_minmax(0,max-content)] justify-start gap-x-5 py-6 first:pt-0 last:pb-0 min-[768px]:gap-x-6 min-[768px]:py-8"
             >
-              <span
-                aria-hidden="true"
-                className="pt-1 text-[16px] font-semibold min-[768px]:text-[18px] tabular-nums text-brand-blue"
-              >
-                0{index + 1}
-              </span>
-              <div>
-                <dt className="text-[24px] font-semibold leading-snug text-brand-navy min-[768px]:text-[30px]">
-                  {item.title}
-                </dt>
-                <dd className="mt-2 break-keep text-[18px] font-medium leading-[1.7] text-brand-navy/85 min-[768px]:text-[21px]">
-                  {item.description}
-                </dd>
-              </div>
+              <dt className="col-span-2 grid grid-cols-subgrid text-[24px] font-semibold leading-snug text-brand-navy min-[768px]:text-[30px]">
+                <span
+                  aria-hidden="true"
+                  className="pt-1 text-[16px] font-semibold leading-normal min-[768px]:text-[18px] tabular-nums text-brand-blue"
+                >
+                  0{index + 1}
+                </span>
+                <span>{item.title}</span>
+              </dt>
+              <dd className="col-start-2 mt-2 break-keep text-[18px] font-medium leading-[1.7] text-brand-navy/85 min-[768px]:text-[21px]">
+                {item.description}
+              </dd>
             </div>
           ))}
         </dl>

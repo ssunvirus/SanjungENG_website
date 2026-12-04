@@ -61,7 +61,7 @@ export default function WorkProcessCards({
                   className="relative flex min-h-20 w-full cursor-pointer flex-col items-center gap-2 rounded-md px-1 text-center focus-visible:outline-2 focus-visible:outline-brand-blue"
                 >
                   <span
-                    className={`flex size-11 items-center justify-center rounded-full border-2 text-lg font-bold tabular-nums ${active === index ? "border-brand-blue bg-brand-blue text-white" : "border-brand-blue/25 bg-[#E3F6FC] text-brand-navy"}`}
+                    className={`flex size-11 items-center justify-center rounded-full border-2 text-lg font-bold tabular-nums ${active === index ? "border-brand-button bg-brand-button text-white" : "border-brand-blue/25 bg-[#E3F6FC] text-brand-navy"}`}
                   >
                     {index + 1}
                   </span>

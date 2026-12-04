@@ -128,7 +128,7 @@ export default function SectionNavigation({
               });
               history.replaceState(null, "", `#${id}`);
             }}
-            className={`flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-full px-3 py-2 text-[16px] font-semibold transition-[background-color,color,box-shadow] duration-200 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-blue min-[1200px]:flex-1 ${compact ? "min-[768px]:px-3 min-[768px]:text-[17px]" : "min-[768px]:px-5 min-[768px]:text-[17px] lg:px-6 lg:text-[20px]"} ${active === id ? "bg-brand-blue text-white min-[768px]:shadow-[0_3px_8px_rgba(0,173,219,0.2)]" : "bg-transparent text-brand-navy hover:bg-brand-blue/15 hover:text-[#006EB8] min-[768px]:bg-[#EFF5FC]"}`}
+            className={`flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-full px-3 py-2 text-[16px] font-semibold transition-[background-color,color,box-shadow] duration-200 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-blue min-[1200px]:flex-1 ${compact ? "min-[768px]:px-3 min-[768px]:text-[17px]" : "min-[768px]:px-5 min-[768px]:text-[17px] lg:px-6 lg:text-[20px]"} ${active === id ? "bg-brand-button text-white min-[768px]:shadow-[0_3px_8px_rgba(0,173,219,0.2)]" : "bg-transparent text-brand-navy hover:bg-brand-blue/15 hover:text-[#006EB8] min-[768px]:bg-[#EFF5FC]"}`}
           >
             <span className="min-[768px]:hidden">{mobileLabels[label] ?? label}</span>
             <span className="hidden min-[768px]:inline">{label}</span>

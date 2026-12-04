@@ -152,7 +152,7 @@ export default function EstimateCta({ title, description, note }: EstimateIntroP
           <button
             type="submit"
             disabled={status === "sending"}
-            className="h-[51px] shrink-0 rounded-[8px] bg-brand-blue text-[17px] font-bold text-white transition-colors hover:bg-[#0098c2] disabled:cursor-wait disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
+            className="h-[51px] shrink-0 rounded-[8px] bg-brand-button text-[17px] font-bold text-white transition-colors hover:bg-brand-button-hover disabled:cursor-wait disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
           >
             {status === "sending" ? "전송 중…" : "무료 견적 요청하기　→"}
           </button>

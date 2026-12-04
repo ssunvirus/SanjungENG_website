@@ -10,8 +10,16 @@
     "lint": "eslint",
     "test": "node --test tests/*.test.mjs",
     "assets:audit": "node scripts/audit-public-assets.mjs",
-    "format": "prettier --write app src scripts tests eslint.config.mjs next.config.ts postcss.config.mjs tsconfig.json package.json",
-    "format:check": "prettier --check app src scripts tests eslint.config.mjs next.config.ts postcss.config.mjs tsconfig.json package.json"
+    "format": "prettier --write app src scripts tests e2e playwright.config.ts eslint.config.mjs next.config.ts postcss.config.mjs tsconfig.json package.json",
+    "format:check": "prettier --check app src scripts tests e2e playwright.config.ts eslint.config.mjs next.config.ts postcss.config.mjs tsconfig.json package.json",
+    "test:e2e": "playwright test",
+    "test:e2e:smoke": "playwright test --grep @smoke",
+    "test:e2e:core": "playwright test --grep-invert \"@a11y|@visual|@resources|@responsive|@performance|@seo\"",
+    "test:e2e:responsive": "playwright test --grep @responsive --project=chromium",
+    "test:e2e:visual": "playwright test --grep @visual --project=chromium",
+    "test:e2e:a11y": "playwright test --grep @a11y --project=chromium",
+    "test:e2e:performance": "playwright test --grep @performance --project=chromium",
+    "test:e2e:report": "playwright show-report"
   },
   "dependencies": {
     "@aws-sdk/client-dynamodb": "^3.1156.0",
@@ -35,6 +43,8 @@
     }
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/nodemailer": "^8.0.2",

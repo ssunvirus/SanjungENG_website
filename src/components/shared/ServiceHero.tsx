@@ -139,7 +139,7 @@ export default function ServiceHero({
           <div
             className={`flex flex-col gap-3 lg:flex-row lg:gap-[26px]${spaced ? " mt-5 lg:mt-[34px]" : ""}`}
           >
-            <Link href={projectsHref} className={`${action} ${radius} bg-brand-blue`}>
+            <Link href={projectsHref} className={`${action} ${radius} bg-brand-button`}>
               {chiller ? (
                 <>
                   <span className="lg:hidden">시공사례</span>
