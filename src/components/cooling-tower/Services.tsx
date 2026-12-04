@@ -48,8 +48,11 @@ export default function Services() {
         >
           COOLING TOWER SERVICE
         </p>
-        <h2 className="mt-[10px] text-[28px] lg:text-[50px] font-bold tracking-[1px] lg:tracking-[2.5px] text-brand-navy">
-          냉각탑 주요 서비스
+        <h2
+          data-section-title
+          className="mt-[10px] text-[28px] lg:text-[50px] font-bold tracking-[1px] lg:tracking-[2.5px] text-brand-navy"
+        >
+          <span data-section-title-text>냉각탑 주요 서비스</span>
         </h2>
         <p className="mt-[10px] lg:mt-[25px] text-[15px] lg:text-[25px] font-semibold text-brand-text/60">
           냉각탑 설치부터 유지관리까지.

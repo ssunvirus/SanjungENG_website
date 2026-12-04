@@ -93,7 +93,7 @@ export default function AdvantagesGallery() {
       <div
         role="group"
         aria-label="사진 선택"
-        className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center rounded-full bg-brand-navy/35 px-2 backdrop-blur-sm lg:bottom-4"
+        className="absolute bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full bg-brand-navy/25 px-1.5 py-1 lg:bottom-4 lg:gap-0 lg:bg-brand-navy/35 lg:px-2 lg:py-0 lg:backdrop-blur-sm"
       >
         {photos.map((photo, photoIndex) => (
           <button
@@ -102,17 +102,23 @@ export default function AdvantagesGallery() {
             aria-label={`${photoIndex + 1}번째 사진 보기`}
             aria-current={index === photoIndex ? "true" : undefined}
             onClick={() => setIndex(photoIndex)}
-            className="group flex h-11 w-10 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:w-12"
+            className="group relative flex h-2 w-5 cursor-pointer items-center justify-center rounded-full before:absolute before:-inset-y-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:h-11 lg:w-12 lg:before:hidden"
           >
             <span
               aria-hidden="true"
-              className={`h-1 w-7 rounded-full transition-colors motion-reduce:transition-none lg:w-9 ${
+              className={`h-0.5 w-4 rounded-full transition-colors motion-reduce:transition-none lg:h-1 lg:w-9 ${
                 index === photoIndex ? "bg-brand-blue" : "bg-white/45 group-hover:bg-white/80"
               }`}
             />
           </button>
         ))}
       </div>
+      <span
+        aria-hidden="true"
+        className="absolute top-3 right-3 rounded-full bg-black/45 px-2 py-0.5 text-xs font-semibold tabular-nums text-white lg:hidden"
+      >
+        {index + 1} / {photos.length}
+      </span>
       <span aria-live="polite" aria-atomic="true" className="sr-only">
         {photos[index].alt}, {index + 1} / {photos.length}
       </span>

@@ -40,68 +40,91 @@ export default function RemovalGallery() {
   }, [index]);
 
   return (
-    <figure
-      aria-label="냉동기 철거 현장 사진"
-      aria-roledescription="캐러셀"
-      tabIndex={0}
-      onKeyDown={(event) => {
-        if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-          event.preventDefault();
-          move(event.key === "ArrowLeft" ? -1 : 1);
-        }
-      }}
-      className="relative aspect-[4/3] min-w-0 overflow-hidden rounded-[10px] bg-[#E8EFF3] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue"
-    >
-      {photos.map((photo, photoIndex) => (
+    <div className="min-w-0">
+      <figure
+        aria-label="냉동기 철거 현장 사진"
+        aria-roledescription="캐러셀"
+        tabIndex={0}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+            event.preventDefault();
+            move(event.key === "ArrowLeft" ? -1 : 1);
+          }
+        }}
+        className="relative aspect-[4/3] min-w-0 overflow-hidden rounded-[10px] bg-[#E8EFF3] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue"
+      >
+        {photos.map((photo, photoIndex) => (
+          <div
+            key={photo.src}
+            aria-hidden={photoIndex !== index}
+            className={`absolute inset-0 transition-opacity duration-300 motion-reduce:transition-none ${photoIndex === index ? "opacity-100" : "pointer-events-none opacity-0"}`}
+          >
+            <Image
+              src={photo.src}
+              unoptimized={photo.src.startsWith("/api/site-images/")}
+              alt={photo.alt}
+              fill
+              sizes="(min-width: 1440px) 658px, (min-width: 1200px) 50vw, calc(100vw - 40px)"
+              quality={90}
+              className={`object-cover ${photo.position}`}
+            />
+          </div>
+        ))}
         <div
-          key={photo.src}
-          aria-hidden={photoIndex !== index}
-          className={`absolute inset-0 transition-opacity duration-300 motion-reduce:transition-none ${photoIndex === index ? "opacity-100" : "pointer-events-none opacity-0"}`}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[30%] bg-gradient-to-t from-black/95 via-black/60 to-transparent"
+        />
+        <button
+          type="button"
+          aria-label="이전 철거 현장 사진"
+          onClick={() => move(-1)}
+          className="absolute left-3 top-1/2 hidden size-11 lg:flex -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-brand-navy/10 bg-white/90 text-brand-navy shadow-sm transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
         >
-          <Image
-            src={photo.src}
-            unoptimized={photo.src.startsWith("/api/site-images/")}
-            alt={photo.alt}
-            fill
-            sizes="(min-width: 1440px) 658px, (min-width: 1200px) 50vw, calc(100vw - 40px)"
-            quality={90}
-            className={`object-cover ${photo.position}`}
-          />
+          <ChevronLeft size={28} aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          aria-label="다음 철거 현장 사진"
+          onClick={() => move(1)}
+          className="absolute right-3 top-1/2 hidden size-11 lg:flex -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-brand-navy/10 bg-white/90 text-brand-navy shadow-sm transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+        >
+          <ChevronRight size={28} aria-hidden="true" />
+        </button>
+        <p
+          aria-hidden="true"
+          className="absolute right-4 top-4 rounded-full bg-black/45 px-3 py-1 text-sm font-semibold tabular-nums text-white"
+        >
+          {index + 1} / {photos.length}
+        </p>
+        <div
+          role="group"
+          aria-label="철거 현장 사진 선택"
+          className="absolute bottom-2 left-1/2 flex w-fit -translate-x-1/2 items-center gap-1 rounded-full bg-brand-navy/25 px-1.5 py-1 lg:hidden"
+        >
+          {photos.map((photo, photoIndex) => (
+            <button
+              key={photo.src}
+              type="button"
+              aria-label={`${photoIndex + 1}번째 철거 현장 사진 보기`}
+              aria-current={photoIndex === index ? "true" : undefined}
+              onClick={() => setIndex(photoIndex)}
+              className="group relative flex h-2 w-5 cursor-pointer items-center justify-center rounded-full before:absolute before:-inset-y-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              <span
+                aria-hidden="true"
+                className={`h-0.5 w-4 rounded-full transition-colors motion-reduce:transition-none ${photoIndex === index ? "bg-brand-blue" : "bg-white/45 group-hover:bg-white/80"}`}
+              />
+            </button>
+          ))}
         </div>
-      ))}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[30%] bg-gradient-to-t from-black/95 via-black/60 to-transparent"
-      />
-      <button
-        type="button"
-        aria-label="이전 철거 현장 사진"
-        onClick={() => move(-1)}
-        className="absolute left-3 top-1/2 flex size-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-brand-navy/10 bg-white/90 text-brand-navy shadow-sm transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
-      >
-        <ChevronLeft size={28} aria-hidden="true" />
-      </button>
-      <button
-        type="button"
-        aria-label="다음 철거 현장 사진"
-        onClick={() => move(1)}
-        className="absolute right-3 top-1/2 flex size-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-brand-navy/10 bg-white/90 text-brand-navy shadow-sm transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
-      >
-        <ChevronRight size={28} aria-hidden="true" />
-      </button>
-      <p
-        aria-hidden="true"
-        className="absolute right-4 top-4 rounded-full bg-black/45 px-3 py-1 text-sm font-semibold tabular-nums text-white"
-      >
-        {index + 1} / {photos.length}
-      </p>
-      <figcaption
-        aria-live="off"
-        aria-atomic="true"
-        className="absolute inset-x-0 bottom-0 px-5 py-4 text-lg font-semibold text-white lg:px-6 lg:py-5 lg:text-xl"
-      >
-        {photos[index].caption}
-      </figcaption>
-    </figure>
+        <figcaption
+          aria-live="off"
+          aria-atomic="true"
+          className="absolute inset-x-0 bottom-8 px-4 py-1 text-sm font-semibold leading-snug text-white lg:bottom-0 lg:px-6 lg:py-5 lg:text-xl"
+        >
+          {photos[index].caption}
+        </figcaption>
+      </figure>
+    </div>
   );
 }

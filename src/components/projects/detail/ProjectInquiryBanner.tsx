@@ -13,8 +13,11 @@ export default function ProjectInquiryBanner() {
       />
       <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
         <div className="min-w-0">
-          <h2 className="text-[27px] font-bold leading-[1.35] tracking-[-0.035em] sm:text-[36px]">
-            이런 시공이 필요하신가요?
+          <h2
+            data-section-title
+            className="text-[27px] font-bold leading-[1.35] tracking-[-0.035em] sm:text-[36px]"
+          >
+            <span data-section-title-text>이런 시공이 필요하신가요?</span>
           </h2>
           <p className="mt-4 text-[16px] leading-[1.7] tracking-[-0.015em] text-white/65 sm:text-[18px]">
             현장에 맞는 설비와 시공 방법,

@@ -16,8 +16,11 @@ export default function Products() {
             AIR CONDITIONER{" "}
             <span aria-hidden="true" className="h-[2px] w-[46px] bg-brand-blue/60" />
           </p>
-          <h2 className="mt-3 text-[28px] font-bold tracking-[1px] text-brand-navy lg:mt-[10px] lg:text-[45px] lg:tracking-[2px]">
-            주요 항온항습기
+          <h2
+            data-section-title
+            className="mt-3 text-[28px] font-bold tracking-[1px] text-brand-navy lg:mt-[10px] lg:text-[45px] lg:tracking-[2px]"
+          >
+            <span data-section-title-text>주요 항온항습기</span>
           </h2>
           <p className="mt-3 text-[15px] font-semibold leading-[30px] lg:mt-5 lg:text-[19px]">
             산정엔지니어링은

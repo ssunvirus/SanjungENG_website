@@ -16,10 +16,15 @@ export default function ContactInfo() {
           aria-hidden="true"
         />
       </div>
-      <h2 className="mt-[12px] lg:mt-[16px] text-[28px] lg:text-[45px] font-extrabold leading-[36px] lg:leading-[54px]">
-        현장에 맞는 견적
-        <br />
-        무료로 상담하세요.
+      <h2
+        data-section-title
+        className="mt-[12px] lg:mt-[16px] text-[28px] lg:text-[45px] font-extrabold leading-[36px] lg:leading-[54px]"
+      >
+        <span data-section-title-text>
+          현장에 맞는 견적
+          <br />
+          무료로 상담하세요.
+        </span>
       </h2>
       <p className="ml-0 lg:ml-[7px] mt-[12px] lg:mt-[23px] text-[14px] lg:text-[20px] font-semibold leading-[24px] lg:leading-[25px] text-brand-text/80">
         설치/교체부터 수리, 유지보수와

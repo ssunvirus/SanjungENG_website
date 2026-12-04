@@ -297,13 +297,13 @@ export function BusinessOverview() {
 
 function BusinessCard({ card }: { card: (typeof businessCards)[number] }) {
   return (
-    <article className="flex h-auto w-[266px] min-w-0 shrink-0 flex-col overflow-hidden rounded-[20px] border border-brand-navy/10 bg-white shadow-[0_4px_16px_rgba(16,46,73,0.06)]">
+    <article className="flex h-auto w-[266px] min-w-0 shrink-0 flex-col overflow-hidden rounded-[20px] border border-brand-navy/10 bg-white shadow-[0_4px_16px_rgba(16,46,73,0.06)] transition-[translate,box-shadow] duration-300 ease-out hover:shadow-[0_14px_32px_rgba(16,46,73,0.18)] focus-within:shadow-[0_14px_32px_rgba(16,46,73,0.18)] motion-safe:hover:-translate-y-[8px] motion-safe:focus-within:-translate-y-[8px] motion-reduce:transition-none">
       <Link
         href={card.href}
         aria-label={`${card.title} 자세히 보기`}
-        className="group/business-image relative block aspect-[4/3] w-full shrink-0 bg-[#EFF7FB] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-blue"
+        className="relative block aspect-[4/3] w-full shrink-0 bg-[#EFF7FB] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-blue"
       >
-        <div className="absolute inset-0 overflow-hidden transition-transform duration-300 ease-out motion-safe:group-hover/business-image:scale-[1.03] motion-reduce:transition-none">
+        <div className="absolute inset-0 overflow-hidden">
           <Image
             src={card.image}
             alt={card.imageAlt}
@@ -360,7 +360,7 @@ export function BusinessAreas() {
           <span className="text-[20px] font-medium tracking-[6px]">OUR BUSINESS</span>
           <span aria-hidden="true" className="h-[2px] w-[46px] bg-current" />
         </div>
-        <h2 className="relative isolate mt-[10px] text-[60px] font-bold leading-[72px] tracking-[3px] text-brand-navy before:pointer-events-none before:absolute before:-left-[0.35em] before:top-[0.05em] before:-z-10 before:size-[1.1em] before:rounded-full before:bg-brand-blue/30 before:content-['']">
+        <h2 className="mt-[10px] text-[60px] font-bold leading-[72px] tracking-[3px] text-brand-navy">
           사업영역
         </h2>
         <div className="mt-[57px] flex w-[1200px] justify-center gap-[35px]">

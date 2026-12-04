@@ -16,10 +16,15 @@ export default function Introduction() {
               ABOUT SANJUNG
               <span aria-hidden="true" className="h-[2px] w-10 lg:w-[166px] bg-brand-blue" />
             </p>
-            <h2 className="text-[28px] lg:text-[50px] font-bold leading-[36px] lg:leading-[60px] text-brand-navy">
-              온도와 공기의 흐름을 설계해,
-              <br />
-              산업 환경을 완성합니다.
+            <h2
+              data-section-title
+              className="text-[28px] lg:text-[50px] font-bold leading-[36px] lg:leading-[60px] text-brand-navy"
+            >
+              <span data-section-title-text>
+                온도와 공기의 흐름을 설계해,
+                <br />
+                산업 환경을 완성합니다.
+              </span>
             </h2>
           </div>
           <div className="relative h-[90px] lg:h-[151px] w-full lg:w-[453px]">

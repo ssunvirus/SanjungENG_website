@@ -24,8 +24,11 @@ export default function CompanyOverview() {
           COMPANY OVERVIEW
           <span aria-hidden="true" className="h-[2px] w-[41px] bg-current" />
         </p>
-        <h2 className="mt-[10px] lg:mt-[9px] text-[28px] lg:text-[51px] font-bold tracking-[1px] lg:tracking-[2.6px] text-brand-navy">
-          회사 개요
+        <h2
+          data-section-title
+          className="mt-[10px] lg:mt-[9px] text-[28px] lg:text-[51px] font-bold tracking-[1px] lg:tracking-[2.6px] text-brand-navy"
+        >
+          <span data-section-title-text>회사 개요</span>
         </h2>
       </header>
       <div className="mt-6 grid w-full grid-cols-1 gap-6 rounded-[28px] bg-white p-5 shadow-[0_12px_36px_rgba(16,47,73,0.07)] min-[1200px]:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] min-[1200px]:gap-10 min-[1200px]:p-8 lg:mt-[54px]">

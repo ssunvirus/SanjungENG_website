@@ -74,7 +74,7 @@ export default function BusinessAreas() {
       <header className="flex flex-col items-center gap-[16px] lg:gap-[10px]">
         <div
           data-desktop-section-eyebrow
-          className="flex max-w-full items-center gap-3 lg:gap-[16px] text-[14px] lg:text-[20px] font-bold tracking-[3px] lg:tracking-[6px] text-brand-blue"
+          className="hidden max-w-full items-center gap-3 lg:flex lg:gap-[16px] text-[14px] lg:text-[20px] font-bold tracking-[3px] lg:tracking-[6px] text-brand-blue"
         >
           <span aria-hidden="true" className="h-0.5 min-w-0 w-8 bg-brand-blue sm:w-20" />
           <p data-section-eyebrow className="shrink-0 whitespace-nowrap">
@@ -83,10 +83,11 @@ export default function BusinessAreas() {
           <span aria-hidden="true" className="h-0.5 min-w-0 w-8 bg-brand-blue sm:w-20" />
         </div>
         <h2
+          data-section-title
           id="about-business-heading"
           className="text-[28px] lg:text-[50px] font-bold leading-[36px] lg:leading-[60px] tracking-[1px] lg:tracking-[2.5px] text-brand-navy"
         >
-          사업영역
+          <span data-section-title-text>사업영역</span>
         </h2>
       </header>
       <div className="mt-[24px] lg:mt-[54px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[16px] lg:gap-[30px]">

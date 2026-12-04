@@ -49,7 +49,9 @@ export default function MobileProjects({ cases = [] }: { cases?: Project[] }) {
     >
       <Eyebrow variant="compact">PROJECTS</Eyebrow>
       <div className="mt-3 flex items-center justify-between">
-        <h2 className="text-[28px] font-extrabold">시공사례</h2>
+        <h2 data-section-title className="relative isolate w-fit text-[28px] font-extrabold">
+          <span data-section-title-text>시공사례</span>
+        </h2>
         <Link
           href={projectListHref(1, "전체")}
           className="group inline-flex min-h-11 shrink-0 items-center gap-3 rounded-full border border-brand-navy/10 bg-white py-1.5 pl-4 pr-1.5 text-sm font-bold text-brand-navy shadow-[0_3px_10px_rgba(16,46,73,0.07)] transition-[border-color,box-shadow] hover:border-brand-blue/50 hover:shadow-[0_5px_16px_rgba(0,173,219,0.15)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue motion-reduce:transition-none"

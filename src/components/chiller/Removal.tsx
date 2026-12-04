@@ -55,10 +55,13 @@ export default function Removal() {
       <header className="mb-7 lg:mb-10">
         <SectionEyebrow>CHILLER REMOVAL</SectionEyebrow>
         <h2
+          data-section-title
           id="chiller-removal-heading"
           className="mt-3 text-[32px] font-bold tracking-[1px] text-brand-navy lg:text-[50px]"
         >
-          <span className="text-brand-blue">냉동기 철거</span>, 해체부터 반출까지
+          <span data-section-title-text>
+            <span className="text-brand-blue">냉동기 철거</span>, 해체부터 반출까지
+          </span>
         </h2>
       </header>
 

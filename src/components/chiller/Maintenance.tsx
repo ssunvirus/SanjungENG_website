@@ -47,8 +47,11 @@ export default function Maintenance() {
           MAINTENANCE
           <span aria-hidden="true" className="h-[2px] w-[46px] bg-brand-blue/60" />
         </p>
-        <h2 className="mt-[12px] lg:mt-[10px] text-[28px] lg:text-[50px] font-bold tracking-[1px] lg:tracking-[2.5px] text-brand-navy">
-          유지보수 &amp; 정기점검
+        <h2
+          data-section-title
+          className="mt-[12px] lg:mt-[10px] text-[28px] lg:text-[50px] font-bold tracking-[1px] lg:tracking-[2.5px] text-brand-navy"
+        >
+          <span data-section-title-text>유지보수 &amp; 정기점검</span>
         </h2>
         <p className="mt-4 max-w-[1100px] text-lg font-semibold leading-8 text-brand-navy/75 lg:mt-6 lg:text-[22px] lg:leading-9">
           설비의 안정적인 운전과 성능 유지를 위해 현장 상태에 맞춘 전문적인 유지관리 서비스를

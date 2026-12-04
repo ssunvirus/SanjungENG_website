@@ -34,8 +34,11 @@ export default function Services() {
         >
           AIR CONDITIONER SERVICE
         </p>
-        <h2 className="mt-[10px] text-[28px] lg:text-[50px] font-bold tracking-[1px] lg:tracking-[2.5px] text-brand-navy">
-          항온항습기 주요 서비스
+        <h2
+          data-section-title
+          className="mt-[10px] text-[28px] lg:text-[50px] font-bold tracking-[1px] lg:tracking-[2.5px] text-brand-navy"
+        >
+          <span data-section-title-text>항온항습기 주요 서비스</span>
         </h2>
         <p className="mt-[10px] lg:mt-[25px] text-[15px] lg:text-[25px] font-semibold text-brand-text/60">
           항온항습기 설치부터 유지관리까지.

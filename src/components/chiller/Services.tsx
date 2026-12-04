@@ -40,10 +40,11 @@ export default function Services() {
             <span aria-hidden="true" className="h-[2px] w-[46px] bg-brand-blue/60" />
           </p>
           <h2
+            data-section-title
             id={chillerSections.services.id}
             className="mt-3 text-[28px] font-bold tracking-[1px] text-brand-navy lg:mt-[10px] lg:text-[50px] lg:tracking-[2.5px]"
           >
-            냉동기 주요 서비스
+            <span data-section-title-text>냉동기 주요 서비스</span>
           </h2>
         </header>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5">

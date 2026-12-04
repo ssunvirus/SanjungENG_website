@@ -11,7 +11,10 @@ export function ProjectGalleryLayout({ children }: { children: ReactNode }) {
   return (
     <div className="mx-auto mt-5 w-full max-w-[1000px]">
       <div className="mb-5 flex items-center justify-between gap-3">
-        <h2 className="flex min-w-0 items-center gap-2 text-xl font-bold text-brand-navy lg:gap-3 lg:text-[28px]">
+        <h2
+          data-section-title
+          className="flex min-w-0 items-center gap-2 text-xl font-bold text-brand-navy lg:gap-3 lg:text-[28px]"
+        >
           <Images aria-hidden="true" className="size-6 shrink-0 lg:size-7" />
           <span className="whitespace-nowrap">현장 사진</span>
         </h2>

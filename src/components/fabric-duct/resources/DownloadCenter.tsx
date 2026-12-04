@@ -168,10 +168,11 @@ export default function DownloadCenter({ initialTab = 0 }: { initialTab?: 0 | 1 
           />
         </p>
         <h2
+          data-section-title
           id="download-title"
           className="scroll-mt-[120px] mt-[10px] text-[28px] lg:text-[55px] font-bold leading-[1.2] tracking-[1px] lg:tracking-[2.75px] text-brand-navy"
         >
-          자료실
+          <span data-section-title-text>자료실</span>
         </h2>
         <p className="mt-3 text-sm lg:mt-[25px] lg:text-[18.75px] font-semibold">
           제품 사양과 인증/시험 자료를 확인하실 수 있습니다.

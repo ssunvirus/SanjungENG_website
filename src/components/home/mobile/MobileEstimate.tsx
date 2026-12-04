@@ -7,14 +7,16 @@ export default function MobileEstimate({ title, description, note }: EstimateInt
   return (
     <section id="mobile-contact" className="mx-auto max-w-[600px] px-5 pb-12 pt-10">
       <Eyebrow variant="compact">SOLUTION</Eyebrow>
-      <h2 className="mt-6 break-keep text-[28px] font-bold leading-[1.5]">
-        {title ?? (
-          <>
-            현장에 필요한 답을,
-            <br />
-            <span className="text-brand-blue">빠르고 정확하게</span> 제안합니다.
-          </>
-        )}
+      <h2 data-section-title className="mt-6 break-keep text-[28px] font-bold leading-[1.5]">
+        <span data-section-title-text>
+          {title ?? (
+            <>
+              현장에 필요한 답을,
+              <br />
+              <span className="text-brand-blue">빠르고 정확하게</span> 제안합니다.
+            </>
+          )}
+        </span>
       </h2>
       <p className="mt-4 break-keep text-base leading-7 text-[#526579]">
         {description ?? "현장 조건과 필요한 작업을 알려주시면 최적의 솔루션을 제안합니다."}

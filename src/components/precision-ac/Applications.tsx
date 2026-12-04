@@ -16,8 +16,11 @@ export default function Applications() {
   return (
     <section className="mx-auto h-auto  w-full lg:max-w-[1440px] px-[20px] lg:px-10 py-[24px] lg:py-[60px]">
       <SectionEyebrow>APPLICATIONS</SectionEyebrow>
-      <h2 className="mt-[10px] lg:mt-[9px] text-[28px] lg:text-[51px] font-bold tracking-[1px] lg:tracking-[2.5px] text-brand-navy">
-        항온항습기가 필요한 공간
+      <h2
+        data-section-title
+        className="mt-[10px] lg:mt-[9px] text-[28px] lg:text-[51px] font-bold tracking-[1px] lg:tracking-[2.5px] text-brand-navy"
+      >
+        <span data-section-title-text>항온항습기가 필요한 공간</span>
       </h2>
       <p className="mt-[10px] lg:mt-[22px] text-[14px] lg:text-[17px] font-semibold">
         전산실부터 연구실, 생산시설까지, 요구 조건에 맞는 온/습도 관리를 지원합니다.

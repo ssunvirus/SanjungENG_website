@@ -98,10 +98,11 @@ export default function ProjectGallery({
         <span aria-hidden="true" className="h-[2px] w-[46.3058px] bg-brand-blue/60" />
       </div>
       <h2
+        data-section-title
         id="projects-list-heading"
         className="mt-3 scroll-mt-24 lg:mt-[16px] lg:scroll-mt-[110px] text-[28px] lg:text-[45px] font-extrabold leading-normal lg:leading-[54px]"
       >
-        시공사례
+        <span data-section-title-text>시공사례</span>
       </h2>
       <div
         role="group"

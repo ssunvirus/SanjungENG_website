@@ -52,22 +52,25 @@ export default function OneStopSolution() {
           ONE-STOP SOLUTION
         </p>
         <h2
+          data-section-title
           id="one-stop-heading"
           className="mt-[24px] lg:mt-[41px] lg:whitespace-nowrap text-[28px] lg:text-[45px] font-bold leading-10 lg:leading-[60px] tracking-[1px] lg:tracking-[2.25px] text-brand-navy"
         >
-          <span className="lg:hidden">
-            설치 이후 관리까지
-            <br />
-            함께합니다.
-          </span>
-          <span className="hidden lg:inline">
-            냉동설비부터
-            <br />
-            패브릭덕트까지,
-            <br />
-            설치부터 관리까지
-            <br />
-            <span className="whitespace-nowrap text-brand-blue">한 번에</span>
+          <span data-section-title-text>
+            <span className="lg:hidden">
+              설치 이후 관리까지
+              <br />
+              함께합니다.
+            </span>
+            <span className="hidden lg:inline">
+              냉동설비부터
+              <br />
+              패브릭덕트까지,
+              <br />
+              설치부터 관리까지
+              <br />
+              <span className="whitespace-nowrap text-brand-blue">한 번에</span>
+            </span>
           </span>
         </h2>
         <p className="mt-[24px] lg:mt-[27px] text-[16px] lg:text-[25px] font-semibold leading-[24px] lg:leading-[40px] text-brand-text/60">

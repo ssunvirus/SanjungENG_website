@@ -24,8 +24,11 @@ export default function Maintenance() {
         >
           MAINTENANCE <span className="h-[1.76px] w-[40.858px] bg-current" />
         </div>
-        <h2 className="mt-[10px] lg:mt-[8.824px] text-[28px] lg:text-[51.38px] font-bold tracking-[1px] lg:tracking-[2.569px] text-brand-navy">
-          냉각탑 주요 정비
+        <h2
+          data-section-title
+          className="mt-[10px] lg:mt-[8.824px] text-[28px] lg:text-[51.38px] font-bold tracking-[1px] lg:tracking-[2.569px] text-brand-navy"
+        >
+          <span data-section-title-text>냉각탑 주요 정비</span>
         </h2>
         <p className="mt-[10px] lg:mt-[22.059px] text-[14px] lg:text-[16.54px] font-semibold">
           충진물부터 구동부, 살수계통, 배관까지 설비 상태에 맞춰 점검, 정비합니다.

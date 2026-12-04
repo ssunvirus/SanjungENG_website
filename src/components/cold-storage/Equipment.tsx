@@ -31,9 +31,14 @@ export default function Equipment() {
         >
           COLD STORAGE SERVICE
         </p>
-        <h2 className="mt-[10px] text-[28px] lg:text-[50px] font-bold tracking-[1px] lg:tracking-[2.5px] text-brand-navy">
-          저온저장고 냉동설계
-          <br className="lg:hidden" /> 핵심요소
+        <h2
+          data-section-title
+          className="mt-[10px] text-[28px] lg:text-[50px] font-bold tracking-[1px] lg:tracking-[2.5px] text-brand-navy"
+        >
+          <span data-section-title-text>
+            저온저장고 냉동설계
+            <br className="lg:hidden" /> 핵심요소
+          </span>
         </h2>
         <p className="mt-[10px] lg:mt-[25px] text-[15px] lg:text-[25px] font-semibold text-brand-text/60">
           보관 품목과 공간에 맞춰 냉동설비를 구성합니다.

@@ -114,10 +114,13 @@ export default function EquipmentFaq({
             <span aria-hidden="true" className="h-0.5 w-10 bg-brand-blue" />
           </p>
           <h2
+            data-section-title
             id={`${id}-title`}
             className="mt-5 text-[32px] font-bold leading-tight lg:text-[38px]"
           >
-            자주 묻는 <span className="text-brand-blue">질문</span>
+            <span data-section-title-text>
+              자주 묻는 <span className="text-brand-blue">질문</span>
+            </span>
           </h2>
           <p className="mt-4 max-w-[370px] text-base font-medium leading-7 text-white/80">
             {introduction}

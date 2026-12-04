@@ -102,10 +102,11 @@ export default function InquiryForm() {
       <EstimateHoneypot />
       <div className="relative ml-0 lg:-ml-[14px] w-full lg:w-[735px]">
         <h2
+          data-section-title
           id="inquiry-form-heading"
           className="text-[28px] lg:text-[40px] font-bold leading-[36px] lg:leading-[48px]"
         >
-          문의 내용 작성
+          <span data-section-title-text>문의 내용 작성</span>
         </h2>
         <p className="relative mt-2 lg:mt-0 lg:absolute lg:right-0 lg:top-[38px] text-right text-[14px] lg:text-[20px] leading-[24px] text-brand-navy/80">
           <span className="mr-2 text-red-600">*</span>필수 입력

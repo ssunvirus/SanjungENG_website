@@ -35,8 +35,11 @@ export default function EquipmentCaseStudy({
           >
             CASE STUDY
           </p>
-          <h2 className="mt-[10px] text-[28px] lg:text-[45px] font-bold tracking-[1px] lg:tracking-[2px] text-brand-navy">
-            시공사례
+          <h2
+            data-section-title
+            className="mt-[10px] text-[28px] lg:text-[45px] font-bold tracking-[1px] lg:tracking-[2px] text-brand-navy"
+          >
+            <span data-section-title-text>시공사례</span>
           </h2>
         </div>
         <p className="border-l-2 border-brand-blue/25 pl-5 text-[14px] font-semibold leading-[30px] text-brand-text/80 lg:pl-10 lg:text-[19px]">

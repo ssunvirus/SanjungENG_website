@@ -45,7 +45,9 @@ export function MobileBusinessOverview() {
         <p data-section-eyebrow className="text-xs tracking-[3px] font-semibold text-brand-blue">
           BUSINESS AREA
         </p>
-        <h2 className="mt-5 text-[28px] font-extrabold">냉동공조 설계 &amp; 시공</h2>
+        <h2 data-section-title className="mt-5 text-[28px] font-extrabold">
+          <span data-section-title-text>냉동공조 설계 &amp; 시공</span>
+        </h2>
         <p className="mt-3 px-5 text-base font-medium leading-7">
           냉동설비부터 패브릭덕트까지 원스톱 시공
         </p>
@@ -104,8 +106,8 @@ export function MobileBusinessAreas() {
     <section className="mx-auto w-full max-w-[600px] px-5 py-8 md:max-w-[960px] md:px-8">
       <Eyebrow variant="compact">OUR BUSINESS</Eyebrow>
       <div className="mt-3 flex items-center justify-between">
-        <h2 className="relative isolate text-[28px] font-extrabold before:pointer-events-none before:absolute before:-left-[0.35em] before:top-[0.05em] before:-z-10 before:size-[1.1em] before:rounded-full before:bg-brand-blue/30 before:content-['']">
-          사업영역
+        <h2 data-section-title className="relative isolate w-fit text-[28px] font-extrabold">
+          <span data-section-title-text>사업영역</span>
         </h2>
       </div>
       <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">

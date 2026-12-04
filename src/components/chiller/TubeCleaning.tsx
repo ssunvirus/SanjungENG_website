@@ -132,10 +132,11 @@ export default function TubeCleaning() {
           <span aria-hidden="true" className="h-[2px] w-[46px] bg-brand-blue/60" />
         </p>
         <h2
+          data-section-title
           id="chiller-cleaning-heading"
           className="mt-3 text-[32px] font-bold tracking-[1px] text-brand-navy lg:text-[50px]"
         >
-          냉동기 세관은 어떻게 진행되나요?
+          <span data-section-title-text>냉동기 세관은 어떻게 진행되나요?</span>
         </h2>
       </header>
 

@@ -17,8 +17,11 @@ export default function WorkProcess() {
         >
           WORK PROCESS <span aria-hidden="true" className="h-[2px] w-[46px] bg-current" />
         </div>
-        <h2 className="mt-[10px] text-[28px] lg:text-[50px] font-bold tracking-[1px] lg:tracking-[2.5px] text-brand-navy">
-          냉각탑 점검부터 정비까지
+        <h2
+          data-section-title
+          className="mt-[10px] text-[28px] lg:text-[50px] font-bold tracking-[1px] lg:tracking-[2.5px] text-brand-navy"
+        >
+          <span data-section-title-text>냉각탑 점검부터 정비까지</span>
         </h2>
         <p className="mt-[10px] lg:mt-[25px] text-[14px] lg:text-[19px] font-semibold">
           설비 상태 확인부터 부품 교체와 시운전까지 현장에 맞춰 진행합니다.
