@@ -19,6 +19,18 @@
   animation: stepFlow 1.8s ease-in-out infinite;
 }
 
+@media (min-width: 1024px) {
+  .oneStop ol {
+    --step-gap: 39px;
+    gap: var(--step-gap);
+  }
+
+  .oneStop .stepConnector {
+    top: calc(100% + 16px + var(--step-gap) / 2);
+    align-items: center;
+  }
+}
+
 @keyframes stepFlow {
   0%,
   65%,
@@ -113,8 +125,9 @@
   }
 
   .oneStop ol {
+    --step-gap: 24px;
     margin-top: 24px;
-    gap: 24px;
+    gap: var(--step-gap);
   }
 
   .oneStop li {

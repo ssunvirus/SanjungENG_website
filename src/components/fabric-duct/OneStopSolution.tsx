@@ -113,7 +113,9 @@ export default function OneStopSolution() {
                 {step.number}
               </span>
               {index < steps.length - 1 && (
-                <div className="absolute left-1/2 top-[calc(100%+19.5px)] -translate-x-1/2 -translate-y-1/2 flex flex-col text-brand-blue">
+                <div
+                  className={`${styles.stepConnector} absolute left-1/2 top-[calc(100%+19.5px)] -translate-x-1/2 -translate-y-1/2 flex flex-col text-brand-blue`}
+                >
                   {[0, 1, 2].map((arrow) => (
                     <ChevronDown
                       key={arrow}

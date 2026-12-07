@@ -49,6 +49,11 @@ body {
   pointer-events: none;
 }
 
+[data-public-site] main #about-business-heading [data-section-title-text]::before {
+  left: 0;
+  width: 100%;
+}
+
 /* Keep section titles concise in the compact layout, including tablets. */
 @media (width < 64rem) {
   [data-public-site] main [data-section-title-centered] {
