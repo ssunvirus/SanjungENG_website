@@ -209,7 +209,10 @@ export function BusinessOverview() {
                         </p>
                       </div>
                       {index === 1 && (
-                        <div className="mt-3 overflow-hidden rounded-xl border border-black/30 bg-white shadow-[0_8px_24px_rgba(0,0,0,0.25)]">
+                        <Link
+                          href="/projects/siheung-commercial-absorption-chiller-repair?listPage=1&listCategory=chiller"
+                          className="mt-3 block overflow-hidden rounded-xl border border-black/30 bg-white shadow-[0_8px_24px_rgba(0,0,0,0.25)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+                        >
                           <Image
                             src="/images/business/repair-fan-replacement.jpg"
                             alt="냉동창고 유니트 쿨러의 팬 구동부를 수리하는 작업자"
@@ -218,14 +221,11 @@ export function BusinessOverview() {
                             sizes="340px"
                             className="h-[210px] w-full object-cover object-[center_45%]"
                           />
-                          <Link
-                            href="/projects/siheung-commercial-absorption-chiller-repair?listPage=1&listCategory=chiller"
-                            className="flex items-center justify-between gap-3 px-4 py-3 text-[18px] font-semibold text-brand-navy focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-blue"
-                          >
+                          <span className="flex items-center justify-between gap-3 px-4 py-3 text-[18px] font-semibold text-brand-navy">
                             냉동설비 수리 현장
                             <ChevronRight size={20} aria-hidden="true" />
-                          </Link>
-                        </div>
+                          </span>
+                        </Link>
                       )}
                       {index !== 1 && (
                         <Link

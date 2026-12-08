@@ -1,8 +1,6 @@
 import { test, expect } from "./helpers/safe-test";
 
-test("live read-only listing filters, detail photos, caption and list restoration", async ({
-  page,
-}) => {
+test("read-only listing filters, detail photos, caption and list restoration", async ({ page }) => {
   await page.goto("/projects");
   const category = page.getByRole("button", { name: "냉각탑", exact: true });
   await category.click();
@@ -58,7 +56,7 @@ test("every sitemap project renders its saved detail structure, without download
       videos: await detail.locator("video").count(),
     });
   }
-  await info.attach("live-project-detail-inventory", {
+  await info.attach("project-detail-inventory", {
     body: JSON.stringify(inventory, null, 2),
     contentType: "application/json",
   });

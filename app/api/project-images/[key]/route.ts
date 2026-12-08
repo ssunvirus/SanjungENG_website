@@ -18,9 +18,13 @@ export async function GET(request: Request, { params }: { params: Promise<{ key:
       if (!width) return new Response(null, { status: 400, headers });
       try {
         const location = await projectImageVariantUrl(key, width);
-        if (location) return new Response(null, { status: 302, headers: { ...headers, Location: location } });
+        if (location)
+          return new Response(null, { status: 302, headers: { ...headers, Location: location } });
       } catch (error) {
-        console.error("Image variant unavailable; serving original", error instanceof Error ? error.name : "UnknownError");
+        console.error(
+          "Image variant unavailable; serving original",
+          error instanceof Error ? error.name : "UnknownError",
+        );
       }
     }
     const { bytes, type } = await readProjectImage(key);

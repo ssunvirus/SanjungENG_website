@@ -5,8 +5,8 @@ export default function Footer() {
   return (
     <footer className="min-h-[340px] w-full bg-brand-navy py-6 text-white md:py-10 xl:py-[22px]">
       <div className="mx-auto w-full max-w-[1080px] px-5 xl:px-0">
-        <div className="flex flex-col items-center gap-4 text-center md:gap-6 md:items-start md:text-left md:flex-row md:flex-wrap xl:h-[181px] xl:flex-nowrap xl:gap-[80px]">
-          <section className="w-[260px] shrink-0">
+        <div className="flex flex-col items-center gap-4 text-center md:gap-6 md:items-start md:text-left md:flex-row md:flex-wrap lg:max-xl:grid lg:max-xl:grid-cols-3 xl:h-[181px] xl:flex-nowrap xl:gap-[80px]">
+          <section className="w-[260px] shrink-0 lg:max-xl:min-w-0 lg:max-xl:w-full">
             <Image
               src="/logo-white.svg"
               alt="산정엔지니어링"
@@ -26,7 +26,7 @@ export default function Footer() {
             aria-hidden="true"
             className="mt-2 hidden h-[132px] w-px shrink-0 bg-white/15 xl:block"
           />
-          <address className="w-full not-italic md:w-[250px] lg:w-[260px] xl:shrink-0">
+          <address className="w-full not-italic md:w-[250px] lg:w-[260px] lg:max-xl:min-w-0 lg:max-xl:w-full xl:shrink-0">
             <p className="text-[11px] font-light text-white/75 lg:text-[18px] lg:font-semibold">
               상담 및 문의
             </p>
@@ -55,7 +55,7 @@ export default function Footer() {
             aria-hidden="true"
             className="mt-2 hidden h-[132px] w-px shrink-0 bg-white/15 xl:block"
           />
-          <section className="flex items-center gap-4 shrink-0 md:block md:w-[93px] xl:ml-[60px]">
+          <section className="flex items-center gap-4 shrink-0 md:block md:w-[93px] lg:max-xl:min-w-0 lg:max-xl:w-full xl:ml-[60px]">
             <h2 className="whitespace-nowrap text-[19px] font-semibold">공식 블로그</h2>
             <Link
               href="https://blog.naver.com/sanjungeng"

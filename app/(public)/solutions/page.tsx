@@ -22,6 +22,14 @@ export const metadata: Metadata = {
   description: "냉동기 설치와 교체부터 수리, 오버홀, 정기점검까지 냉동공조 서비스를 소개합니다.",
 };
 
+const inquiryTitle = (
+  <>
+    설치부터 오버홀까지,
+    <br />
+    <span className="text-brand-blue">냉동기 고민을 해결하세요.</span>
+  </>
+);
+
 export default function SolutionsPage() {
   return (
     <main
@@ -92,10 +100,10 @@ export default function SolutionsPage() {
           className="scroll-mt-[144px] outline-none lg:scroll-mt-[170px]"
         >
           <div className="lg:hidden">
-            <MobileEstimate />
+            <MobileEstimate title={inquiryTitle} />
           </div>
           <div className="hidden lg:block">
-            <EstimateCta />
+            <EstimateCta title={inquiryTitle} />
           </div>
         </div>
       </WaveSurface>

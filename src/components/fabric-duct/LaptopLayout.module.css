@@ -149,7 +149,7 @@
     gap: 8px;
   }
 
-  .oneStop li span {
+  .oneStop li > div:last-child > span {
     display: block;
   }
 
