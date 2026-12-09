@@ -23,6 +23,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             `,
           }}
         />
+        {/* MIG Analytics: agency visitor and ad-click analysis */}
+        <script
+          defer
+          src="https://www.mig-analytics.com/one/3f06c443-ae20-4ab2-8bcb-40ded104d6d0.js"
+        />
       </head>
       <body
         data-public-site
