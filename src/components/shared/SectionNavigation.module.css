@@ -67,7 +67,7 @@
     border-radius: 12px;
     background: #f4f7fa;
     color: rgb(16 45 74 / 65%);
-    font-size: 13px;
+    font-size: 15px;
     box-shadow: none;
   }
 
@@ -77,7 +77,7 @@
   }
 
   .rightRail a[aria-current="location"] {
-    background: #00addb;
+    background: #0c4183;
     color: #fff;
     font-weight: 700;
     box-shadow: 0 2px 6px rgb(0 173 219 / 20%);

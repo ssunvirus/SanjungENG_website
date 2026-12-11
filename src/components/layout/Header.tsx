@@ -117,8 +117,8 @@ export default function Header() {
           <Image
             src={contactActive ? "/logo-white.svg" : "/logo-default.svg"}
             alt="산정엔지니어링"
-            width={contactActive ? 204 : 209}
-            height={contactActive ? 68 : 64}
+            width={2897}
+            height={818}
             priority
             className="h-auto w-[132px] lg:w-[158px]"
           />

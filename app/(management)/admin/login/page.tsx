@@ -28,8 +28,8 @@ export default async function AdminLoginPage({
           <Image
             src="/logo-white.svg"
             alt="산정엔지니어링"
-            width={204}
-            height={68}
+            width={2897}
+            height={818}
             className="h-auto w-[158px]"
           />
         </div>

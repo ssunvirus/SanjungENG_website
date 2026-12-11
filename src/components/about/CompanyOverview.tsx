@@ -45,8 +45,8 @@ export default function CompanyOverview() {
           <Image
             src="/logo-default.svg"
             alt="산정엔지니어링 로고"
-            width={340}
-            height={105}
+            width={2897}
+            height={818}
             sizes="(min-width: 1200px) 340px, 80vw"
             className="h-auto w-full max-w-[340px]"
           />

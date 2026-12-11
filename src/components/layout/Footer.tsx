@@ -10,8 +10,8 @@ export default function Footer() {
             <Image
               src="/logo-white.svg"
               alt="산정엔지니어링"
-              width={204}
-              height={68}
+              width={2897}
+              height={818}
               className="mx-auto h-auto w-[158px] md:mx-0"
             />
             <h2 className="mt-[16px] text-[19px] font-semibold leading-[24px]">

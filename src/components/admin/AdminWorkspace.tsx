@@ -333,8 +333,8 @@ export default function AdminWorkspace() {
           <Image
             src="/logo-white.svg"
             alt="산정엔지니어링"
-            width={204}
-            height={68}
+            width={2897}
+            height={818}
             className={styles.brandImage}
           />
         </Link>

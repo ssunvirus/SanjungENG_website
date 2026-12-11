@@ -86,10 +86,10 @@ export default function OneStopSolution() {
           유지보수까지 모두 가능합니다.
         </p>
         <Image
-          src="/images/fabric-duct/one-stop-logo.png"
+          src="/logo-default.svg"
           alt="산정엔지니어링"
-          width={412}
-          height={126}
+          width={2897}
+          height={818}
           sizes="412px"
           className="hidden lg:block mt-[24px] lg:mt-[61px] h-auto w-[220px] lg:w-[412px] object-cover"
         />
