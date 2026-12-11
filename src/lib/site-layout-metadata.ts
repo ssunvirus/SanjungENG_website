@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   metadataBase: siteUrl,
   other: {
     "naver-site-verification": "5f80201cf9d38969a9b7f584e3f15a4bb4397202",
+    "business-profile-verification": "M6BdvXFx1o2XEe9ViqgFGq5CrNFi2JuUNpznuDAypHg",
   },
   title: siteName,
   description: siteDescription,
