@@ -10,7 +10,6 @@ import {
   MobileBusinessAreas,
 } from "@/src/components/home/mobile/MobileBusiness";
 import MobileProjects from "@/src/components/home/mobile/MobileProjects";
-import MobileEstimate from "@/src/components/home/mobile/MobileEstimate";
 import { siteDescription, siteName } from "@/src/lib/site-metadata";
 import { connection } from "next/server";
 import { publicProjectCards } from "@/src/lib/public-projects";
@@ -63,12 +62,7 @@ export default async function Home() {
               <Projects projects={desktopCases} />
             </div>
             <Customers />
-            <div className="lg:hidden">
-              <MobileEstimate />
-            </div>
-            <div className="hidden lg:block">
-              <EstimateCta />
-            </div>
+            <EstimateCta />
           </WaveSurface>
         </div>
       </div>

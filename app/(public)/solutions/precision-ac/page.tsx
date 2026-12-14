@@ -3,7 +3,6 @@ import WaveSurface from "@/src/components/shared/WaveSurface";
 import type { Metadata } from "next";
 import PrecisionAcFaq from "@/src/components/precision-ac/PrecisionAcFaq";
 import EstimateCta from "@/src/components/home/EstimateCta";
-import MobileEstimate from "@/src/components/home/mobile/MobileEstimate";
 import Applications from "@/src/components/precision-ac/Applications";
 import CaseStudy from "@/src/components/precision-ac/CaseStudy";
 import Hero from "@/src/components/precision-ac/Hero";
@@ -75,12 +74,7 @@ export default function PrecisionAcPage() {
           tabIndex={-1}
           className="scroll-mt-[144px] outline-none lg:scroll-mt-[170px]"
         >
-          <div className="lg:hidden">
-            <MobileEstimate />
-          </div>
-          <div className="hidden lg:block">
-            <EstimateCta />
-          </div>
+          <EstimateCta />
         </div>
       </WaveSurface>
     </main>

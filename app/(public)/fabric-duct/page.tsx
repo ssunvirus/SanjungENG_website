@@ -4,13 +4,13 @@ import type { Metadata } from "next";
 import Hero from "@/src/components/fabric-duct/Hero";
 import Introduction from "@/src/components/fabric-duct/Introduction";
 import Advantages from "@/src/components/fabric-duct/Advantages";
+import KeyPerformance from "@/src/components/fabric-duct/KeyPerformance";
 import Applications from "@/src/components/fabric-duct/Applications";
 import AirFlowDesign from "@/src/components/fabric-duct/AirFlowDesign";
 import OneStopSolution from "@/src/components/fabric-duct/OneStopSolution";
 import Partners from "@/src/components/fabric-duct/Partners";
 import FabricDuctFaq from "@/src/components/fabric-duct/FabricDuctFaq";
 import EstimateCta from "@/src/components/home/EstimateCta";
-import MobileEstimate from "@/src/components/home/mobile/MobileEstimate";
 import layoutStyles from "@/src/components/fabric-duct/section-layout.module.css";
 
 export const metadata: Metadata = {
@@ -55,6 +55,7 @@ export default function FabricDuctPage() {
             <Introduction />
           </div>
           <Advantages />
+          <KeyPerformance />
         </div>
         <div
           id="fabric-applications"
@@ -100,12 +101,7 @@ export default function FabricDuctPage() {
           tabIndex={-1}
           className="scroll-mt-[144px] outline-none lg:scroll-mt-[170px]"
         >
-          <div className="lg:hidden">
-            <MobileEstimate {...estimateIntro} />
-          </div>
-          <div className="hidden lg:block">
-            <EstimateCta {...estimateIntro} />
-          </div>
+          <EstimateCta {...estimateIntro} />
         </div>
       </WaveSurface>
     </main>

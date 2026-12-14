@@ -12,7 +12,7 @@ export async function openForm(page: Page, variant: "desktop" | "mobile" | "deta
   const category = form.locator('select[name="category"]');
   if (await category.count()) await category.selectOption({ label: "냉동공조" });
   const email = form.locator('[name="email"]');
-  if (await email.count()) await email.fill("e2e@example.test");
+  if (await email.isVisible()) await email.fill("e2e@example.test");
   await form.locator('[name="privacy"]').check();
   return form;
 }

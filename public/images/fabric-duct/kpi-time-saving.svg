@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" stroke="#102D4A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <mask id="badge"><path fill="#fff" stroke="none" d="M0 0h128v128H0z"/><circle cx="89" cy="89" r="33" fill="#000" stroke="none"/></mask>
+  </defs>
+  <g mask="url(#badge)">
+    <path d="M43 10h20M53 10v11M79 23l8 8M83 27l6-6"/>
+    <path d="M27 31a37 37 0 1 1-1 55"/>
+    <path d="M34 38a27 27 0 1 1-1 40M53 38v21l14 9" stroke="#00ADDB"/>
+    <path d="M11 47h20M6 59h20M11 71h20" stroke="#00ADDB"/>
+    <circle cx="53" cy="59" r="3" fill="#00ADDB" stroke="none"/>
+  </g>
+  <circle cx="89" cy="89" r="29"/>
+  <circle cx="89" cy="89" r="22" stroke="#00ADDB"/>
+  <path d="m78 81 8 8-8 8m14-16 8 8-8 8" stroke="#00ADDB"/>
+</svg>

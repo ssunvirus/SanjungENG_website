@@ -3,6 +3,7 @@ import type { DragEventHandler } from "react";
 import { attachmentAccept } from "@/src/lib/estimate-rules";
 
 type Props = {
+  variant?: "detailed" | "compact";
   files: File[];
   dragging: boolean;
   disabled: boolean;
@@ -15,6 +16,7 @@ type Props = {
 };
 
 export default function EstimateFileUpload({
+  variant = "detailed",
   files,
   dragging,
   disabled,
@@ -25,11 +27,18 @@ export default function EstimateFileUpload({
   onDragLeave,
   onDrop,
 }: Props) {
+  const compact = variant === "compact";
+  const inputId = compact ? "quick-inquiry-files" : "inquiry-files";
+  const helpId = `${inputId}-help`;
   return (
-    <div className="mt-[24px] lg:mt-[44px]">
+    <div className={compact ? "min-w-0" : "mt-[24px] lg:mt-[44px]"}>
       <label
-        htmlFor="inquiry-files"
-        className="text-[14px] lg:text-[20px] font-semibold leading-[24px]"
+        htmlFor={inputId}
+        className={
+          compact
+            ? "text-sm font-semibold leading-5"
+            : "text-[14px] lg:text-[20px] font-semibold leading-[24px]"
+        }
       >
         첨부파일
       </label>
@@ -38,19 +47,25 @@ export default function EstimateFileUpload({
         onDragOver={onDragOver}
         onDragLeave={onDragLeave}
         onDrop={onDrop}
-        className={`mt-[12px] lg:mt-[10px] flex flex-wrap min-h-[100px] py-3 items-center gap-[12px] lg:gap-[20px] border-2 border-dashed px-[16px] lg:px-[19px] transition-colors ${dragging ? "border-brand-blue bg-[#EFF7FB]" : "border-brand-navy/20"}`}
+        className={`flex flex-wrap py-3 items-center border-dashed transition-colors ${compact ? "mt-2 min-h-20 gap-3 rounded-lg border px-3" : "mt-[12px] lg:mt-[10px] min-h-[100px] gap-[12px] lg:gap-[20px] border-2 px-[16px] lg:px-[19px]"} ${dragging ? "border-brand-blue bg-[#EFF7FB]" : "border-brand-navy/20"}`}
       >
-        <Paperclip size={30} className="shrink-0 text-brand-navy/20" aria-hidden="true" />
-        <label className="relative shrink-0 cursor-pointer border border-brand-navy/10 bg-brand-text/10 px-[16px] py-[16px] lg:py-[11px] text-[14px] lg:text-[20px] font-semibold text-brand-navy/80 focus-within:outline-2 focus-within:outline-brand-blue">
+        <Paperclip
+          size={compact ? 20 : 30}
+          className="shrink-0 text-brand-navy/20"
+          aria-hidden="true"
+        />
+        <label
+          className={`relative shrink-0 cursor-pointer border border-brand-navy/10 bg-brand-text/10 font-semibold text-brand-navy/80 focus-within:outline-2 focus-within:outline-brand-blue ${compact ? "rounded-md px-3 py-3 text-sm" : "px-[16px] py-[16px] lg:py-[11px] text-[14px] lg:text-[20px]"}`}
+        >
           파일 선택
           <input
-            id="inquiry-files"
+            id={inputId}
             name="attachments"
             type="file"
             accept={attachmentAccept}
             multiple
             disabled={disabled}
-            aria-describedby="inquiry-file-help"
+            aria-describedby={helpId}
             onChange={(event) => {
               onFilesSelected(Array.from(event.target.files ?? []));
               event.target.value = "";
@@ -58,7 +73,10 @@ export default function EstimateFileUpload({
             className="absolute inset-0 w-full cursor-pointer opacity-0"
           />
         </label>
-        <span className="min-w-0 text-sm lg:text-[18px] text-brand-navy/60" aria-live="polite">
+        <span
+          className={`min-w-0 text-brand-navy/60 ${compact ? "flex-1 basis-32 text-xs font-normal leading-5" : "text-sm lg:text-[18px]"}`}
+          aria-live="polite"
+        >
           {dragging
             ? "여기에 놓으면 첨부됩니다."
             : "사진과 도면을 여기로 끌어다 놓거나 파일을 선택해주세요."}
@@ -82,10 +100,15 @@ export default function EstimateFileUpload({
           </ul>
         )}
       </div>
-      <p id="inquiry-file-help" className="mt-2 text-[14px] text-brand-navy/60">
+      <p
+        id={helpId}
+        className={`mt-2 font-normal text-brand-navy/60 ${compact ? "text-xs leading-5" : "text-[14px]"}`}
+      >
         JPG, PNG, WEBP, PDF, ZIP / 최대 5개 / 전체 20MB
       </p>
-      <p className="mt-1 text-[14px] text-brand-navy/60">
+      <p
+        className={`mt-1 font-normal text-brand-navy/60 ${compact ? "text-xs leading-5" : "text-[14px]"}`}
+      >
         사진이 많으면 ZIP 파일로 압축해 첨부해주세요.
       </p>
     </div>

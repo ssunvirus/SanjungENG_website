@@ -1,0 +1,185 @@
+.surface {
+  background: #eff7fb;
+}
+.section {
+  width: 100%;
+  font-family: var(--font-sans);
+  color: var(--color-brand-navy);
+}
+.inner {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: 36px 20px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 1276px;
+  margin-top: 36px;
+}
+.card {
+  min-width: 0;
+  padding: 24px 16px;
+  border-radius: 20px;
+  background: rgb(255 255 255 / 60%);
+  box-shadow: inset 0 0 0 1px transparent;
+  text-align: center;
+  transition:
+    box-shadow 200ms,
+    background-color 200ms;
+}
+.card:hover {
+  background: white;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--color-brand-blue) 50%, transparent),
+    0 8px 24px rgb(16 47 73 / 10%);
+}
+.icon {
+  --badge-size: 80px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 70px;
+  margin-inline: auto;
+}
+.icon::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--badge-size);
+  height: var(--badge-size);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-brand-blue) 10%, transparent);
+  transform: translate(-50%, -50%);
+}
+.iconImage {
+  position: relative;
+  width: var(--icon-scale);
+  height: var(--icon-scale);
+  max-width: none;
+  flex-shrink: 0;
+  object-fit: contain;
+  /* Match each supplied image's visible artwork center and transparent margins. */
+  transform: translate(var(--icon-x), var(--icon-y));
+  clip-path: inset(var(--icon-crop));
+}
+.costImage {
+  --icon-scale: 120%;
+  --icon-x: 5.1%;
+  --icon-y: -3.65%;
+  --icon-crop: 18%;
+}
+.timeImage {
+  --icon-scale: 102.6%;
+  --icon-x: 2%;
+  --icon-y: -0.72%;
+  --icon-crop: 10%;
+}
+.hygieneImage {
+  --icon-scale: 111%;
+  --icon-x: -0.9%;
+  --icon-y: 0.025%;
+  --icon-crop: 15%;
+}
+.temperatureImage {
+  --icon-scale: 112%;
+  --icon-x: 0%;
+  --icon-y: 0.05%;
+  --icon-crop: 15%;
+}
+.card h3 {
+  margin-top: 28px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.45;
+  word-break: keep-all;
+  min-height: 2.9em;
+  text-wrap: balance;
+}
+.phrase {
+  display: inline-block;
+  white-space: nowrap;
+}
+.value {
+  margin-top: 10px;
+  color: var(--color-brand-blue);
+  font-size: 21px;
+  line-height: 1.45;
+  font-weight: 700;
+  word-break: keep-all;
+  min-height: 2.9em;
+  text-wrap: balance;
+}
+.description {
+  margin-top: 10px;
+  color: color-mix(in srgb, var(--color-brand-navy) 80%, transparent);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+  word-break: keep-all;
+  overflow-wrap: normal;
+}
+.description span {
+  display: block;
+  text-wrap: balance;
+}
+.source {
+  margin-top: 18px;
+  max-width: 1276px;
+  text-align: right;
+  color: color-mix(in srgb, var(--color-brand-navy) 60%, transparent);
+  font-size: 13px;
+  line-height: 1.65;
+  word-break: keep-all;
+}
+@media (min-width: 64rem) {
+  .inner {
+    padding: 70px 63px;
+  }
+  .cards {
+    gap: 27px;
+    margin-top: 64px;
+  }
+  .card {
+    padding: 32px 20px;
+  }
+  .icon {
+    --badge-size: 144px;
+    width: 130px;
+    height: 130px;
+  }
+  .card h3 {
+    margin-top: 36px;
+    font-size: 25px;
+    min-height: 1.45em;
+  }
+  .value {
+    font-size: 35px;
+    min-height: 1.45em;
+    white-space: nowrap;
+    text-wrap: nowrap;
+  }
+  .description {
+    margin-top: 9px;
+    font-size: 15px;
+  }
+}
+@media (min-width: 90rem) {
+  .cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 359px) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}

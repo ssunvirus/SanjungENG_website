@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" stroke="#102D4A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <mask id="badge"><path fill="#fff" stroke="none" d="M0 0h128v128H0z"/><circle cx="89" cy="89" r="33" fill="#000" stroke="none"/></mask>
+  </defs>
+  <g mask="url(#badge)">
+    <path d="M17 26h66a11 11 0 0 1 0 22H17"/>
+    <ellipse cx="17" cy="37" rx="7" ry="11"/>
+    <path d="M31 26V13M73 26V13M27 13h8M69 13h8"/>
+    <path d="M31 32h44" stroke="#00ADDB"/>
+    <path d="M25 59v20m-6-6 6 6 6-6M48 59v20m-6-6 6 6 6-6" stroke="#00ADDB"/>
+    <path d="M13 99h66M22 94v10M43 94v10M64 94v10" stroke="#00ADDB"/>
+  </g>
+  <circle cx="89" cy="89" r="29"/>
+  <circle cx="89" cy="89" r="22" stroke="#00ADDB"/>
+  <path d="M85 76a4 4 0 0 1 8 0v16a8 8 0 1 1-8 0Z"/>
+  <path d="M89 82v15" stroke="#00ADDB" stroke-width="3.5"/>
+  <circle cx="89" cy="98" r="3" fill="#00ADDB" stroke="none"/>
+</svg>

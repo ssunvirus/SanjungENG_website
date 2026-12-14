@@ -7,7 +7,6 @@ import Equipment from "@/src/components/cold-storage/Equipment";
 import Hero from "@/src/components/cold-storage/Hero";
 import WorkProcess from "@/src/components/cold-storage/WorkProcess";
 import EstimateCta from "@/src/components/home/EstimateCta";
-import MobileEstimate from "@/src/components/home/mobile/MobileEstimate";
 import layoutStyles from "@/src/components/shared/ServiceSectionLayout.module.css";
 
 export const metadata: Metadata = {
@@ -63,12 +62,7 @@ export default function ColdStoragePage() {
           tabIndex={-1}
           className="scroll-mt-[144px] outline-none lg:scroll-mt-[170px]"
         >
-          <div className="lg:hidden">
-            <MobileEstimate />
-          </div>
-          <div className="hidden lg:block">
-            <EstimateCta />
-          </div>
+          <EstimateCta />
         </div>
       </WaveSurface>
     </main>

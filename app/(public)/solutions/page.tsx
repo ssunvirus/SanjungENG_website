@@ -12,7 +12,6 @@ import Services from "@/src/components/chiller/Services";
 import TubeCleaning from "@/src/components/chiller/TubeCleaning";
 import WorkProcess from "@/src/components/chiller/WorkProcess";
 import EstimateCta from "@/src/components/home/EstimateCta";
-import MobileEstimate from "@/src/components/home/mobile/MobileEstimate";
 import SectionNavigation from "@/src/components/chiller/SectionNavigation";
 import headingStyles from "@/src/components/chiller/section-headings.module.css";
 
@@ -99,12 +98,7 @@ export default function SolutionsPage() {
           tabIndex={-1}
           className="scroll-mt-[144px] outline-none lg:scroll-mt-[170px]"
         >
-          <div className="lg:hidden">
-            <MobileEstimate title={inquiryTitle} />
-          </div>
-          <div className="hidden lg:block">
-            <EstimateCta title={inquiryTitle} />
-          </div>
+          <EstimateCta title={inquiryTitle} />
         </div>
       </WaveSurface>
     </main>
