@@ -12,7 +12,12 @@ export default function CaseStudy() {
   return (
     <EquipmentCaseStudy
       id="precision-case"
-      title={<>S 기업 물류창고 항온항습기 설치</>}
+      title={
+        <>
+          <span className="block whitespace-nowrap">S 기업 물류창고</span>
+          <span className="block whitespace-nowrap">항온항습기 설치</span>
+        </>
+      }
       image="/api/site-images/f3cbd180-0e9d-4fef-9594-dcf0dc1dbe0d.jpg"
       imageAlt="S 기업 물류창고 항온항습기 설치 현장"
       href={projectListHref(1, "항온항습기")}
